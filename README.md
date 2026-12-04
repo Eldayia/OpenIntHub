@@ -20,6 +20,11 @@ them verified.
 | CLI      | Python 3.13, Typer (`openint`)                                     |
 | Infra    | Docker Compose, behind an existing reverse proxy on `proxy` network |
 
+In production the web service does not run SvelteKit's default entry point:
+`frontend/server.mjs`, a plain Node HTTP server, sits in front of the
+adapter-node build and proxies `/api` and `/mcp` to the API before handing
+everything else to SvelteKit.
+
 ## Quickstart
 
 Requirements: Docker with Compose v2, GNU make.
@@ -104,8 +109,9 @@ make seed
 ## MCP server
 
 The API serves an MCP server (18 tools) at `/mcp` on the same origin as the
-web app: the SvelteKit server forwards `/api/*` and `/mcp` to the backend, so
-one public URL and one API token cover both. Authentication is the same
+web app: the web container proxies `/api/*` and `/mcp` to the backend
+(`frontend/server.mjs` forwards them before SvelteKit runs), so one public
+URL and one API token cover both. Authentication is the same
 `Authorization: Bearer <token>` header as the REST API. See
 [integrations/hermes/README.md](integrations/hermes/README.md) for the Hermes
 Agent setup (MCP config, skills, cron jobs) and the tool list.

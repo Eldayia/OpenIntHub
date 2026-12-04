@@ -294,7 +294,7 @@ esac
 ```sh
 cd cli
 uv venv --python 3.13 .venv
-uv pip install --python .venv/bin/python -e '.[dev]'
+uv sync --frozen --extra dev
 .venv/bin/python -m pytest tests/ -q
 uvx ruff check .
 ```

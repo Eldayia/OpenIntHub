@@ -45,6 +45,7 @@ Replace every `changeme-` value before exposing the instance.
 | `TZ`                           | `Europe/Paris`     | Container timezone.                                                 |
 | `OPENINT_ORIGIN`               | unset              | Public URL used to build absolute URLs; set it in production.       |
 | `OPENINT_HTTP_PORT`            | `3080`             | Dev-only host port on `openint-web`; prod traffic goes via `proxy`. |
+| `OPENINT_DATA_DIR`             | `/app/data`        | Seed YAML directory inside the API/worker image (`data/` is copied there at build). |
 | `OPENINT_ADMIN_EMAIL`          | unset              | First-boot admin bootstrap; read only while `users` is empty.       |
 | `OPENINT_ADMIN_PASSWORD`       | unset              | Idem. Alternative: the CLI `create-admin` command.                  |
 | `OPENINT_CORS_ORIGINS`         | empty (disabled)   | Comma-separated origins; list the origins where the bookmarklet is used. |
@@ -84,6 +85,24 @@ websockets are needed; TLS is terminated at the proxy.
 Then set `OPENINT_ORIGIN=https://openint.example.com` (your public URL).
 `OPENINT_BEHIND_PROXY=1` (the default) makes audit logs and rate limiting see
 real client IPs. Web and MCP (`/api/*`, `/mcp`) share the one public origin.
+
+## Web service and proxying
+
+`openint-web` does not run SvelteKit's default entry point: it runs
+`frontend/server.mjs`, a plain Node HTTP server (standard library only) in
+front of the adapter-node build. Requests to `/api` and `/mcp` (with any
+sub-path) are forwarded to the API (`API_URL` in `compose.yaml`); everything
+else is handed to SvelteKit unchanged. No SvelteKit configuration is needed:
+SvelteKit 3's built-in CSRF gate cannot be disabled, and it rejected the
+bodiless `DELETE /mcp` that MCP clients send to end a session (403). Through
+the proxy, that request never reaches SvelteKit and the backend answers 200.
+The backend keeps its own CSRF protection on cookie-authenticated mutations;
+the proxy adds nothing to it.
+
+The dev server (`npm run dev`) does not go through `server.mjs`: requests
+reach the SvelteKit hook (`src/hooks.server.ts`), which still proxies the
+server-side `event.fetch('/api/...')` calls, so a bodiless `DELETE /mcp`
+answers 403 in dev and 200 in the built image.
 
 ## Data on the host
 

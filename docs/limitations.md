@@ -21,13 +21,17 @@ before exposing the instance to anything beyond your own network.
   no `{@html}`, so the XSS surface is small, but a Content-Security-Policy is
   not set as defense-in-depth. Add one at the reverse proxy if you want it.
 
-## Hermes submissions
+## Submission review
 
-- **Approving a non-source submission creates a bogus source.** Hermes
-  reports several kinds (`update`, `category`, `note`, `broken`, `evidence`);
-  approving any of those through the REST approve endpoint materializes a
-  source that should not exist. Inspect submission payloads before approving.
-  A dedicated review flow for non-source kinds is future work.
+Approving a submission applies it according to its kind: `source` creates the
+source, `update` applies the proposed field as the administrator's own edit
+(new revision and audit entry, source flagged `user_modified`), `category`
+creates the category, `note` and `evidence` add a note owned by the reviewing
+administrator on the target source, and `broken` flags the source
+`temporarily_unavailable` (a revision records it; the source is not
+archived). Malformed proposals are rejected with 422 instead of being
+applied. The Suggestions page shows the kind of each submission and what
+approving it will do.
 
 ## Miscellaneous
 
@@ -44,8 +48,10 @@ before exposing the instance to anything beyond your own network.
 - **Docker base images are pinned by tag, not digest**, so an upstream tag
   re-push could change image contents between rebuilds.
 
-## Test counts at initial release
+## Test counts (December 2026)
 
-- Backend: 246 pytest tests
-- Frontend: 60 vitest tests
+- Backend: 267 pytest tests
+- Frontend: 73 vitest tests (61 unit + 11 on the proxy server + 1)
 - CLI: 83 pytest tests
+- Browser smoke in headless Chromium: 35 page visits (desktop 1366x768,
+  mobile 390x844, small 360x640), 220 assertions, zero console errors.
