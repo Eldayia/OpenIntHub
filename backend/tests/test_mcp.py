@@ -7,6 +7,7 @@ fixture rolls back and would never be visible to the server).
 
 from __future__ import annotations
 
+import asyncio
 import json
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -45,7 +46,7 @@ from app.security.tokens import (
     generate_api_token,
     hash_api_token,
 )
-from tests.conftest import create_app
+from tests.conftest import API, admin_session, create_app, csrf_headers
 
 READ_ONLY = frozenset({Scope.SOURCES_READ})
 
@@ -134,6 +135,8 @@ def _seed(engine: Engine) -> tuple[Source, Source]:
         slug="shodan",
         name="Shodan",
         homepage_url="https://www.shodan.io/",
+        # CSI (U+009B) instead of a space: the read tools must sanitize C1 controls.
+        description="Search engine\x9bfor connected devices",
         source_type=SourceType.WEB_TOOL,
         categories=[tools],
         tags=[network],
@@ -242,6 +245,7 @@ async def test_get_source_accepts_slug_and_uuid(engine: Engine) -> None:
         assert result.data["found"] is True
         assert result.data["source"]["slug"] == "shodan"
         assert result.data["source"]["id"] == str(shodan.id)
+        assert result.data["source"]["description"] == "Search engine for connected devices"
 
 
 @pytest.mark.asyncio
@@ -397,6 +401,88 @@ async def test_request_source_verification_enqueues_a_job(engine: Engine) -> Non
         assert job is not None
         assert job.job_type == "verify_http"
         assert job.payload["source_id"] == str(shodan.id)
+
+
+def test_reviewing_hermes_suggestions_never_duplicates_their_source(engine: Engine) -> None:
+    """End to end through the real tools: the administrator approves one
+    submission of every kind and only the genuine source proposal adds a
+    Source (the other kinds used to be approved as a copy of their target)."""
+    shodan, twint = _seed(engine)
+
+    async def propose() -> dict[str, str]:
+        calls = {
+            "source": ("submit_source", {"source": NEW_SOURCE}),
+            "update": (
+                "suggest_source_update",
+                {
+                    "source_id": "shodan",
+                    "field": "description",
+                    "value": "Internet-connected devices.",
+                    "justification": "clearer summary",
+                },
+            ),
+            "note": (
+                "add_public_source_note",
+                {"source_id": "shodan", "note": "The API needs a key."},
+            ),
+            # No http_status: the evidence waits for review like the rest.
+            "evidence": (
+                "add_verification_evidence",
+                {
+                    "source_id": "shodan",
+                    "evidence": {"final_url": "https://www.shodan.io/"},
+                    "note": "Reachable without an account.",
+                },
+            ),
+            "broken": (
+                "report_broken_source",
+                {"source_id": "twint", "reason": "Repository archived."},
+            ),
+            "category": (
+                "suggest_category",
+                {"name": "Device Search", "parent_slug": "osint-tools", "justification": "Finer"},
+            ),
+        }
+        ids: dict[str, str] = {}
+        async with _mcp(engine) as client:
+            for kind, (tool, arguments) in calls.items():
+                result = await client.call_tool(tool, arguments, raise_on_error=False)
+                assert result.is_error is False, result
+                ids[kind] = str(result.data["submission_id"])
+        return ids
+
+    # Opened first: the administrator is bootstrapped only while no user
+    # exists, and ``_mcp`` creates Hermes' account.
+    with admin_session() as admin:
+        submissions = asyncio.run(propose())
+        # The REST list and detail answers expose the tag of each kind.
+        listing = admin.get(f"{API}/submissions").json()
+        assert {item["kind"] for item in listing["items"]} == set(submissions)
+        for kind, submission_id in submissions.items():
+            assert admin.get(f"{API}/submissions/{submission_id}").json()["kind"] == kind
+            approved = admin.post(
+                f"{API}/submissions/{submission_id}/approve", headers=csrf_headers(admin)
+            )
+            assert approved.status_code == 200, (kind, approved.text)
+            assert approved.json()["status"] == "approved"
+            assert approved.json()["kind"] == kind
+        shodan_after = admin.get(f"{API}/sources/{shodan.id}").json()
+        twint_after = admin.get(f"{API}/sources/{twint.id}").json()
+        notes = admin.get(f"{API}/sources/{shodan.id}/notes").json()
+        categories = admin.get(f"{API}/categories").json()
+
+    # The two seeded sources plus the one genuine proposal: nothing else.
+    assert _count(engine, Source) == 3
+    assert shodan_after["description"] == "Internet-connected devices."
+    assert shodan_after["user_modified"] is True
+    assert twint_after["availability_status"] == "temporarily_unavailable"
+    assert twint_after["is_archived"] is False
+    assert [note["title"] for note in notes] == ["Note Hermes", "Note Hermes"]
+    assert all(note["is_private"] is False for note in notes)
+    assert any('"final_url": "https://www.shodan.io/"' in note["content"] for note in notes)
+    tools = next(category for category in categories if category["slug"] == "osint-tools")
+    device_search = next(category for category in categories if category["slug"] == "device-search")
+    assert device_search["parent_id"] == tools["id"]
 
 
 @pytest.mark.asyncio

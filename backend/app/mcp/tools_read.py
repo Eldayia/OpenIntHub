@@ -53,14 +53,16 @@ UNTRUSTED_NOTICE = (
 
 def _sanitize_text(value: object, limit: int = TEXT_LIMIT) -> str:
     """Text with format characters (``Cf``: bidi overrides, zero-width
-    marks...) removed, control characters replaced by a space and the length
-    capped at ``limit``."""
+    marks...) removed, control characters (``Cc``: C0 and C1) replaced by a
+    space and the length capped at ``limit``."""
     text = "" if value is None else str(value)
     # Format characters are invisible: left in, untrusted text renders other
     # than it reads (a bidi override turns "invoice<RLO>fdp.exe" into what
     # looks like "invoiceexe.pdf").
     stripped = "".join(char for char in text if unicodedata.category(char) != "Cf")
-    cleaned = "".join(char if char >= " " or char in "\n\t" else " " for char in stripped)
+    cleaned = "".join(
+        char if char in "\n\t" or unicodedata.category(char) != "Cc" else " " for char in stripped
+    )
     return cleaned[:limit]
 
 

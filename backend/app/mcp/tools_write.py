@@ -5,6 +5,13 @@ Writes never publish anything directly. Except for the two documented cases
 result, ``report_broken_source`` flags the source for manual check) every
 tool creates a ``SourceSubmission`` row tagged ``submitted_by=hermes`` for
 an administrator to review. Echoed text is untrusted external data.
+
+What approving one of those submissions does depends on the ``kind`` tag
+the tools leave in its payload: ``source`` creates the source with its
+first revision, ``update`` applies the suggested field on the targeted
+source, ``category`` creates the suggested category, ``note`` and
+``evidence`` write a note for the reviewing administrator on the target,
+and ``broken`` flags it ``temporarily_unavailable``.
 """
 
 from __future__ import annotations

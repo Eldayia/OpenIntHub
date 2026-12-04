@@ -723,9 +723,11 @@ def materialize_source(
         verification_status=VerificationStatus.UNVERIFIED,
         **fields,
     )
+    # In the session before the links are set: a backref event on a pending
+    # object leaves the flush half-done (SAWarning, then lost links).
+    session.add(source)
     source.categories = _categories_by_slug(session, _string_list(data.get("categories")))
     source.tags = _tags_by_slug(session, _string_list(data.get("tags")))
-    session.add(source)
     session.flush()
     session.refresh(source)
     write_revision(session, source, actor=actor, reason="created")

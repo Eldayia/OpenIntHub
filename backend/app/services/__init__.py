@@ -9,28 +9,51 @@
 
 All functions take a sync ``Session``; the API runs them through
 ``AsyncSession.run_sync`` so the CLI and the worker can share them.
+
+Nothing is imported eagerly: the public names below resolve lazily
+(PEP 562), so ``python -m app.services.seeding`` and
+``python -m app.services.users`` execute their module exactly once.
 """
 
-from app.services.categories import (
-    archive_category,
-    category_tree,
-    create_category,
-    list_categories,
-    update_category,
-)
-from app.services.jobs import backoff, claim_next, complete_job, enqueue, fail_job
-from app.services.search import search
-from app.services.sources import (
-    archive_source,
-    create_source,
-    get_source,
-    list_sources,
-    revert_source,
-    update_source,
-)
-from app.services.stats import compute_stats
-from app.services.tags import create_tag, list_tags
-from app.services.users import authenticate_user, create_user, ensure_first_admin
+from importlib import import_module
+from typing import Any
+
+_EXPORTS = {
+    "archive_category": "app.services.categories",
+    "archive_source": "app.services.sources",
+    "authenticate_user": "app.services.users",
+    "backoff": "app.services.jobs",
+    "category_tree": "app.services.categories",
+    "claim_next": "app.services.jobs",
+    "complete_job": "app.services.jobs",
+    "compute_stats": "app.services.stats",
+    "create_category": "app.services.categories",
+    "create_source": "app.services.sources",
+    "create_tag": "app.services.tags",
+    "create_user": "app.services.users",
+    "ensure_first_admin": "app.services.users",
+    "enqueue": "app.services.jobs",
+    "fail_job": "app.services.jobs",
+    "get_source": "app.services.sources",
+    "list_categories": "app.services.categories",
+    "list_sources": "app.services.sources",
+    "list_tags": "app.services.tags",
+    "revert_source": "app.services.sources",
+    "search": "app.services.search",
+    "update_category": "app.services.categories",
+    "update_source": "app.services.sources",
+}
+
+
+def __getattr__(name: str) -> Any:
+    """Resolve a public service name on first use (PEP 562)."""
+    module_name = _EXPORTS.get(name)
+    if module_name is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    value = getattr(import_module(module_name), name)
+    globals()[name] = value
+    return value
+
 
 __all__ = [
     "archive_category",

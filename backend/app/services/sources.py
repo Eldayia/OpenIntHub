@@ -236,9 +236,11 @@ def create_source(
         discovery_origin=DiscoveryOrigin.MANUAL,
         **values,
     )
+    # In the session before the links are set: a backref event on a pending
+    # object leaves the flush half-done (SAWarning, then lost links).
+    session.add(source)
     source.categories = _load_categories(session, data.category_ids)
     source.tags = _load_tags(session, data.tag_ids)
-    session.add(source)
     _flush_and_refresh(session, source)
     write_revision(session, source, actor=actor, reason="created")
     if actor is not None:

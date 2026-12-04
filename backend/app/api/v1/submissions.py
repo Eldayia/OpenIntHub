@@ -78,8 +78,13 @@ async def get_submission(
 async def approve_submission(
     submission_id: UUID, admin: AdminUser, session: DbSession
 ) -> SubmissionRead:
-    """Administrator only: creates the source with its first revision,
-    links it on the submission and records the review."""
+    """Administrator only: applies the submission per its ``kind`` (a
+    ``source`` proposal creates the source with its first revision, an
+    ``update`` applies the suggested field on its target, a ``category``
+    suggestion creates the category, ``note`` and ``evidence`` write a note
+    for the reviewer on the target, ``broken`` flags it
+    ``temporarily_unavailable``), links the created or changed source on the
+    submission and records the review."""
     submission = await session.run_sync(service.get_submission, admin.user, submission_id)
     reviewed = await session.run_sync(service.approve_submission, submission, actor=admin)
     return SubmissionRead.model_validate(reviewed)
