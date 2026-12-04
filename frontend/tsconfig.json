@@ -1,11 +1,17 @@
 {
 	"extends": "$app/tsconfig",
-	"include": ["src", "vite.config.ts"],
+	"include": ["src", "tests", "vite.config.ts"],
 	// The service worker runs with the WebWorker lib instead of the DOM one:
 	// it is type-checked by tsconfig.service-worker.json (see `npm run check`).
 	"exclude": ["src/service-worker.ts"],
 	"compilerOptions": {
 		"sourceMap": true,
-		"strict": true
+		"strict": true,
+		// Mirrors the `imports` map of package.json (Vite, Node 22+). TypeScript
+		// does not append extensions to subpath imports, hence the `paths`.
+		"paths": {
+			"#lib": ["./src/lib/index.ts"],
+			"#lib/*": ["./src/lib/*"]
+		}
 	}
 }

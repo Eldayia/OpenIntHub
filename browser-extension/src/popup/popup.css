@@ -1,0 +1,55 @@
+body {
+	width: 360px;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+	flex: 1;
+	font-size: 14px;
+}
+
+.text-button {
+	padding: 2px 6px;
+	border: 0;
+	background: none;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+main {
+	padding: 12px;
+}
+
+.page {
+	margin-bottom: 12px;
+}
+
+.page-title {
+	font-weight: 600;
+}
+
+.page-url {
+	overflow: hidden;
+	color: var(--muted);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#submit {
+	width: 100%;
+}
+
+.status-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin-top: 4px;
+}

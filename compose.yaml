@@ -37,6 +37,23 @@ x-backend-build: &backend-build
 x-backend-env: &backend-env
   DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in .env (see .env.example)}
   OPENINT_SECRET_KEY: ${OPENINT_SECRET_KEY:?OPENINT_SECRET_KEY must be set in .env (see .env.example)}
+  # Comma-separated allowed CORS origins; empty disables the middleware
+  # (current behavior). Needed by the browser-extension bookmarklet.
+  OPENINT_CORS_ORIGINS: ${OPENINT_CORS_ORIGINS:-}
+  # Trust X-Forwarded-For / X-Forwarded-Proto. The API always sits behind
+  # openint-web here (hooks.server.ts recomputes the x-forwarded-* headers),
+  # so default to 1: audit logs and rate limiting see real client IPs, not
+  # the web container address. Set OPENINT_BEHIND_PROXY=0 in .env to opt out.
+  # "1" (not "") is the fallback: an empty value fails bool parsing.
+  OPENINT_BEHIND_PROXY: ${OPENINT_BEHIND_PROXY:-1}
+  # Directory holding the seed YAML inside the image (data/ is copied to
+  # /app/data by the Dockerfile). The CLI default resolves to /data,
+  # which does not exist in the image.
+  OPENINT_DATA_DIR: ${OPENINT_DATA_DIR:-/app/data}
+  # First-boot admin bootstrap, read only while the users table is empty;
+  # empty keeps the CLI flow (`python -m app.services.users create-admin`).
+  OPENINT_ADMIN_EMAIL: ${OPENINT_ADMIN_EMAIL:-}
+  OPENINT_ADMIN_PASSWORD: ${OPENINT_ADMIN_PASSWORD:-}
   TZ: ${TZ:-Europe/Paris}
 
 services:
@@ -84,7 +101,10 @@ services:
       resources:
         limits:
           cpus: ${OPENINT_API_CPUS:-0.5}
-          memory: ${OPENINT_API_MEMORY:-256M}
+          # 512M for headroom: a 237 MiB peak was observed when the
+          # create-admin CLI (Argon2id) runs beside the server, and login
+          # peaks at 170 MiB; the old 256M default left no margin.
+          memory: ${OPENINT_API_MEMORY:-512M}
 
   openint-worker:
     # Same image as openint-api, different entrypoint.

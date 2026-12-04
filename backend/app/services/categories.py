@@ -17,6 +17,8 @@ from sqlalchemy.orm import Session
 from app.api.errors import ApiError
 from app.models import Category, Source, source_categories
 from app.schemas.category import CategoryCreate, CategoryRead, CategoryTreeCounted, CategoryUpdate
+from app.security.audit import record_audit
+from app.security.tokens import AuthContext
 
 
 def load_children(
@@ -127,7 +129,9 @@ def _parent_exists(session: Session, parent_id: UUID) -> bool:
     return session.get(Category, parent_id) is not None
 
 
-def create_category(session: Session, data: CategoryCreate) -> Category:
+def create_category(
+    session: Session, data: CategoryCreate, *, actor: AuthContext | None = None
+) -> Category:
     if data.parent_id is not None and not _parent_exists(session, data.parent_id):
         raise ApiError(404, "Parent category not found", code="parent_not_found")
     _check_slug_is_free(session, data.slug)
@@ -135,6 +139,15 @@ def create_category(session: Session, data: CategoryCreate) -> Category:
     session.add(category)
     session.flush()
     session.refresh(category)
+    if actor is not None:
+        record_audit(
+            session,
+            "category.create",
+            actor=actor,
+            entity_type="category",
+            entity_id=str(category.id),
+            details={"slug": category.slug, "name": category.name},
+        )
     return category
 
 

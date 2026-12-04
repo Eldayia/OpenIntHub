@@ -4,18 +4,20 @@ Self-hosted OSINT resource catalog (an alternative to osintframework.com).
 Single-admin private web app: curate sources, categories and workflows, and keep
 them verified.
 
-> **Status: early scaffold.** Nothing is usable yet. This repository only boots
-> an empty stack; full documentation comes later in `docs/`.
+> **Status: usable.** Single-admin instance with a seeded catalog, MCP server,
+> browser extension and CLI. See [Documentation](#documentation) for the
+> deployment guide and the known limitations.
 
 ## Stack
 
 | Layer    | Technology                                                         |
 | -------- | ------------------------------------------------------------------ |
-| Frontend | SvelteKit 2 (Svelte 5, TypeScript, Tailwind CSS 4), adapter-node    |
+| Frontend | SvelteKit 3 (Svelte 5, TypeScript, Tailwind CSS 4), adapter-node    |
 | API      | Python 3.13, FastAPI, SQLAlchemy 2, Alembic, pydantic               |
-| Worker   | Python 3.13 (source verification jobs; placeholder)                 |
+| MCP      | FastMCP server on the same origin (`/mcp`), 18 tools for AI agents |
+| Worker   | Python 3.13 (source verification scheduler + job loop)              |
 | Database | PostgreSQL 16                                                      |
-| CLI      | Python 3.13, Typer (placeholder)                                   |
+| CLI      | Python 3.13, Typer (`openint`)                                     |
 | Infra    | Docker Compose, behind an existing reverse proxy on `proxy` network |
 
 ## Quickstart
@@ -27,7 +29,8 @@ make dev
 ```
 
 `make dev` copies `.env.example` to `.env` if missing, creates the external
-`proxy` network if missing, builds the images and starts the stack. Then:
+`proxy` network if missing, builds the images, starts the database, applies
+the migrations (`make migrate`) and starts the stack. Then:
 
 - Web UI: <http://localhost:3080> (dev-only port, `OPENINT_HTTP_PORT`)
 - API health: `docker compose exec openint-api curl -sf http://localhost:8000/api/v1/health`
@@ -38,6 +41,27 @@ make dev
   password, `openssl rand -hex 32` for `OPENINT_SECRET_KEY`),
 - set `OPENINT_ORIGIN` to the public URL used in the browser,
 - point `OPENINT_DATA_ROOT` to a writable directory on the host.
+
+### First run
+
+Create the administrator account. Either run the CLI inside the API
+container after `make dev` (the password is prompted, kept out of the shell
+history; `--password` passes it inline):
+
+```sh
+docker compose exec openint-api python -m app.services.users create-admin --email admin@example.com
+```
+
+Or set `OPENINT_ADMIN_EMAIL` and `OPENINT_ADMIN_PASSWORD` in `.env` before
+the first start: they are read only while the users table is empty.
+
+Then seed the catalog from the YAML under `data/` (idempotent upsert; prints
+created / updated / skipped counts; currently 139 categories, 145 sources
+and 7 workflows):
+
+```sh
+make seed
+```
 
 ## Services and networks
 
@@ -63,31 +87,55 @@ make dev
 
 ## Common commands
 
-| Command      | Action                                                    |
-| ------------ | --------------------------------------------------------- |
-| `make dev`   | Ensure `.env` and the `proxy` network, build and start    |
-| `make up`    | Start without rebuilding (needs `.env` and `proxy`)       |
-| `make down`  | Stop and remove containers (data is kept)                 |
-| `make logs`  | Follow logs                                               |
-| `make ps`    | List services                                             |
-| `make build` | Build images                                              |
-| `make test`  | Backend pytest and frontend svelte-check (local uv + npm) |
-| `make help`  | All targets                                               |
+| Command          | Action                                                     |
+| ---------------- | ---------------------------------------------------------- |
+| `make dev`       | Ensure `.env` and the `proxy` network, build, migrate, start |
+| `make up`        | Start without rebuilding (needs `.env` and `proxy`)         |
+| `make down`      | Stop and remove containers (data is kept)                   |
+| `make logs`      | Follow logs                                                 |
+| `make ps`        | List services                                               |
+| `make build`     | Build images                                                |
+| `make migrate`   | Apply the database migrations (needs the db up)             |
+| `make seed`      | Seed the catalog from `data/` YAML (needs a migrated db)    |
+| `make test`      | Backend pytest and frontend svelte-check (local uv + npm)   |
+| `make lint`      | Backend ruff and frontend svelte-check (local uv + npm)     |
+| `make help`      | All targets                                                 |
+
+## MCP server
+
+The API serves an MCP server (18 tools) at `/mcp` on the same origin as the
+web app: the SvelteKit server forwards `/api/*` and `/mcp` to the backend, so
+one public URL and one API token cover both. Authentication is the same
+`Authorization: Bearer <token>` header as the REST API. See
+[integrations/hermes/README.md](integrations/hermes/README.md) for the Hermes
+Agent setup (MCP config, skills, cron jobs) and the tool list.
 
 ## Repository layout
 
 ```
-backend/            FastAPI app, worker, tests (Python 3.13, uv)
+backend/            FastAPI app, verification worker, FastMCP server on /mcp, pytest
 frontend/           SvelteKit app (Svelte 5, Tailwind CSS 4)
-cli/                openint CLI (Typer, placeholder)
+cli/                openint CLI (Typer)
 docker/             backup / restore helpers (stubs)
 data/               categories, sources, workflows, schemas (YAML)
-integrations/       Hermes, Discord, Obsidian (placeholders)
-browser-extension/  placeholder
-docs/               full documentation (later)
+integrations/       Hermes skills, cron jobs and config; Discord and Obsidian guides
+browser-extension/  Firefox and Chromium extension + bookmarklet (send a page as a suggestion)
+docs/               deployment guide and known limitations
 scripts/            operational scripts (later)
 compose.yaml        PostgreSQL + API + worker + web
 ```
+
+## Documentation
+
+- [Deployment guide](docs/deployment.md): production setup, reverse proxy,
+  backups and upgrades
+- [Known limitations](docs/limitations.md): accepted tradeoffs and security
+  notes
+- [Hermes integration](integrations/hermes/README.md): MCP config, skills and
+  cron jobs for AI agents
+- [Browser extension](browser-extension/README.md): Firefox and Chromium
+  extension + bookmarklet
+- [CLI](cli/README.md): the `openint` command-line tool
 
 ## License
 

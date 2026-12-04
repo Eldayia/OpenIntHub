@@ -51,9 +51,9 @@ async def category_tree(
 
 @router.post("", response_model=CategoryRead, status_code=201, summary="Create a category")
 async def create_category(
-    payload: CategoryCreate, _: AdminUser, session: DbSession
+    payload: CategoryCreate, context: AdminUser, session: DbSession
 ) -> CategoryRead:
-    category = await session.run_sync(service.create_category, payload)
+    category = await session.run_sync(service.create_category, payload, actor=context)
     return CategoryRead.model_validate(category)
 
 

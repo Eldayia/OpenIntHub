@@ -4,7 +4,7 @@
 COMPOSE ?= docker compose
 
 .DEFAULT_GOAL := help
-.PHONY: help dev up down logs ps build config deps lint test env network
+.PHONY: help dev up down logs ps build config migrate seed deps lint test env network
 
 help: ## Show this help
 	@printf 'OpenINT Hub - targets:\n\n'
@@ -19,8 +19,17 @@ env: ## Create .env from .env.example if missing (edit the changeme- values)
 network: ## Create the external 'proxy' network if missing (dev convenience)
 	@docker network inspect proxy >/dev/null 2>&1 || docker network create proxy
 
-dev: env network ## Build and start the stack (dev: creates .env and the proxy network if missing)
-	$(COMPOSE) up -d --build
+dev: env network ## Build, migrate and start the stack (dev: creates .env and the proxy network if missing)
+	$(COMPOSE) build
+	$(COMPOSE) up -d --wait openint-db
+	$(MAKE) migrate
+	$(COMPOSE) up -d
+
+migrate: env ## Apply the database migrations (needs the db up; the api crashes until the schema exists)
+	$(COMPOSE) run --rm --no-deps openint-api alembic upgrade head
+
+seed: env ## Seed the catalog from the YAML data (needs a migrated database)
+	$(COMPOSE) exec openint-api python -m app.services.seeding
 
 up: ## Start the stack without rebuilding (needs .env and the proxy network)
 	$(COMPOSE) up -d

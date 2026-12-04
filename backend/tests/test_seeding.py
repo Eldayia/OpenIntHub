@@ -282,4 +282,4 @@ def test_slugify() -> None:
 
 def test_engine_fixture_is_migrated(engine: Engine) -> None:
     with engine.connect() as connection:
-        assert connection.scalar(text("select version_num from alembic_version")) == "0001"
+        assert connection.scalar(text("select version_num from alembic_version")) == "0002"

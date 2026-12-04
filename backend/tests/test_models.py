@@ -351,5 +351,5 @@ def test_migration_round_trip(engine: Engine) -> None:
         tables = connection.scalars(
             text("select tablename from pg_tables where schemaname = current_schema()")
         ).all()
-        assert len(tables) == 23  # 22 application tables + alembic_version
+        assert len(tables) == 24  # 23 application tables + alembic_version
         assert "pg_trgm" in connection.scalars(text("select extname from pg_extension")).all()

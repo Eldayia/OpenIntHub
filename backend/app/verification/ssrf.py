@@ -423,8 +423,12 @@ def _embedded_ipv4(address: ipaddress.IPv6Address) -> list[ipaddress.IPv4Address
     if address in _IPV6_6TO4:
         embedded.append(ipaddress.IPv4Address(packed[2:6]))
     if address in _IPV6_TEREDO:
-        # Teredo client IPv4 address: the last 32 bits of the address.
-        embedded.append(ipaddress.IPv4Address(packed[12:16]))
+        # The Teredo client's IPv4 address lives in the last 32 bits,
+        # stored bitwise-inverted; check both readings (raw and inverted) so
+        # a Teredo-wrapped private client is blocked in either encoding.
+        client = int.from_bytes(packed[12:16], "big")
+        embedded.append(ipaddress.IPv4Address(client ^ 0xFFFF_FFFF))
+        embedded.append(ipaddress.IPv4Address(client))
     return embedded
 
 

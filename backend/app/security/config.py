@@ -12,7 +12,7 @@ import logging
 import secrets
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.config import get_settings
@@ -41,7 +41,21 @@ class SecuritySettings(BaseSettings):
     # Trust X-Forwarded-For / X-Forwarded-Proto (set behind the reverse proxy).
     behind_proxy: bool = False
     # Comma-separated allowed origins; empty means "no CORS middleware".
+    # "*" is refused (see ``_refuse_wildcard_origin``).
     cors_origins: str = ""
+
+    @field_validator("cors_origins")
+    @classmethod
+    def _refuse_wildcard_origin(cls, value: str) -> str:
+        """Refuse ``*``: the CORS middleware allows credentials, so a wildcard
+        would let any site read cookie-authenticated responses."""
+        if "*" in (origin.strip() for origin in value.split(",")):
+            raise ValueError(
+                "OPENINT_CORS_ORIGINS must not contain '*': requests carry credentials "
+                "(cookies), so any site could read authenticated responses. List "
+                "explicit origins instead, e.g. https://openint.example.com"
+            )
+        return value
 
     @property
     def secret_key(self) -> str:

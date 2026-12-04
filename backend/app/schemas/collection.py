@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import BaseModel, Field
 
 from app.schemas.common import InputModel, OrmModel, SlugStr
 
@@ -80,3 +80,37 @@ class PersonalNoteUpdate(InputModel):
     title: str | None = Field(default=None, max_length=255)
     content: str | None = None
     is_private: bool | None = None
+
+
+class CollectionItemCreate(InputModel):
+    """Payload of ``POST /collections/{id}/items``."""
+
+    source_id: UUID
+    position: int | None = None
+    note: str | None = None
+
+
+class CollectionItemUpdate(InputModel):
+    """Payload of ``PATCH /collections/{id}/items/{source_id}``: move the
+    item and/or edit its note."""
+
+    position: int | None = None
+    note: str | None = None
+
+
+class CollectionPage(BaseModel):
+    """One page of collections (the caller's own plus public ones)."""
+
+    items: list[CollectionRead]
+    total: int
+    page: int
+    per_page: int
+
+
+class FavoritePage(BaseModel):
+    """One page of the caller's favorites."""
+
+    items: list[FavoriteRead]
+    total: int
+    page: int
+    per_page: int

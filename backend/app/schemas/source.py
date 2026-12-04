@@ -308,13 +308,6 @@ class SubmissionRead(OrmModel):
     created_at: datetime
 
 
-class SubmissionCreate(InputModel):
-    url: HttpUrlStr
-    name: str | None = Field(default=None, max_length=255)
-    payload: dict[str, Any] = {}
-    submitted_by: SubmissionOrigin = SubmissionOrigin.MANUAL
-
-
 class SubmissionReview(InputModel):
     """Decision of ``POST /submissions/{id}/review``."""
 

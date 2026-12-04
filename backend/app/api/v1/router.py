@@ -6,9 +6,47 @@ its module under ``app/api/v1`` and appends it to ``MODULES`` here.
 
 from fastapi import APIRouter
 
-from app.api.v1 import auth, categories, health, search, sources, stats, tags, tokens
+from app.api.v1 import (
+    admin,
+    auth,
+    categories,
+    changes,
+    collections,
+    exports,
+    favorites,
+    health,
+    imports,
+    notes,
+    search,
+    sources,
+    stats,
+    submissions,
+    tags,
+    tokens,
+    verification,
+    workflows,
+)
 
-MODULES = (health, auth, sources, categories, tags, search, stats, tokens)
+MODULES = (
+    health,
+    auth,
+    sources,
+    categories,
+    tags,
+    search,
+    stats,
+    tokens,
+    collections,
+    favorites,
+    notes,
+    workflows,
+    submissions,
+    verification,
+    changes,
+    imports,
+    exports,
+    admin,
+)
 
 api_router = APIRouter()
 for _module in MODULES:

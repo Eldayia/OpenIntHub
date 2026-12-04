@@ -17,10 +17,12 @@ ENV UV_COMPILE_BYTECODE=1 \
 WORKDIR /app
 
 # Dependencies only: this layer stays cached while the code changes.
-# --no-cache keeps the layer small and the build works with or without BuildKit.
-COPY backend/pyproject.toml ./
+# --frozen installs exactly what uv.lock pins, --no-dev keeps the test and
+# lint toolchain out of the image, and --no-cache keeps the layer small and
+# the build working with or without BuildKit.
+COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv venv /opt/venv \
-    && VIRTUAL_ENV=/opt/venv uv pip install --no-cache -r pyproject.toml
+    && UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --frozen --no-dev --no-install-project --no-cache
 
 # ---------------------------------------------------------------------------
 # Stage 2: runtime. Slim image with the venv, running as non-root.

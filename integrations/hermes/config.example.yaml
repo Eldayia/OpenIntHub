@@ -1,0 +1,62 @@
+# Exemple de configuration Hermes pour OpenINT Hub.
+#
+# 1. Copiez le bloc mcp_servers ci-dessous dans ~/.hermes/config.yaml et
+#    decommentez-le.
+# 2. Hermes charge les variables ${VAR} depuis ~/.hermes/.env ; la
+#    configuration echoue fermement (fails closed) si la variable est
+#    absente : le serveur MCP n'est pas enregistre, aucun outil n'est
+#    expose.
+# 3. Noms d'outils sous Hermes v0.23.6 : mcp__openint_hub__<outil>
+#    (double underscore, nom du serveur en underscores : openint_hub).
+
+# ---------------------------------------------------------------- serveur MCP
+# mcp_servers:
+#   openint-hub:
+#     url: https://osint.example.com/mcp
+#     headers:
+#       Authorization: "Bearer ${OPENINT_API_TOKEN}"
+
+# -------------------------------------------------------------- creation jeton
+# Interface web OpenINT Hub : Administration > "Parametres du serveur" >
+# "Jetons API". Creez un jeton avec les scopes :
+#   sources:read, stats:read, submissions:write
+# La valeur n'est affichee qu'une seule fois (plaintext once) ; ajoutez-la
+# immediatement dans ~/.hermes/.env :
+#   OPENINT_API_TOKEN=<valeur-du-jeton>
+#
+# Scopes disponibles : sources:read, sources:write, stats:read,
+# submissions:read, submissions:write, collections:read,
+# collections:write, admin.
+# Les outils d'ecriture creent des soumissions moderees (SourceSubmission),
+# jamais d'ecriture directe du catalogue.
+
+# ----------------------------------------------------------- filtre d'outils
+# ATTENTION : "include: []" n'enregistre AUCUN outil. Laissez ce bloc
+# commente pour exposer les 18 outils du serveur openint-hub.
+# tools:
+#   include:
+#     - "mcp__openint_hub__search_sources"
+#     - "mcp__openint_hub__get_catalog_stats"
+
+# --------------------------------------------------------------- repli REST
+# Si le MCP est indisponible, l'API REST reste joignable via le proxy
+# SvelteKit : https://<host>/api/v1 (meme jeton, header Authorization).
+# Les variables ${VAR} viennent de ~/.hermes/.env.
+#
+# Recherche rapide :
+#   curl -sf -H "Authorization: Bearer ${OPENINT_API_TOKEN}" \
+#     "https://osint.example.com/api/v1/search?q=whois&limit=10"
+#
+# Liste filtree (per_page max 100) :
+#   curl -sf -H "Authorization: Bearer ${OPENINT_API_TOKEN}" \
+#     "https://osint.example.com/api/v1/sources?q=github&per_page=10"
+#
+# Soumission (201 ; les doublons creent aussi une soumission) :
+#   curl -sf -X POST -H "Authorization: Bearer ${OPENINT_API_TOKEN}" \
+#     -H "Content-Type: application/json" \
+#     -d '{"url":"https://exemple.com/outil","name":"Outil","category_slug":"domaines"}' \
+#     "https://osint.example.com/api/v1/submissions"
+#
+# Sans equivalent REST (MCP uniquement) : check_duplicate,
+# submit_sources_batch, suggest_source_update, add_verification_evidence,
+# report_broken_source, suggest_category, add_public_source_note.

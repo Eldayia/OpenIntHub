@@ -12,7 +12,7 @@ export const variables = defineEnvVars({
 		public: false,
 		static: false,
 		description:
-			'Base URL of the OpenINT API, used by hooks.server.ts to proxy same-origin /api/* requests',
+			'Base URL of the OpenINT API, used by hooks.server.ts to forward same-origin /api/* and /mcp requests with their full path',
 		schema: (value) => value?.trim() || 'http://localhost:8000'
 	}
 });

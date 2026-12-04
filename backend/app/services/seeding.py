@@ -9,6 +9,12 @@ Loads the reference data into the catalog:
   upserted by slug; a row flagged ``user_modified`` is left untouched;
   ``discovery_origin`` is set to ``seed`` on insert only. ``categories`` are
   leaf category slugs, ``tags`` are tag slugs (missing tags are created).
+- ``workflows/*.yaml``: each file is one workflow validated against
+  ``schema/workflows.schema.json`` before anything is written. Workflows are
+  upserted by slug; their steps are replaced as a whole when their content
+  changes. ``recommended_sources`` are source slugs, stored as-is in
+  ``recommended_source_ids``: every slug must exist (workflows are seeded
+  after sources). A workflow unpublished by an admin is never published again.
 
 CLI (run from ``backend/`` after ``alembic upgrade head``)::
 
@@ -41,19 +47,24 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Category, DiscoveryOrigin, Source, Tag
+from app.models import Category, DiscoveryOrigin, Source, Tag, Workflow, WorkflowStep
 
 logger = logging.getLogger("openint.seeding")
 
 CATEGORIES_FILE = Path("categories.yaml")
 SOURCES_DIR = Path("sources")
+WORKFLOWS_DIR = Path("workflows")
 SCHEMA_DIR = Path("schema")
 
 # Keys of a source entry that describe links, not columns.
 LINK_KEYS = frozenset({"categories", "tags"})
+# Keys of a workflow entry that are not scalar columns of ``Workflow``:
+# ``title_en`` has no column and ``steps`` are built separately.
+WF_IGNORE_KEYS = frozenset({"title_en", "steps"})
 
 CategoryNode = dict[str, Any]
 SourceEntry = tuple[Path, int, dict[str, Any]]
+WorkflowEntry = tuple[Path, int, dict[str, Any]]
 
 
 class SeedValidationError(Exception):
@@ -88,6 +99,7 @@ class SeedReport:
     categories: SeedStats = field(default_factory=SeedStats)
     tags: SeedStats = field(default_factory=SeedStats)
     sources: SeedStats = field(default_factory=SeedStats)
+    workflows: SeedStats = field(default_factory=SeedStats)
     errors: list[str] = field(default_factory=list)
 
     def __str__(self) -> str:
@@ -95,6 +107,7 @@ class SeedReport:
             self.categories.line("categories"),
             self.tags.line("tags"),
             self.sources.line("sources"),
+            self.workflows.line("workflows"),
         ]
         if self.dry_run:
             lines.append("dry-run: no change was written")
@@ -153,6 +166,24 @@ def load_sources(data_dir: Path) -> list[SourceEntry]:
         errors.extend(f"{path.name}: {error.json_path}: {error.message}" for error in file_errors)
         if not file_errors:
             entries.extend((path, index, item) for index, item in enumerate(items))
+    if errors:
+        raise SeedValidationError(errors)
+    return entries
+
+
+def load_workflows(data_dir: Path) -> list[WorkflowEntry]:
+    """Return ``(path, index, entry)`` for every validated workflow entry
+    (one per file, so ``index`` is always 0)."""
+    workflows_dir = data_dir / WORKFLOWS_DIR
+    validator = _load_validator(data_dir / SCHEMA_DIR / "workflows.schema.json")
+    entries: list[WorkflowEntry] = []
+    errors: list[str] = []
+    for path in sorted(workflows_dir.glob("*.y*ml")):
+        entry = _load_yaml(path)
+        file_errors = list(validator.iter_errors(entry))
+        errors.extend(f"{path.name}: {error.json_path}: {error.message}" for error in file_errors)
+        if not file_errors:
+            entries.append((path, 0, entry))
     if errors:
         raise SeedValidationError(errors)
     return entries
@@ -304,6 +335,88 @@ def seed_sources(session: Session, entries: Sequence[SourceEntry]) -> tuple[Seed
     return stats, tag_stats
 
 
+_STEP_TEXT_FIELDS = ("title", "description", "tips", "precautions")
+
+
+def _yaml_steps(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Steps of a workflow entry as ``WorkflowStep`` keyword arguments."""
+    return [
+        {
+            "position": int(step["position"]),
+            **{key: step.get(key, "") for key in _STEP_TEXT_FIELDS},
+            "recommended_source_ids": list(step.get("recommended_sources", [])),
+        }
+        for step in entry["steps"]
+    ]
+
+
+def _row_steps(workflow: Workflow) -> list[dict[str, Any]]:
+    """Stored steps of ``workflow``, in the shape of ``_yaml_steps``."""
+    return [
+        {
+            "position": step.position,
+            **{key: getattr(step, key) for key in _STEP_TEXT_FIELDS},
+            "recommended_source_ids": list(step.recommended_source_ids),
+        }
+        for step in workflow.steps
+    ]
+
+
+def seed_workflows(session: Session, entries: Sequence[WorkflowEntry]) -> SeedStats:
+    """Upsert workflows by slug; the steps are replaced when their content changes."""
+    stats = SeedStats()
+    workflows = {workflow.slug: workflow for workflow in session.scalars(select(Workflow))}
+    source_slugs = set(session.scalars(select(Source.slug)))
+
+    errors: list[str] = []
+    for path, index, entry in entries:
+        unknown = sorted(
+            {
+                slug
+                for step in entry["steps"]
+                for slug in step.get("recommended_sources", [])
+                if slug not in source_slugs
+            }
+        )
+        if unknown:
+            errors.append(f"{path.name}[{index}]: unknown source slug(s) {unknown}")
+    if errors:
+        raise SeedValidationError(errors)
+
+    for path, index, entry in entries:
+        label = f"{path.name}[{index}]"
+        slug = entry["slug"]
+        workflow = workflows.get(slug)
+        # ``difficulty_level`` is an enum column that ``_coerce`` knows from ``Source``.
+        values = {
+            key: _coerce(key, value, label)
+            for key, value in entry.items()
+            if key not in WF_IGNORE_KEYS
+        }
+        if entry.get("is_published", True):
+            # Unpublishing is allowed; publishing back is an admin decision only.
+            values.pop("is_published", None)
+        steps = _yaml_steps(entry)
+        if workflow is None:
+            workflow = Workflow(**values, steps=[WorkflowStep(**step) for step in steps])
+            session.add(workflow)
+            workflows[slug] = workflow
+            stats.created += 1
+            continue
+        changed = [key for key, value in values.items() if getattr(workflow, key) != value]
+        steps_changed = _row_steps(workflow) != steps
+        if not changed and not steps_changed:
+            stats.skipped += 1
+            continue
+        for key in changed:
+            setattr(workflow, key, values[key])
+        if steps_changed:
+            # The former steps are deleted (``delete-orphan``).
+            workflow.steps = [WorkflowStep(**step) for step in steps]
+        stats.updated += 1
+    return stats
+
+
 def seed_all(session: Session, data_dir: Path, *, dry_run: bool = False) -> SeedReport:
     """Load every YAML file under ``data_dir`` and upsert it in one transaction.
 
@@ -315,9 +428,11 @@ def seed_all(session: Session, data_dir: Path, *, dry_run: bool = False) -> Seed
     try:
         roots = load_categories(data_dir)
         entries = load_sources(data_dir)
+        workflows = load_workflows(data_dir)
     except (SeedValidationError, OSError, yaml.YAMLError, json.JSONDecodeError) as exc:
         report.errors.extend(getattr(exc, "errors", None) or [str(exc)])
         report.categories.errors = report.sources.errors = len(report.errors)
+        report.workflows.errors = len(report.errors)
         return report
 
     # The session is used as-is: a fresh session (CLI) commits for real, a
@@ -325,10 +440,11 @@ def seed_all(session: Session, data_dir: Path, *, dry_run: bool = False) -> Seed
     try:
         report.categories = seed_categories(session, roots)
         report.sources, report.tags = seed_sources(session, entries)
+        report.workflows = seed_workflows(session, workflows)
     except SeedValidationError as exc:
         session.rollback()
         report.errors.extend(exc.errors)
-        report.sources.errors = len(exc.errors)
+        report.sources.errors = report.workflows.errors = len(exc.errors)
         return report
     except Exception:
         session.rollback()

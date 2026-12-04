@@ -19,3 +19,6 @@ export type { Locale } from './i18n/index.svelte';
 export * from './utils/format';
 export * from './utils/status';
 export * from './utils/load';
+export * from './utils/errors';
+export * from './utils/filters';
+export * from './utils/slugify';

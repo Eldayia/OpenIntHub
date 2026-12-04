@@ -28,6 +28,7 @@ from app.models.enums import (
 )
 from app.models.jobs import ImportJob, JobQueue, ScheduledJob
 from app.models.note import PersonalNote
+from app.models.settings import AppSetting
 from app.models.source import (
     Source,
     SourceRevision,

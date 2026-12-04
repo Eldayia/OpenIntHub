@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>OpenINT Hub - Options</title>
+		<link rel="stylesheet" href="../common.css" />
+		<link rel="stylesheet" href="options.css" />
+	</head>
+	<body>
+		<main class="card">
+			<header class="card-header">
+				<img src="../icons/icon.svg" alt="" width="40" height="40" />
+				<div>
+					<h1>OpenINT Hub</h1>
+					<p>Indiquez l’adresse de votre instance et un jeton API.</p>
+				</div>
+			</header>
+
+			<form id="form">
+				<div class="field">
+					<label for="api-url">Adresse du hub</label>
+					<input
+						id="api-url"
+						type="url"
+						required
+						placeholder="https://osint.example.com"
+						autocomplete="url"
+						spellcheck="false"
+					/>
+					<p class="hint">
+						Origine de l’interface web, sans <code>/api</code> : l’API est servie par cette même
+						adresse.
+					</p>
+					<p id="permission-state" class="hint" role="status" aria-live="polite" hidden></p>
+				</div>
+
+				<div class="field">
+					<label for="api-token">Jeton API</label>
+					<input
+						id="api-token"
+						type="password"
+						required
+						placeholder="oit_…"
+						autocomplete="off"
+						spellcheck="false"
+					/>
+					<p class="hint">
+						Créez-le dans <strong>Paramètres &gt; Jetons API</strong> avec les droits
+						<strong>Suggestions : lecture</strong> et
+						<strong>Suggestions : écriture</strong>. Il reste dans ce navigateur et n’est
+						envoyé qu’au hub.
+					</p>
+				</div>
+
+				<div class="actions">
+					<button id="test" type="button">Tester la connexion</button>
+					<button id="save" type="submit" class="primary">Enregistrer</button>
+				</div>
+
+				<p class="hint">
+					Le navigateur demande l’autorisation d’accéder à cette adresse : c’est la seule à
+					laquelle l’extension peut parler.
+				</p>
+			</form>
+
+			<p id="status" class="status" role="status" aria-live="polite" hidden></p>
+		</main>
+
+		<script type="module" src="options.js"></script>
+	</body>
+</html>

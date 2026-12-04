@@ -11,6 +11,7 @@ from uuid import uuid4
 import pyotp
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
@@ -363,6 +364,7 @@ def test_sessions_are_renewed_after_half_the_ttl_and_rejected_when_expired(
 
 def test_tampered_session_cookie_is_rejected(admin_client: TestClient) -> None:
     cookie = admin_client.cookies.get(SESSION_COOKIE)
+    assert cookie, "no session cookie: sign in first"
     replace_cookie(admin_client, SESSION_COOKIE, cookie[:-2] + "aa")
     response = admin_client.get(ME)
     assert response.status_code == 401
@@ -372,6 +374,7 @@ def test_change_password_rotates_sessions_and_requires_the_current_one(
     admin_client: TestClient,
 ) -> None:
     old_cookie = admin_client.cookies.get(SESSION_COOKIE)
+    assert old_cookie, "no session cookie: sign in first"
     url = f"{API}/auth/change-password"
     headers = csrf_headers(admin_client)
 
@@ -400,6 +403,7 @@ def test_change_password_rotates_sessions_and_requires_the_current_one(
     )
     assert changed.status_code == 200, changed.text
     new_cookie = admin_client.cookies.get(SESSION_COOKIE)
+    assert new_cookie, "no session cookie after rotation"
     assert new_cookie != old_cookie
     assert admin_client.get(ME).status_code == 200
 
@@ -649,6 +653,15 @@ def test_cors_is_only_enabled_when_origins_are_configured(clean_db: None, set_en
         preflight = client.options(LOGIN, headers=request_headers)
     assert preflight.status_code == 200
     assert preflight.headers["access-control-allow-origin"] == "https://app.example.com"
+
+
+def test_cors_refuses_the_wildcard_origin(set_env: Any) -> None:
+    # The middleware allows credentials, so "*" would let any site read
+    # authenticated responses: the application refuses to start.
+    for value in ("*", "https://app.example.com, *"):
+        set_env(OPENINT_CORS_ORIGINS=value)
+        with pytest.raises(ValidationError, match="OPENINT_CORS_ORIGINS"):
+            create_app()
 
 
 # --------------------------------------------------------------------------

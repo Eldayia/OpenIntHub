@@ -4,6 +4,21 @@ Read schemas use ``from_attributes=True`` so they are built straight from ORM
 instances; create/update schemas reject unknown fields.
 """
 
+from app.schemas.admin import (
+    AdminTokenRead,
+    AdminUserCreate,
+    AdminUserPage,
+    AdminUserRead,
+    AdminUserUpdate,
+    AppSettingsRead,
+    AppSettingsUpdate,
+    AuditPage,
+    ScheduledJobRead,
+    ScheduledJobUpdate,
+    VerificationQueueItem,
+    VerificationQueuePage,
+    VerificationResultPage,
+)
 from app.schemas.auth import (
     AuthResponse,
     ChangePasswordRequest,
@@ -28,15 +43,29 @@ from app.schemas.category import (
 )
 from app.schemas.collection import (
     CollectionCreate,
+    CollectionItemCreate,
     CollectionItemRead,
+    CollectionItemUpdate,
+    CollectionPage,
     CollectionRead,
     CollectionUpdate,
+    FavoritePage,
     FavoriteRead,
     PersonalNoteCreate,
     PersonalNoteRead,
     PersonalNoteUpdate,
 )
 from app.schemas.common import HttpUrlStr, InputModel, OrmModel, SlugStr
+from app.schemas.exports import ExportCounts, ExportFormat
+from app.schemas.imports import (
+    ImportCommit,
+    ImportEntry,
+    ImportFormat,
+    ImportMode,
+    ImportPreview,
+    ImportPreviewItem,
+    ImportResult,
+)
 from app.schemas.search import CategoryMatch, SearchResponse, TagMatch
 from app.schemas.source import (
     CategoryCompact,
@@ -50,7 +79,6 @@ from app.schemas.source import (
     SourceSearchItem,
     SourceSort,
     SourceUpdate,
-    SubmissionCreate,
     SubmissionRead,
     SubmissionReview,
     VerificationQueued,
@@ -63,9 +91,16 @@ from app.schemas.stats import (
     Totals,
     UpcomingVerification,
 )
+from app.schemas.submission import (
+    SubmissionCreate,
+    SubmissionPage,
+    SubmissionReject,
+    SubmissionReviewAction,
+)
 from app.schemas.workflow import (
     ImportJobRead,
     WorkflowCreate,
+    WorkflowPage,
     WorkflowRead,
     WorkflowStepCreate,
     WorkflowStepRead,
@@ -73,7 +108,15 @@ from app.schemas.workflow import (
 )
 
 __all__ = [
+    "AdminTokenRead",
+    "AdminUserCreate",
+    "AdminUserPage",
+    "AdminUserRead",
+    "AdminUserUpdate",
+    "AppSettingsRead",
+    "AppSettingsUpdate",
     "AuditEntry",
+    "AuditPage",
     "AuthResponse",
     "CategoryCompact",
     "CategoryCreate",
@@ -84,13 +127,26 @@ __all__ = [
     "CategoryUpdate",
     "ChangePasswordRequest",
     "CollectionCreate",
+    "CollectionItemCreate",
     "CollectionItemRead",
+    "CollectionItemUpdate",
+    "CollectionPage",
     "CollectionRead",
     "CollectionUpdate",
+    "ExportCounts",
+    "ExportFormat",
+    "FavoritePage",
     "FavoriteRead",
     "HealthResponse",
     "HttpUrlStr",
+    "ImportCommit",
+    "ImportEntry",
+    "ImportFormat",
     "ImportJobRead",
+    "ImportMode",
+    "ImportPreview",
+    "ImportPreviewItem",
+    "ImportResult",
     "InputModel",
     "LoginRequest",
     "OrmModel",
@@ -98,6 +154,8 @@ __all__ = [
     "PersonalNoteRead",
     "PersonalNoteUpdate",
     "RevisionRead",
+    "ScheduledJobRead",
+    "ScheduledJobUpdate",
     "SearchResponse",
     "SlugStr",
     "SortDirection",
@@ -111,8 +169,11 @@ __all__ = [
     "SourceUpdate",
     "StatsResponse",
     "SubmissionCreate",
+    "SubmissionPage",
     "SubmissionRead",
+    "SubmissionReject",
     "SubmissionReview",
+    "SubmissionReviewAction",
     "TagCreate",
     "TagMatch",
     "TagRead",
@@ -127,8 +188,12 @@ __all__ = [
     "UpcomingVerification",
     "UserRead",
     "VerificationQueued",
+    "VerificationQueueItem",
+    "VerificationQueuePage",
     "VerificationRead",
+    "VerificationResultPage",
     "WorkflowCreate",
+    "WorkflowPage",
     "WorkflowRead",
     "WorkflowStepCreate",
     "WorkflowStepRead",

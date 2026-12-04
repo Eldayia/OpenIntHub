@@ -21,8 +21,8 @@ const BUILD_ID = hash([...immutable.map((file) => file.path), ...assets.map((fil
 const SHELL_CACHE = `openint-shell-${BUILD_ID}`;
 const CURRENT_CACHES = [SHELL_CACHE];
 
-const IMMUTABLE = new Set(immutable.map((file) => file.path));
-const STATIC_ASSETS = new Set(assets.map((file) => file.path));
+const IMMUTABLE = new Set<string>(immutable.map((file) => file.path));
+const STATIC_ASSETS = new Set<string>(assets.map((file) => file.path));
 
 self.addEventListener('install', (event) => {
 	event.waitUntil(

@@ -6,10 +6,11 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import BaseModel, Field
 
 from app.models.enums import DifficultyLevel, ImportStatus
 from app.schemas.common import InputModel, OrmModel, SlugStr
+from app.schemas.source import SourceListItem
 
 
 class WorkflowStepRead(OrmModel):
@@ -19,6 +20,9 @@ class WorkflowStepRead(OrmModel):
     title: str
     description: str
     recommended_source_ids: list[str]
+    recommended_sources: list[SourceListItem] = Field(
+        default=[], description="sources resolved from recommended_source_ids"
+    )
     tips: str
     precautions: str
 
@@ -64,7 +68,18 @@ class WorkflowUpdate(InputModel):
     difficulty_level: DifficultyLevel | None = None
     is_published: bool | None = None
     position: int | None = None
-    steps: list[WorkflowStepCreate] | None = None
+    steps: list[WorkflowStepCreate] | None = Field(
+        default=None, description="replaces every step, in list order"
+    )
+
+
+class WorkflowPage(BaseModel):
+    """One page of workflows."""
+
+    items: list[WorkflowRead]
+    total: int
+    page: int
+    per_page: int
 
 
 class ImportJobRead(OrmModel):

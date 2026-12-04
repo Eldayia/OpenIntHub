@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>OpenINT Hub</title>
+		<link rel="stylesheet" href="../common.css" />
+		<link rel="stylesheet" href="popup.css" />
+	</head>
+	<body>
+		<header class="header">
+			<img src="../icons/icon.svg" alt="" width="24" height="24" />
+			<h1>Envoyer vers OpenINT Hub</h1>
+			<button id="open-options" class="text-button" type="button">Options</button>
+		</header>
+
+		<main>
+			<section class="page">
+				<p id="page-title" class="page-title"></p>
+				<p id="page-url" class="page-url"></p>
+			</section>
+
+			<form id="form">
+				<div class="field">
+					<label for="name">Nom</label>
+					<input id="name" type="text" maxlength="255" placeholder="Titre de la page" />
+				</div>
+				<div class="field">
+					<label for="category">Catégorie <span class="hint">(slug, facultatif)</span></label>
+					<input
+						id="category"
+						type="text"
+						list="category-history"
+						placeholder="ex. moteurs-de-recherche"
+						autocomplete="off"
+						spellcheck="false"
+					/>
+					<datalist id="category-history"></datalist>
+				</div>
+				<div class="field">
+					<label for="tags">Tags <span class="hint">(séparés par des virgules)</span></label>
+					<input
+						id="tags"
+						type="text"
+						placeholder="ex. recherche, gratuit"
+						autocomplete="off"
+					/>
+				</div>
+				<div class="field">
+					<label for="notes">Notes <span class="hint">(facultatif)</span></label>
+					<textarea id="notes" rows="3" placeholder="Notes pour le relecteur"></textarea>
+				</div>
+				<button id="submit" class="primary" type="submit">Envoyer</button>
+			</form>
+
+			<div id="status" class="status" role="status" aria-live="polite" hidden>
+				<p id="status-text"></p>
+				<p id="status-links" class="status-links" hidden>
+					<a id="existing-link" target="_blank" rel="noopener" hidden>
+						Voir la source existante
+					</a>
+					<a id="hub-link" target="_blank" rel="noopener" hidden>Voir dans OpenINT Hub</a>
+				</p>
+			</div>
+		</main>
+
+		<script type="module" src="popup.js"></script>
+	</body>
+</html>

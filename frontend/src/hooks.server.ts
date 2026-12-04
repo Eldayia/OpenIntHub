@@ -6,23 +6,31 @@ import { API_URL } from '$app/env/private';
  * Same-origin API proxy.
  *
  * The browser (and the server load functions, through `event.fetch`, which
- * SvelteKit routes back through this hook) only ever call `/api/*` on the
- * SvelteKit server. Every such request is forwarded to `API_URL` with its
- * method, relevant headers and cookies; the upstream response is streamed
- * back as-is. The browser therefore never needs to reach the API container,
- * which stays on an internal network.
+ * SvelteKit routes back through this hook) only ever calls `/api/*` and
+ * `/mcp` on the SvelteKit server. Every such request is forwarded to
+ * `API_URL` with its method, relevant headers, cookies and its full path:
+ * the API serves the very same paths (`/api/v1/...`, `/mcp`), so `API_URL`
+ * is a bare base and nothing is stripped or rewritten. The upstream
+ * response is streamed back as-is. The browser therefore never needs to
+ * reach the API container, which stays on an internal network.
  */
 
 const API_PREFIX = '/api/';
+const MCP_PATH = '/mcp';
+const MCP_PREFIX = '/mcp/';
 const UPSTREAM_TIMEOUT_MS = 60_000;
 
-/** Headers that carry no meaning for the upstream API. */
+/**
+ * Headers that carry no meaning for the upstream API. `Origin` is not among
+ * them: the API needs it to answer the CORS preflight of the bookmarklet
+ * (browser-extension/bookmarklet.js), and only for the origins listed in
+ * `OPENINT_CORS_ORIGINS`.
+ */
 const DROPPED_REQUEST_HEADERS = new Set([
 	'host',
 	'connection',
 	'content-length',
 	'accept-encoding',
-	'origin',
 	'referer',
 	'sec-fetch-*',
 	'cookie2'
@@ -41,15 +49,21 @@ const DROPPED_RESPONSE_HEADERS = new Set([
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const { pathname } = event.url;
-	if (pathname === API_PREFIX.slice(0, -1) || pathname.startsWith(API_PREFIX)) {
+	if (
+		pathname === '/api' ||
+		pathname.startsWith(API_PREFIX) ||
+		pathname === MCP_PATH ||
+		pathname.startsWith(MCP_PREFIX)
+	) {
 		return proxy(event);
 	}
 	return resolve(event);
 };
 
 async function proxy(event: RequestEvent): Promise<Response> {
-	// `/api/v1/...` -> `${API_URL}/v1/...`
-	const target = `${API_URL.replace(/\/+$/, '')}${pathnameAfterApi(event.url.pathname)}${event.url.search}`;
+	// The API serves the same paths it is reached through: the request path
+	// (`/api/v1/...`, `/mcp/...`) is forwarded verbatim onto the bare base.
+	const target = `${API_URL.replace(/\/+$/, '')}${event.url.pathname}${event.url.search}`;
 
 	const headers = new Headers();
 	for (const [name, value] of event.request.headers) {
@@ -93,10 +107,6 @@ async function proxy(event: RequestEvent): Promise<Response> {
 		statusText: upstream.statusText,
 		headers: responseHeaders
 	});
-}
-
-function pathnameAfterApi(pathname: string): string {
-	return pathname.slice('/api'.length) || '/';
 }
 
 /**

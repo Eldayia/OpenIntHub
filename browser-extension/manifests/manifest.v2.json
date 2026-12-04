@@ -1,0 +1,44 @@
+{
+	"manifest_version": 2,
+	"name": "OpenINT Hub",
+	"version": "0.1.0",
+	"description": "Envoyez la page en cours à votre catalogue OpenINT Hub.",
+	"author": "OpenINT Hub",
+	"icons": {
+		"48": "icons/icon-48.png",
+		"96": "icons/icon-96.png",
+		"128": "icons/icon-128.png"
+	},
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "openint-hub@openint.local",
+			"strict_min_version": "112.0",
+			"data_collection_permissions": {
+				"required": ["none"]
+			}
+		}
+	},
+	"permissions": ["storage", "activeTab"],
+	"optional_permissions": ["https://*/*", "http://*/*"],
+	"browser_action": {
+		"default_title": "Envoyer vers OpenINT Hub",
+		"default_popup": "popup/popup.html",
+		"default_icon": {
+			"16": "icons/icon-16.png",
+			"32": "icons/icon-32.png",
+			"48": "icons/icon-48.png"
+		},
+		"browser_style": false
+	},
+	"background": {
+		"scripts": ["background.js"],
+		"type": "module",
+		"persistent": false
+	},
+	"options_ui": {
+		"page": "options/options.html",
+		"open_in_tab": true,
+		"browser_style": false
+	},
+	"content_security_policy": "script-src 'self'; object-src 'none'"
+}

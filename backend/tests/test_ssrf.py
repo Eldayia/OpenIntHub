@@ -73,6 +73,9 @@ class StubTransport(httpx.BaseTransport):
         "http://[::ffff:127.0.0.1]/",
         "http://[2002:7f00:1::]/",
         "http://[2001::127.0.0.1]/",
+        # Teredo stores the client IPv4 bitwise-inverted: this is the
+        # encoding of 127.0.0.1.
+        "http://[2001::128.255.255.254]/",
         "http://169.254.169.254/",
         "http://10.0.0.1/",
         "http://192.168.1.1/",

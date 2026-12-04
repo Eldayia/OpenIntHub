@@ -1,0 +1,174 @@
+/*
+ * Shared by the popup and the options page. The colour tokens mirror the web
+ * UI (frontend/src/app.css) and follow the system theme.
+ */
+
+:root {
+	color-scheme: light dark;
+	--canvas: #f8fafc;
+	--surface: #ffffff;
+	--text: #0f172a;
+	--muted: #64748b;
+	--border: #e2e8f0;
+	--accent: #059669;
+	--accent-hover: #047857;
+	--accent-fg: #ffffff;
+	--success: #047857;
+	--success-soft: #d1fae5;
+	--info: #0369a1;
+	--info-soft: #e0f2fe;
+	--warning: #b45309;
+	--warning-soft: #fef3c7;
+	--danger: #be123c;
+	--danger-soft: #ffe4e6;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--canvas: #020617;
+		--surface: #0f172a;
+		--text: #e2e8f0;
+		--muted: #94a3b8;
+		--border: #334155;
+		--accent: #34d399;
+		--accent-hover: #6ee7b7;
+		--accent-fg: #022c22;
+		--success: #6ee7b7;
+		--success-soft: #064e3b;
+		--info: #7dd3fc;
+		--info-soft: #0c4a6e;
+		--warning: #fcd34d;
+		--warning-soft: #78350f;
+		--danger: #fda4af;
+		--danger-soft: #881337;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* Author `display` rules (e.g. `.status-links`) would otherwise beat the
+ * user-agent sheet and leave elements with the `hidden` attribute visible. */
+[hidden] {
+	display: none !important;
+}
+
+body {
+	margin: 0;
+	background: var(--canvas);
+	color: var(--text);
+	font: 13px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1,
+p {
+	margin: 0;
+}
+
+/* ------------------------------------------------------------------ forms */
+
+.field {
+	display: grid;
+	gap: 4px;
+	margin-bottom: 10px;
+}
+
+label {
+	font-weight: 600;
+}
+
+input,
+textarea {
+	width: 100%;
+	padding: 6px 8px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--surface);
+	color: var(--text);
+	font: inherit;
+}
+
+textarea {
+	resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.hint {
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+/* --------------------------------------------------------------- buttons */
+
+button {
+	padding: 7px 12px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--surface);
+	color: var(--text);
+	font: inherit;
+	cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+	border-color: var(--accent);
+}
+
+button:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+button.primary {
+	border: 0;
+	background: var(--accent);
+	color: var(--accent-fg);
+	font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+}
+
+/* ---------------------------------------------------------------- status */
+
+.status {
+	margin-top: 10px;
+	padding: 8px 10px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+}
+
+.status.success {
+	color: var(--success);
+	background: var(--success-soft);
+}
+
+.status.info {
+	color: var(--info);
+	background: var(--info-soft);
+}
+
+.status.warning {
+	color: var(--warning);
+	background: var(--warning-soft);
+}
+
+.status.error {
+	color: var(--danger);
+	background: var(--danger-soft);
+}
+
+.status a {
+	color: inherit;
+	font-weight: 600;
+}
