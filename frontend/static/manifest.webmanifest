@@ -1,0 +1,21 @@
+{
+	"name": "OpenINT Hub",
+	"short_name": "OpenINT",
+	"description": "Self-hosted OSINT resource catalog",
+	"lang": "fr",
+	"dir": "ltr",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#020617",
+	"theme_color": "#0f172a",
+	"icons": [
+		{
+			"src": "/favicon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any"
+		}
+	]
+}

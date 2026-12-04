@@ -1,0 +1,102 @@
+# Jeux de données publics par périmètre et par thème.
+
+- slug: data-gouv-fr
+  name: Data.gouv.fr
+  description: Plateforme française de référence des données ouvertes, où les administrations publient leurs jeux de données.
+  homepage_url: https://www.data.gouv.fr/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [france, institutions-publiques]
+  tags: [open-data, france, donnees-publiques]
+
+- slug: portail-europeen-des-donnees
+  name: Portail européen des données
+  description: Point d'accès unique aux données ouvertes des institutions et agences de l'Union européenne et de ses États membres.
+  homepage_url: https://data.europa.eu/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Union européenne
+  difficulty_level: beginner
+  categories: [union-europeenne]
+  tags: [open-data, europe, donnees-publiques]
+
+- slug: eurostat
+  name: Eurostat
+  description: Office statistique de l'Union européenne, qui diffuse des données harmonisées sur l'économie, la société et l'environnement.
+  homepage_url: https://ec.europa.eu/eurostat/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Union européenne
+  difficulty_level: beginner
+  categories: [union-europeenne, statistiques]
+  tags: [statistiques, europe, indicateurs]
+
+- slug: world-bank-open-data
+  name: World Bank Open Data
+  description: Accès libre aux indicateurs de développement de la Banque mondiale, couvrant des décennies de statistiques nationales.
+  homepage_url: https://data.worldbank.org/
+  source_type: web_tool
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  difficulty_level: beginner
+  categories: [international, statistiques, economie]
+  tags: [statistiques, developpement, mondial, indicateurs]
+
+- slug: oecd-data
+  name: OECD Data
+  description: Explorateur de données de l'OCDE, qui rassemble les statistiques économiques et sociales des pays membres et partenaires.
+  homepage_url: https://data-explorer.oecd.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [international, statistiques, economie]
+  tags: [statistiques, ocde, economie]
+
+- slug: un-data
+  name: UN Data
+  description: Portail statistique des Nations Unies, qui agrège les données de dizaines d'organisations internationales.
+  homepage_url: https://data.un.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [international, statistiques]
+  tags: [statistiques, onu, mondial]
+
+- slug: wikidata
+  name: Wikidata
+  description: Base de connaissances libre et multilingue de la Wikimedia Foundation, qui structure les liens entre les entités du monde réel.
+  homepage_url: https://www.wikidata.org/
+  source_type: web_tool
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  difficulty_level: intermediate
+  categories: [international]
+  tags: [wikimedia, donnees-structurees, base-de-connaissances]
+
+- slug: our-world-in-data
+  name: Our World in Data
+  description: Publication scientifique en accès libre qui présente les grands problèmes mondiaux à travers des données documentées et des graphiques reproductibles.
+  homepage_url: https://ourworldindata.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [statistiques, international]
+  tags: [statistiques, donnees, mondial, visualisation]
+
+- slug: open-meteo
+  name: Open-Meteo
+  description: Service météo libre qui fournit prévisions et données historiques via une API ouverte.
+  homepage_url: https://open-meteo.com/
+  source_type: api
+  pricing_model: free
+  free_access_details: API gratuite pour un usage non commercial ; les usages intensifs et commerciaux relèvent d'offres payantes.
+  api_available: true
+  free_api_available: true
+  interaction_type: api
+  difficulty_level: intermediate
+  categories: [donnees-meteorologiques]
+  tags: [meteo, api, previsions, climat]

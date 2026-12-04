@@ -1,0 +1,147 @@
+# Registres d'entreprises, marchés publics, marques et brevets.
+
+- slug: annuaire-des-entreprises
+  name: Annuaire des Entreprises
+  description: Service public français qui regroupe dans une recherche unique les informations officielles des entreprises, associations et administrations.
+  homepage_url: https://annuaire-entreprises.data.gouv.fr/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [registres-francais]
+  tags: [entreprises, france, service-public, siren]
+
+- slug: api-recherche-d-entreprises
+  name: API Recherche d'Entreprises
+  description: API publique et gratuite qui expose les données officielles des entreprises et associations françaises.
+  homepage_url: https://recherche-entreprises.api.gouv.fr/
+  source_type: api
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  interaction_type: api
+  geographical_coverage: France
+  difficulty_level: intermediate
+  categories: [registres-francais]
+  tags: [api, entreprises, france, service-public]
+
+- slug: inpi-data
+  name: INPI Data
+  description: Portail de diffusion de l'INPI donnant accès aux données du Registre National des Entreprises, des comptes annuels aux actes en passant par les dirigeants.
+  homepage_url: https://data.inpi.fr/
+  source_type: web_tool
+  pricing_model: free_account
+  account_required: true
+  geographical_coverage: France
+  difficulty_level: intermediate
+  categories: [registres-francais, brevets, marques]
+  tags: [entreprises, inpi, france, propriete-intellectuelle]
+
+- slug: bodacc
+  name: BODACC
+  description: Bulletin officiel des annonces civiles et commerciales, qui publie les actes enregistrés au greffe, des créations aux procédures collectives.
+  homepage_url: https://www.bodacc.fr/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [registres-francais]
+  tags: [annonces-legales, entreprises, france, greffe]
+
+- slug: journal-officiel
+  name: Journal officiel
+  description: Publication légale française diffusant lois, décrets, nominations et annonces officielles, consultable en texte intégral.
+  homepage_url: https://www.journal-officiel.gouv.fr/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [registres-francais]
+  tags: [droit, france, publication-officielle]
+
+- slug: insee
+  name: INSEE
+  description: Institut national de la statistique et des études économiques, qui diffuse données démographiques, nomenclatures et informations issues du répertoire SIRENE.
+  homepage_url: https://www.insee.fr/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [statistiques, registres-francais, france]
+  tags: [statistiques, france, sirene, demographie]
+
+- slug: opencorporates
+  name: OpenCorporates
+  description: Base mondiale qui agrège les registres officiels de sociétés de nombreuses juridictions.
+  homepage_url: https://opencorporates.com/
+  source_type: web_tool
+  pricing_model: freemium
+  difficulty_level: beginner
+  categories: [registres-internationaux]
+  tags: [entreprises, registres, mondial]
+
+- slug: companies-house
+  name: Companies House
+  description: Registre officiel des sociétés du Royaume-Uni, avec comptes annuels, dirigeants, statuts et historique des dépôts.
+  homepage_url: https://find-and-update.company-information.service.gov.uk/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Royaume-Uni
+  difficulty_level: beginner
+  categories: [registres-europeens]
+  tags: [entreprises, royaume-uni, registres]
+
+- slug: sec-edgar
+  name: SEC EDGAR
+  description: Base de dépôts de la SEC où les sociétés cotées américaines publient leurs documents financiers réglementaires.
+  homepage_url: https://www.sec.gov/edgar/search/
+  source_type: web_tool
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  geographical_coverage: Etats-Unis
+  difficulty_level: intermediate
+  categories: [registres-internationaux, donnees-financieres]
+  tags: [finance, etats-unis, sec, societes-cotees]
+
+- slug: gleif
+  name: GLEIF
+  description: Fondation qui publie librement la référence mondiale des identifiants LEI et des structures de groupes d'entreprises qui s'y rattachent.
+  homepage_url: https://www.gleif.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [registres-internationaux]
+  tags: [lei, entreprises, identifiants, mondial]
+
+- slug: ted
+  name: TED
+  description: Tenders Electronic Daily, journal officiel de l'Union européenne recensant les marchés publics au-delà des seuils communautaires.
+  homepage_url: https://ted.europa.eu/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Union européenne
+  difficulty_level: intermediate
+  categories: [marches-publics, union-europeenne]
+  tags: [marches-publics, europe, appels-doffres]
+
+- slug: espacenet
+  name: Espacenet
+  description: Moteur de recherche de l'Office européen des brevets couvrant les documents de brevets du monde entier.
+  homepage_url: https://worldwide.espacenet.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [brevets]
+  tags: [brevets, propriete-intellectuelle, innovation]
+
+- slug: euipo
+  name: EUIPO
+  description: Office de l'Union européenne pour la propriété intellectuelle, avec recherche de marques et de dessins enregistrés auprès de l'Union.
+  homepage_url: https://www.euipo.europa.eu/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Union européenne
+  difficulty_level: intermediate
+  categories: [marques]
+  tags: [marques, propriete-intellectuelle, europe]

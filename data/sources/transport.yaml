@@ -1,0 +1,66 @@
+# Aviation, maritime, ferroviaire et mobilité.
+
+- slug: opensky-network
+  name: OpenSky Network
+  description: Réseau communautaire de récepteurs ADS-B qui archive les traces d'avions et fournit un accès libre aux données de vol.
+  homepage_url: https://opensky-network.org/
+  source_type: web_tool
+  pricing_model: free_account
+  account_required: true
+  api_available: true
+  free_api_available: true
+  difficulty_level: intermediate
+  categories: [aviation]
+  tags: [aviation, ads-b, vols]
+
+- slug: flightradar24
+  name: FlightRadar24
+  description: Suivi de vols en temps réel parmi les plus connus, avec historique de traces, informations d'aéroports et photos d'appareils.
+  homepage_url: https://www.flightradar24.com/
+  source_type: web_tool
+  pricing_model: freemium
+  difficulty_level: beginner
+  categories: [aviation]
+  tags: [aviation, suivi-vols, temps-reel]
+
+- slug: marinetraffic
+  name: MarineTraffic
+  description: Suivi des navires en temps réel via l'AIS, avec détails sur les ports, les types de navires et leurs traces passées.
+  homepage_url: https://www.marinetraffic.com/
+  source_type: web_tool
+  pricing_model: freemium
+  difficulty_level: beginner
+  categories: [navigation-maritime]
+  tags: [maritime, ais, navires, suivi]
+
+- slug: global-fishing-watch
+  name: Global Fishing Watch
+  description: Plateforme qui cartographie publiquement l'activité de pêche industrielle à partir de données AIS et satellite.
+  homepage_url: https://globalfishingwatch.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [navigation-maritime]
+  tags: [peche, maritime, satellite, transparence]
+
+- slug: openrailwaymap
+  name: OpenRailwayMap
+  description: Carte mondiale des réseaux ferroviaires construite à partir des données OpenStreetMap.
+  homepage_url: https://www.openrailwaymap.org/
+  source_type: web_tool
+  pricing_model: free
+  open_source: true
+  difficulty_level: beginner
+  categories: [transports-ferroviaires, cartographie]
+  tags: [ferroviaire, openstreetmap, cartographie]
+
+- slug: transport-data-gouv-fr
+  name: Transport.data.gouv.fr
+  description: Point d'accès national français aux données ouvertes de transport, des horaires aux réseaux en passant par la mobilité.
+  homepage_url: https://transport.data.gouv.fr/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [mobilite, infrastructure-transport]
+  tags: [transports, donnees-ouvertes, france, gtfs]

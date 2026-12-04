@@ -1,0 +1,38 @@
+slug: verifier-une-information
+title: Vérifier une information
+title_en: Verify a piece of information
+objective: Vérifier une affirmation ou une rumeur virale en remontant à sa source primaire et en la croisant avec des sources indépendantes.
+prerequisites: Savoir formuler une requête de recherche et garder l'esprit critique.
+difficulty_level: beginner
+position: 2
+steps:
+  - position: 1
+    title: Formuler l'affirmation à vérifier
+    description: Réduire la rumeur à une ou plusieurs affirmations précises et vérifiables (qui, quoi, où, quand) plutôt que de chercher la phrase entière.
+    recommended_sources: [google, duckduckgo]
+    tips: Notez l'affirmation telle quelle, avec la date et le support où vous l'avez vue.
+    precautions: Ne relayez pas l'affirmation pendant sa vérification ; même partagée pour la critiquer, elle s'amplifie.
+  - position: 2
+    title: Chercher un travail de vérification existant
+    description: Chercher si une organisation de fact-checking a déjà vérifié cette affirmation, en français comme dans d'autres langues.
+    recommended_sources: [google-fact-check-explorer, afp-factuel, les-decodeurs]
+    tips: Traduisez les mots-clés ; une rumeur vérifiée dans une langue ne l'est pas forcément dans la vôtre.
+    precautions: Vérifiez la date du travail de vérification ; une ancienne vérification peut être dépassée.
+  - position: 3
+    title: Remonter à la source primaire
+    description: Identifier la première publication de l'information et sa source d'origine, plutôt que les reprises successives.
+    recommended_sources: [google, wayback-machine]
+    tips: Les archives web permettent de dater une page même si elle a disparu depuis.
+    precautions: Un compte ou un site qui se présente comme une source n'en est pas forcément une.
+  - position: 4
+    title: Croiser des sources indépendantes
+    description: Vérifier que plusieurs sources réellement indépendantes confirment l'information, et pas des copies les unes des autres.
+    recommended_sources: [gdelt, bellingcat]
+    tips: Cherchez qui infirme ; celui qui contredit une information est souvent plus informatif que dix qui la répètent.
+    precautions: Deux articles qui citent la même dépêche ne constituent pas deux sources.
+  - position: 5
+    title: Conclure et documenter
+    description: Résumer le degré de confiance (confirmé, probable, non confirmé, faux) en conservant les liens vers chaque élément de preuve.
+    recommended_sources: [wayback-machine, singlefile]
+    tips: Archivez les pages qui servent de preuve pour qu'elles restent consultables.
+    precautions: Indiquez clairement ce qui reste incertain ; une vérification ne vaut que par sa transparence.

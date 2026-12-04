@@ -1,0 +1,112 @@
+# Visualisation, analyse de graphes, nettoyage de données et prise de notes.
+
+- slug: gephi
+  name: Gephi
+  description: Logiciel libre de visualisation et d'analyse de graphes, utilisé pour explorer des réseaux de toutes tailles.
+  homepage_url: https://gephi.org/
+  source_type: desktop
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: desktop
+  categories: [analyse-graphes, visualisation-donnees, outils-desktop]
+  tags: [graphes, visualisation, reseaux]
+
+- slug: cytoscape
+  name: Cytoscape
+  description: Plateforme libre spécialisée dans la visualisation de réseaux complexes, historiquement employée en bioinformatique et bien au-delà.
+  homepage_url: https://cytoscape.org/
+  source_type: desktop
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: desktop
+  categories: [analyse-graphes, visualisation-donnees, outils-desktop]
+  tags: [graphes, reseaux, visualisation]
+
+- slug: openrefine
+  name: OpenRefine
+  description: Outil libre de nettoyage et de transformation de données tabulaires, avec rapprochement assisté vers des références externes.
+  homepage_url: https://openrefine.org/
+  source_type: desktop
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: desktop
+  categories: [visualisation-donnees, automatisation]
+  tags: [nettoyage-de-donnees, reconciliation, donnees-tabulaires]
+
+- slug: obsidian
+  name: Obsidian
+  description: Prise de notes fondée sur des fichiers Markdown locaux reliés par des liens, pour construire une base de connaissances personnelle.
+  homepage_url: https://obsidian.md/
+  source_type: desktop
+  pricing_model: free
+  free_access_details: Gratuit pour un usage personnel ; les services en ligne et l'usage commercial relèvent d'offres payantes.
+  difficulty_level: beginner
+  interaction_type: desktop
+  categories: [prise-de-notes, outils-desktop]
+  tags: [notes, markdown, base-de-connaissances]
+
+- slug: joplin
+  name: Joplin
+  description: Application libre de prise de notes qui gère des notes Markdown synchronisables et chiffrables entre appareils.
+  homepage_url: https://joplinapp.org/
+  source_type: desktop
+  pricing_model: freemium
+  open_source: true
+  supported_platforms: [windows, macos, linux, android, ios]
+  difficulty_level: beginner
+  interaction_type: desktop
+  categories: [prise-de-notes, outils-desktop]
+  tags: [notes, markdown, chiffrement, multiplateforme]
+
+- slug: zotero
+  name: Zotero
+  description: Gestionnaire de références bibliographiques libre, qui collecte, organise et cite les sources d'un travail de recherche.
+  homepage_url: https://www.zotero.org/
+  source_type: desktop
+  pricing_model: free
+  free_tier_limits: Stockage en ligne gratuit limité ; au-delà, un abonnement est nécessaire.
+  open_source: true
+  difficulty_level: beginner
+  interaction_type: desktop
+  categories: [prise-de-notes, recherche-academique]
+  tags: [bibliographie, citations, recherche]
+
+- slug: excalidraw
+  name: Excalidraw
+  description: Tableau blanc virtuel au tracé volontairement esquissé, pensé pour expliquer des idées par des schémas et des croquis.
+  homepage_url: https://excalidraw.com/
+  source_type: web_tool
+  pricing_model: free
+  open_source: true
+  self_hostable: true
+  difficulty_level: beginner
+  categories: [visualisation-donnees]
+  tags: [schemas, tableau-blanc, diagrammes]
+
+- slug: datasette
+  name: Datasette
+  description: Outil qui publie des bases SQLite en un site web explorable, avec requêtage, facettes et API JSON.
+  homepage_url: https://datasette.io/
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  self_hostable: true
+  difficulty_level: intermediate
+  interaction_type: mixed
+  categories: [visualisation-donnees, applications-autohebergeables, outils-cli]
+  tags: [sqlite, donnees, exploration, publication]
+
+- slug: cyberchef
+  name: CyberChef
+  description: Couteau suisse web du GCHQ pour décoder, convertir, hacher et analyser des données sans écrire de code.
+  homepage_url: https://gchq.github.io/CyberChef/
+  source_type: web_tool
+  pricing_model: free
+  open_source: true
+  self_hostable: true
+  difficulty_level: intermediate
+  categories: [analyse-formats, integrite]
+  tags: [decodage, conversion, hash, operations]

@@ -1,0 +1,44 @@
+slug: verifier-entreprise-francaise
+title: Vérifier une entreprise française
+title_en: Verify a French company
+objective: Rassembler les informations officielles publiquement disponibles sur une société française, de son identité à sa vie légale.
+prerequisites: Connaître le nom de l'entreprise ; disposer de son SIREN, si vous l'avez déjà, accélère toutes les étapes.
+difficulty_level: beginner
+position: 4
+steps:
+  - position: 1
+    title: Obtenir les identifiants officiels
+    description: Retrouver le SIREN, le siège et la forme juridique via la recherche unifiée des registres publics.
+    recommended_sources: [annuaire-des-entreprises, api-recherche-d-entreprises]
+    tips: Cherchez d'abord par nom, puis gardez le SIREN comme fil conducteur pour toutes les autres sources.
+    precautions: Deux sociétés peuvent porter des noms proches ; vérifiez toujours le SIREN retenu.
+  - position: 2
+    title: Identifier dirigeants et capital
+    description: Consulter le Registre National des Entreprises pour les dirigeants, les bénéficiaires effectifs et les actes.
+    recommended_sources: [inpi-data, annuaire-des-entreprises]
+    tips: Croisez les actes avec les annonces ; une date commune confirme souvent un même événement.
+    precautions: Les données personnelles des dirigeants ne peuvent être collectées que pour une finalité légitime et encadrée (RGPD).
+  - position: 3
+    title: Suivre la vie légale
+    description: Vérifier les annonces au greffe, des créations et ventes aux procédures collectives et radiations.
+    recommended_sources: [bodacc]
+    tips: Une procédure collective récente change souvent la lecture de toute la vie de la société.
+    precautions: L'absence d'annonce à une date donnée ne prouve pas l'absence d'événement.
+  - position: 4
+    title: Élargir aux publications officielles
+    description: Croiser le Journal officiel et les données statistiques de l'INSEE pour confirmer l'identité et contextualiser l'activité.
+    recommended_sources: [journal-officiel, insee]
+    tips: Les nomenclatures de l'INSEE aident à comparer l'activité déclarée avec l'activité réelle.
+    precautions: Ne confondez pas le siège social et le lieu d'exploitation.
+  - position: 5
+    title: Contextualiser avec l'open data
+    description: Appuyer l'analyse sur les jeux de données publics français liés au secteur ou à la zone de la société.
+    recommended_sources: [data-gouv-fr, insee]
+    tips: Un jeu de données daté doit être rapproché de la période étudiée, pas de la situation actuelle.
+    precautions: Les jeux de données peuvent être lacunaires ; notez leur date et leur périmètre.
+  - position: 6
+    title: Étendre aux registres étrangers si besoin
+    description: Si la société appartient à un groupe international, vérifier les entités liées via les registres étrangers et les identifiants LEI.
+    recommended_sources: [opencorporates, gleif, companies-house]
+    tips: L'identifiant LEI permet de rattacher une filiale à son groupe sans ambiguïté.
+    precautions: Les règles de publicité des registres varient selon les pays ; l'absence de données n'est pas une preuve d'absence d'activité.

@@ -1,0 +1,66 @@
+# --- Secrets and local configuration ----------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# --- Editors / OS ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# --- AI tooling --------------------------------------------------------------
+.opencode/
+.claude/
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Node --------------------------------------------------------------------
+node_modules/
+/frontend/.svelte-kit/
+/frontend/build/
+/frontend/src/route_meta_data.json
+npm-debug.log*
+
+# --- Docker ------------------------------------------------------------------
+# Container data and image exports never live in the repository.
+*.tar
+*.tar.gz
+backups/
+*.dump
+
+# --- Data evidence -----------------------------------------------------------
+# OSINT captures (screenshots, HAR, raw HTML...) stay on disk, not in git.
+/data/evidence/
+/data/raw/
+/data/cache/
+*.har
+*.pcap
+*.pcapng
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Misc --------------------------------------------------------------------
+*.log
+.tmp/
+tmp/

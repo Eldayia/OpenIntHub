@@ -1,0 +1,154 @@
+# OpenINT Hub - self-hosted OSINT resource catalog.
+#
+# Services
+#   openint-db      PostgreSQL 16 (internal only, no host port)
+#   openint-api     FastAPI (internal only)
+#   openint-worker  verification worker (internal + egress network only)
+#   openint-web     SvelteKit (adapter-node), the only service on the `proxy`
+#                   network; published on the host for dev access only
+#
+# Networks
+#   proxy           EXTERNAL, shared with the reverse proxy (e.g. Nginx Proxy
+#                   Manager). Compose never creates it. If it is missing,
+#                   `docker compose up` fails with
+#                   "network proxy declared as external, but could not be
+#                   found". Create it once on a dev machine with:
+#                       docker network create proxy
+#                   (`make dev` does this for you.)
+#   openint-front   web + api (internal: no internet access)
+#   openint-back    api + worker + db (internal: no internet access)
+#   openint-egress  worker only: internet access for source verification checks
+#
+# Build contexts are the repository root (Dockerfiles live in backend/ and
+# frontend/), so the root .dockerignore applies to both builds.
+
+name: openint-hub
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-backend-build: &backend-build
+  context: .
+  dockerfile: backend/Dockerfile
+
+x-backend-env: &backend-env
+  DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in .env (see .env.example)}
+  OPENINT_SECRET_KEY: ${OPENINT_SECRET_KEY:?OPENINT_SECRET_KEY must be set in .env (see .env.example)}
+  TZ: ${TZ:-Europe/Paris}
+
+services:
+  openint-db:
+    image: postgres:16-alpine
+    container_name: openint-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openint}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env (see .env.example)}
+      POSTGRES_DB: ${POSTGRES_DB:-openint}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ${OPENINT_DATA_ROOT:-/srv/docker/tools/openint-hub}/postgres:/var/lib/postgresql/data
+    networks:
+      - openint-back
+    healthcheck:
+      # "$$" is escaped so the variables are resolved inside the container.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: ${OPENINT_DB_CPUS:-1.0}
+          memory: ${OPENINT_DB_MEMORY:-1g}
+
+  openint-api:
+    build: *backend-build
+    image: openint-hub-api:local
+    container_name: openint-api
+    restart: unless-stopped
+    environment: *backend-env
+    networks:
+      - openint-front
+      - openint-back
+    depends_on:
+      openint-db:
+        condition: service_healthy
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: ${OPENINT_API_CPUS:-0.5}
+          memory: ${OPENINT_API_MEMORY:-256M}
+
+  openint-worker:
+    # Same image as openint-api, different entrypoint.
+    build: *backend-build
+    image: openint-hub-api:local
+    container_name: openint-worker
+    restart: unless-stopped
+    command: ["python", "-m", "app.workers.main"]
+    # The image HEALTHCHECK probes the API port, which the worker does not
+    # serve. Disabled until the real job loop ships its own liveness check.
+    healthcheck:
+      disable: true
+    environment: *backend-env
+    networks:
+      - openint-back
+      - openint-egress
+    depends_on:
+      openint-db:
+        condition: service_healthy
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: ${OPENINT_WORKER_CPUS:-0.5}
+          memory: ${OPENINT_WORKER_MEMORY:-256M}
+
+  openint-web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: openint-hub-web:local
+    container_name: openint-web
+    restart: unless-stopped
+    environment:
+      # Public origin of the app, used by adapter-node to build absolute
+      # URLs. Must be a valid http(s) URL (an empty value crashes the server
+      # at startup): keep it in sync with the URL used to reach the app.
+      ORIGIN: ${OPENINT_ORIGIN:-http://localhost:${OPENINT_HTTP_PORT:-3080}}
+      # Internal base URL used by the SvelteKit server for API calls.
+      API_URL: http://openint-api:8000
+      TZ: ${TZ:-Europe/Paris}
+    ports:
+      # Dev-only direct access. In production the reverse proxy reaches the
+      # container through the `proxy` network (upstream openint-web:3000).
+      - "${OPENINT_HTTP_PORT:-3080}:3000"
+    networks:
+      - proxy
+      - openint-front
+    depends_on:
+      openint-api:
+        condition: service_healthy
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: ${OPENINT_WEB_CPUS:-0.5}
+          memory: ${OPENINT_WEB_MEMORY:-256M}
+
+networks:
+  proxy:
+    name: proxy
+    external: true
+  openint-front:
+    internal: true
+  openint-back:
+    internal: true
+  openint-egress: {}

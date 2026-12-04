@@ -1,0 +1,11 @@
+{
+	"extends": "$app/tsconfig",
+	"include": ["src", "vite.config.ts"],
+	// The service worker runs with the WebWorker lib instead of the DOM one:
+	// it is type-checked by tsconfig.service-worker.json (see `npm run check`).
+	"exclude": ["src/service-worker.ts"],
+	"compilerOptions": {
+		"sourceMap": true,
+		"strict": true
+	}
+}

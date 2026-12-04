@@ -1,0 +1,44 @@
+slug: veille-cybersecurite
+title: Monter une veille cybersécurité
+title_en: Run a cybersecurity watch
+objective: Suivre les vulnérabilités et les menaces qui concernent vos systèmes, prioriser ce qui est réellement exploité et centraliser les indicateurs utiles.
+prerequisites: Connaître le vocabulaire de base, comme CVE, correctif et IOC.
+difficulty_level: intermediate
+position: 5
+steps:
+  - position: 1
+    title: S'appuyer sur les sources institutionnelles
+    description: Suivre les alertes et avis des autorités françaises pour des recommandations claires et directement applicables.
+    recommended_sources: [cert-fr, anssi]
+    tips: Abonnez-vous aux flux de publication plutôt que de consulter les sites à la main.
+    precautions: Une alerte nationale peut ne pas concerner votre périmètre ; lisez les systèmes visés.
+  - position: 2
+    title: Suivre les vulnérabilités
+    description: Rechercher les CVE publiées et leurs analyses enrichies, des scores aux références techniques.
+    recommended_sources: [cve, nvd, euvd]
+    tips: Cherchez par produit et version, pas seulement par identifiant CVE.
+    precautions: Une CVE sans correctif publié mérite une note d'exposition, pas une note de panique.
+  - position: 3
+    title: Prioriser
+    description: Croiser le catalogue des vulnérabilités activement exploitées et les scores de probabilité d'exploitation pour trier.
+    recommended_sources: [cisa-kev, first-epss]
+    tips: Traitez d'abord ce qui figure dans les deux sources ; c'est le signal le plus fort.
+    precautions: Un score élevé ne dit rien de votre exposition réelle ; croisez avec votre inventaire.
+  - position: 4
+    title: Surveiller ses dépendances
+    description: Vérifier les paquets et versions que vous maintenez contre les bases de vulnérabilités et les avis des dépôts.
+    recommended_sources: [osv, github-security-advisories]
+    tips: Interrogez par écosystème et par version pour couvrir les dépendances transitives.
+    precautions: Une version non touchée aujourd'hui peut l'être demain ; la veille est continue.
+  - position: 5
+    title: Se référer aux frameworks
+    description: Classer les observations avec ATT&CK et chercher des contre-mesures documentées avec D3FEND.
+    recommended_sources: [mitre-attack, mitre-d3fend]
+    tips: Nommer une technique avec son identifiant permet de partager vos observations sans ambiguïté.
+    precautions: Un rapprochement de techniques n'identifie pas un attaquant ; restez factuel.
+  - position: 6
+    title: Collecter et partager des indicateurs
+    description: Récupérer les IOC publics et les centraliser dans une plateforme de partage pour les croiser avec vos propres observations.
+    recommended_sources: [urlhaus, threatfox, malwarebazaar, misp, opencti]
+    tips: Privilégiez les indicateurs sourcés et datés ; un IOC sans contexte perd presque toute sa valeur.
+    precautions: N'ouvrez jamais un échantillon de malware hors d'un environnement isolé, et ne rejouez pas une URL malveillante depuis votre poste.

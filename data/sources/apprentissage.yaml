@@ -1,0 +1,91 @@
+# Cours, laboratoires autorisés, challenges et méthodologies.
+
+- slug: tryhackme
+  name: TryHackMe
+  description: Plateforme d'apprentissage de la cybersécurité orientée pratique, avec des salles guidées du débutant au niveau avancé.
+  homepage_url: https://tryhackme.com/
+  source_type: learning
+  pricing_model: freemium
+  difficulty_level: beginner
+  categories: [laboratoires-autorises, cours]
+  tags: [cybersecurite, apprentissage, labs, pratique]
+
+- slug: hack-the-box-academy
+  name: Hack The Box Academy
+  description: Académie de Hack The Box proposant des modules structurés sur l'attaque et la défense, avec laboratoires pratiques.
+  homepage_url: https://academy.hackthebox.com/
+  source_type: learning
+  pricing_model: freemium
+  difficulty_level: intermediate
+  categories: [cours, laboratoires-autorises]
+  tags: [cybersecurite, hacking, cours, labs]
+
+- slug: root-me
+  name: Root-Me
+  description: Plateforme francophone de référence pour s'entraîner à la sécurité informatique par des challenges, épreuves OSINT comprises.
+  homepage_url: https://www.root-me.org/
+  source_type: learning
+  pricing_model: freemium
+  difficulty_level: beginner
+  categories: [challenges-osint, ctf, communautes]
+  tags: [challenges, francophone, hacking, osint]
+
+- slug: portswigger-web-security-academy
+  name: PortSwigger Web Security Academy
+  description: Formation gratuite de PortSwigger sur la sécurité des applications web, avec des laboratoires pratiques en libre accès.
+  homepage_url: https://portswigger.net/web-security
+  source_type: learning
+  pricing_model: free
+  publisher: PortSwigger
+  difficulty_level: intermediate
+  categories: [cours, laboratoires-autorises]
+  tags: [securite-web, formation, labs, burp]
+
+- slug: osint-dojo
+  name: OSINT Dojo
+  description: Communauté d'apprentissage OSINT qui propose des challenges réalistes et des solutions documentées pour progresser pas à pas.
+  homepage_url: https://www.osintdojo.com/
+  source_type: learning
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [challenges-osint, communautes]
+  tags: [challenges, osint, communaute, apprentissage]
+
+- slug: picoctf
+  name: picoCTF
+  description: Concours CTF éducatif créé par Carnegie Mellon University, pensé pour les débutants et les étudiants.
+  homepage_url: https://picoctf.org/
+  source_type: learning
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [ctf, challenges-osint]
+  tags: [ctf, education, debutants]
+
+- slug: overthewire
+  name: OverTheWire
+  description: Suite de wargames en ligne pour apprendre les bases de Linux, de la sécurité et du travail en ligne de commande.
+  homepage_url: https://overthewire.org/
+  source_type: learning
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [ctf, tutoriels]
+  tags: [wargames, linux, ssh, debutants]
+
+- slug: opensecuritytraining2
+  name: OpenSecurityTraining2
+  description: Plateforme de cours ouverts de sécurité informatique de niveau universitaire, couvrant notamment l'analyse binaire et le reverse engineering.
+  homepage_url: https://ost2.fyi/
+  source_type: learning
+  difficulty_level: advanced
+  categories: [cours]
+  tags: [cours, reverse-engineering, bas-niveau]
+
+- slug: owasp
+  name: OWASP
+  description: Fondation communautaire mondiale dédiée à la sécurité des applications, connue pour ses projets de référence comme le Top 10.
+  homepage_url: https://owasp.org/
+  source_type: documentation
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [bases-connaissances, methodologies]
+  tags: [securite-applicative, guides, communaute, top-10]

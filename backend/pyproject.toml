@@ -1,0 +1,78 @@
+[project]
+name = "openint-hub-backend"
+version = "0.1.0"
+description = "OpenINT Hub API and verification worker"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.6",
+    "itsdangerous>=2.2",
+    # [asyncio] pulls greenlet, required by app/db.py's async engine.
+    "sqlalchemy[asyncio]>=2.0.36",
+    "alembic>=1.14",
+    "psycopg[binary]>=3.2",
+    "httpx>=0.28",
+    "argon2-cffi>=23.1",
+    "pyotp>=2.9",
+    "python-multipart>=0.0.9",
+    "pyyaml>=6.0.2",
+    "jsonschema>=4.23",
+    "typer>=0.12",
+    "dnspython>=2.7",
+    "croniter>=3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "pytest-socket>=0.7",
+    "testcontainers[postgres]>=4.15",
+    "respx>=0.22",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-PyYAML>=6.0",
+    "types-croniter>=6.2",
+    "types-jsonschema>=4.23",
+    "types-requests>=2.32",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Network isolation: Python sockets are blocked except for the Docker unix
+# socket (testcontainers) and localhost (mapped container ports, ryuk). The
+# database driver (libpq) is C code and is not affected either way. Tests
+# that must prove no network access (SSRF guards) opt in with the
+# `socket_disabled` fixture or the `disable_socket` marker, which still
+# honours --allow-hosts for the restricted case.
+addopts = "-ra --strict-markers --disable-socket --allow-unix-socket --allow-hosts=localhost,127.0.0.1,::1"
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["app", "tests"]
+
+[[tool.mypy.overrides]]
+# Untyped third-party test dependencies.
+module = ["testcontainers.*", "docker.*"]
+ignore_missing_imports = true

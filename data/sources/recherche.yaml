@@ -1,0 +1,128 @@
+# Moteurs de recherche généralistes, métamoteurs et recherche académique.
+
+- slug: google
+  name: Google
+  description: Moteur de recherche généraliste le plus utilisé au monde, qui indexe pages web, images et documents.
+  homepage_url: https://www.google.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [moteurs-de-recherche]
+  tags: [recherche, generaliste]
+
+- slug: bing
+  name: Bing
+  description: Moteur de recherche généraliste de Microsoft, utile pour obtenir des résultats différents de ceux de Google.
+  homepage_url: https://www.bing.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [moteurs-de-recherche]
+  tags: [recherche, microsoft, generaliste]
+
+- slug: duckduckgo
+  name: DuckDuckGo
+  description: Moteur de recherche qui ne profile pas ses utilisateurs et met en avant la protection de la vie privée.
+  homepage_url: https://duckduckgo.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [moteurs-de-recherche, navigation-privee]
+  tags: [recherche, vie-privee, anti-tracking]
+
+- slug: brave-search
+  name: Brave Search
+  description: Moteur de recherche indépendant développé par Brave, qui s'appuie sur son propre index.
+  homepage_url: https://search.brave.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [moteurs-de-recherche, navigation-privee]
+  tags: [recherche, independant, vie-privee]
+
+- slug: searxng
+  name: SearXNG
+  description: Métamoteur de recherche libre qui agrège les résultats de nombreux moteurs sans transmettre de données personnelles aux sources interrogées.
+  homepage_url: https://docs.searxng.org/
+  source_type: self_hostable
+  pricing_model: free
+  open_source: true
+  self_hostable: true
+  difficulty_level: intermediate
+  categories: [moteurs-de-recherche, applications-autohebergeables]
+  tags: [recherche, metamoteur, auto-heberge, vie-privee]
+
+- slug: google-scholar
+  name: Google Scholar
+  description: Moteur de recherche dédié aux publications académiques, aux thèses et aux citations, tous domaines confondus.
+  homepage_url: https://scholar.google.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [recherche-academique, publications-scientifiques]
+  tags: [academique, citations, articles]
+
+- slug: openalex
+  name: OpenAlex
+  description: Catalogue ouvert et interrogeable des travaux scientifiques, de leurs auteurs et de leurs institutions, conçu comme le successeur de Microsoft Academic Graph.
+  homepage_url: https://openalex.org/
+  source_type: web_tool
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  categories: [recherche-academique, publications-scientifiques]
+  tags: [academique, citations, api, science-ouverte]
+
+- slug: semantic-scholar
+  name: Semantic Scholar
+  description: Moteur de recherche scientifique développé par l'Allen Institute for AI, qui analyse le contenu des articles pour en faciliter l'exploration.
+  homepage_url: https://www.semanticscholar.org/
+  source_type: web_tool
+  difficulty_level: beginner
+  categories: [recherche-academique, publications-scientifiques]
+  tags: [academique, ia, citations]
+
+- slug: hal
+  name: HAL
+  description: Archive ouverte pluridisciplinaire française où les chercheurs déposent leurs articles et prépublications en accès libre.
+  homepage_url: https://hal.science/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: France et international
+  difficulty_level: beginner
+  categories: [recherche-academique, publications-scientifiques]
+  tags: [academique, archive-ouverte, france, science-ouverte]
+
+- slug: arxiv
+  name: arXiv
+  description: Archive de prépublications scientifiques de référence en physique, mathématiques et informatique.
+  homepage_url: https://arxiv.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [recherche-academique, publications-scientifiques]
+  tags: [academique, prepublications, science]
+
+- slug: crossref
+  name: Crossref
+  description: Agence d'enregistrement des identifiants DOI qui met à disposition les métadonnées d'une grande partie de la production scientifique mondiale.
+  homepage_url: https://www.crossref.org/
+  source_type: web_tool
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  difficulty_level: intermediate
+  categories: [recherche-academique, publications-scientifiques]
+  tags: [doi, metadonnees, academique, api]
+
+- slug: pubmed
+  name: PubMed
+  description: Base bibliographique de référence en médecine et sciences de la vie, maintenue par la National Library of Medicine américaine.
+  homepage_url: https://pubmed.ncbi.nlm.nih.gov/
+  source_type: web_tool
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  difficulty_level: beginner
+  categories: [recherche-academique, publications-scientifiques]
+  tags: [biomedical, citations, bibliographie]

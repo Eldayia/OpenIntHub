@@ -1,0 +1,44 @@
+slug: parcours-debutant-osint
+title: Parcours débutant en OSINT
+title_en: Beginner OSINT path
+objective: Acquérir les réflexes de base de l'OSINT, chercher efficacement, garder un cadre légal, protéger ses traces et organiser son travail.
+prerequisites: Aucune.
+difficulty_level: beginner
+position: 7
+steps:
+  - position: 1
+    title: Comprendre l'OSINT et son cadre
+    description: Découvrir les domaines couverts par l'OSINT à travers les annuaires de référence et rappeler les règles légales qui s'appliquent.
+    recommended_sources: [awesome-osint, osint-framework, cnil]
+    tips: Parcourez un annuaire une fois par mois ; c'est le meilleur moyen de suivre l'écosystème.
+    precautions: Collecter des données publiques n'autorise pas n'importe quel usage ; la finalité et le RGPD encadrent votre travail.
+  - position: 2
+    title: Chercher plus efficacement
+    description: Varier les moteurs et employer les opérateurs avancés pour dépasser les premiers résultats.
+    recommended_sources: [google, duckduckgo, brave-search]
+    tips: Changez de moteur quand vous tournez en rond ; leurs index diffèrent vraiment.
+    precautions: Vos requêtes révèlent ce que vous cherchez ; sachez ce que vous acceptez de révéler.
+  - position: 3
+    title: Se former par la pratique
+    description: Suivre des parcours guidés et résoudre des challenges pour ancrer les méthodes par l'exercice.
+    recommended_sources: [tryhackme, osint-dojo, root-me]
+    tips: Un challenge par semaine vaut mieux que dix tutos parcourus passivement.
+    precautions: Restez dans les périmètres d'entraînement prévus par les plateformes ; aucune cible réelle sans autorisation.
+  - position: 4
+    title: Protéger ses propres traces
+    description: Adopter une hygiène numérique de base et vérifier ses fuites avant d'en chercher chez d'autres.
+    recommended_sources: [privacy-guides, eff-surveillance-self-defense, coveryourtracks, dnsleaktest]
+    tips: Testez votre empreinte de navigateur avant et après chaque changement pour mesurer l'effet réel.
+    precautions: Aucun outil n'apporte l'anonymat complet ; définissez d'abord contre qui vous vous protégez.
+  - position: 5
+    title: Organiser et archiver
+    description: Tenir des notes structurées et conserver les pages qui servent de preuve au fil de l'enquête.
+    recommended_sources: [obsidian, joplin, singlefile]
+    tips: Notez l'URL, la date de consultation et le doute éventuel pour chaque élément collecté.
+    precautions: Une preuve non archivée peut disparaître ; sans copie, votre raisonnement perd sa base.
+  - position: 6
+    title: Rejoindre la communauté
+    description: Suivre les praticiens, échanger autour des méthodes et continuer à apprendre auprès des autres.
+    recommended_sources: [osint-fr, bellingcat]
+    tips: Partagez vos méthodes, pas vos cibles ; c'est ce qui fait avancer tout le monde.
+    precautions: Ne partagez jamais de données personnelles de tierces personnes, même à titre d'exemple.

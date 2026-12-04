@@ -1,0 +1,55 @@
+# Both images are built from the repository root (see compose.yaml:
+# `dockerfile: backend/Dockerfile` and `frontend/Dockerfile`), so this file
+# keeps secrets, VCS data, local environments and data out of every image.
+
+# VCS, CI, editors, AI tooling
+**/.git
+.github
+**/.idea
+**/.vscode
+**/.DS_Store
+**/.opencode
+**/.claude
+
+# Secrets and local configuration (never bake them into an image)
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+
+# Python
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
+**/.venv
+**/venv
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.coverage
+**/htmlcov
+
+# Node
+**/node_modules
+**/.svelte-kit
+frontend/build
+**/npm-debug.log*
+
+# Data, backups, logs (the backend image ships data/: only the evidence,
+# raw captures and cache directories stay out of it)
+data/evidence
+data/raw
+data/cache
+backups
+**/*.log
+**/*.dump
+
+# Not needed inside the images
+docker
+docs
+scripts
+integrations
+browser-extension
+*.md
+LICENSE
+Makefile

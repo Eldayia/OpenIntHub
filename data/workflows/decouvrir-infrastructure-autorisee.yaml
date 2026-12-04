@@ -1,0 +1,44 @@
+slug: decouvrir-infrastructure-autorisee
+title: Découvrir une infrastructure de façon autorisée
+title_en: Discover infrastructure the authorized way
+objective: Établir une vue d'ensemble de l'infrastructure technique d'une organisation (domaines, DNS, ASN, technologies) en s'appuyant uniquement sur de l'analyse passive.
+prerequisites: Connaître les notions de base que sont le nom de domaine, l'adresse IP et le certificat.
+difficulty_level: intermediate
+position: 3
+steps:
+  - position: 1
+    title: Délimiter le périmètre autorisé
+    description: Vérifier que l'analyse rentre dans un périmètre autorisé et s'en tenir à des sources passives, donc à des données déjà collectées par des tiers.
+    recommended_sources: [osint-framework, awesome-osint]
+    tips: Documentez le périmètre par écrit avant de commencer, pour vous comme pour votre commanditaire.
+    precautions: L'analyse passive ne remplace jamais une autorisation explicite pour des tests actifs sur un système.
+  - position: 2
+    title: Énumérer les domaines et sous-domaines
+    description: Recenser les noms associés à l'organisation via les journaux de transparence des certificats et les analyses de pages déjà publiques.
+    recommended_sources: [crt-sh, urlscan-io]
+    tips: Croisez plusieurs sources d'énumération ; aucune n'est exhaustive.
+    precautions: Un sous-domaine découvert n'appartient pas forcément à la cible ; vérifiez avant de le rapprocher.
+  - position: 3
+    title: Interroger les données d'enregistrement
+    description: Consulter les enregistrements RDAP et WHOIS des domaines, du registrar aux dates clés en passant par les contacts publiés.
+    recommended_sources: [icann-lookup, rdap, ripe-database]
+    tips: Les données d'enregistrement sont de plus en plus souvent masquées ; c'est normal, notez-le simplement.
+    precautions: Les éventuelles données personnelles trouvées ne peuvent servir qu'à la finalité de votre analyse.
+  - position: 4
+    title: Cartographier le DNS
+    description: Vérifier la résolution des noms, les serveurs faisant autorité et la chaîne de délégation DNS.
+    recommended_sources: [dnsviz, google-public-dns]
+    tips: Comparez les réponses de plusieurs résolveurs pour repérer des différences de configuration.
+    precautions: Interrogez la DNS publique, jamais des serveurs internes à la cible.
+  - position: 5
+    title: Identifier ASN et hébergement
+    description: Déterminer qui annonce les préfixes IP utilisés par la cible et chez quels opérateurs elle est hébergée.
+    recommended_sources: [ripestat, bgp-tools, hurricane-electric-bgp-toolkit]
+    tips: Un même ASN peut héberger des millions de sites ; son rapprochement avec la cible doit être documenté.
+    precautions: Les données de routage évoluent en permanence ; datez toujours vos observations.
+  - position: 6
+    title: Identifier les technologies et historiser
+    description: Reconnaître les technologies visibles dans les pages publiques et conserver des instantanés des pages analysées.
+    recommended_sources: [wappalyzer, urlscan-io, wayback-machine]
+    tips: Appuyez-vous sur des analyses déjà publiées par des tiers plutôt que de rejouer les requêtes vous-même.
+    precautions: Aucun scan actif (ports, vulnérabilités, injections) sans autorisation écrite explicite.

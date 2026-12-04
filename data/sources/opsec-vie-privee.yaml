@@ -1,0 +1,77 @@
+# Protection des données, sécurité des comptes et hygiène numérique.
+
+- slug: privacy-guides
+  name: Privacy Guides
+  description: Ressource communautaire de référence qui recommande des outils et des pratiques pour protéger sa vie privée numérique.
+  homepage_url: https://www.privacyguides.org/
+  source_type: documentation
+  pricing_model: free
+  open_source: true
+  difficulty_level: beginner
+  categories: [guides-bonnes-pratiques, hygiene-numerique]
+  tags: [vie-privee, recommandations, outils, guides]
+
+- slug: eff-surveillance-self-defense
+  name: EFF Surveillance Self-Defense
+  description: Guides pratiques de l'Electronic Frontier Foundation pour se protéger de la surveillance numérique, du débutant à l'expert.
+  homepage_url: https://ssd.eff.org/
+  source_type: documentation
+  pricing_model: free
+  publisher: Electronic Frontier Foundation
+  difficulty_level: beginner
+  categories: [guides-bonnes-pratiques, protection-donnees]
+  tags: [surveillance, vie-privee, eff, guides]
+
+- slug: security-in-a-box
+  name: Security in a Box
+  description: Guide de sécurité numérique pour militantes, journalistes et défenseurs des droits humains, maintenu par Tactical Tech.
+  homepage_url: https://securityinabox.org/
+  source_type: documentation
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [guides-bonnes-pratiques, hygiene-numerique]
+  tags: [securite-numerique, guides, defenseurs-des-droits]
+
+- slug: coveryourtracks
+  name: Cover Your Tracks
+  description: Test en ligne de l'EFF qui montre l'empreinte de votre navigateur et si les traceurs vous suivent d'un site à l'autre.
+  homepage_url: https://coveryourtracks.eff.org/
+  source_type: web_tool
+  pricing_model: free
+  publisher: Electronic Frontier Foundation
+  difficulty_level: beginner
+  categories: [verification-expositions, navigation-privee]
+  tags: [empreinte-numerique, fingerprinting, vie-privee]
+
+- slug: dnsleaktest
+  name: DNSLeakTest
+  description: Tests en ligne qui vérifient si vos requêtes DNS fuient vers des serveurs inattendus, notamment lors de l'usage d'un VPN.
+  homepage_url: https://www.dnsleaktest.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [verification-expositions]
+  tags: [dns, vpn, fuite, test]
+
+- slug: 2fa-directory
+  name: 2FA Directory
+  description: Annuaire communautaire des sites et services proposant l'authentification à deux facteurs, avec les méthodes supportées.
+  homepage_url: https://2fa.directory/
+  source_type: documentation
+  pricing_model: free
+  open_source: true
+  difficulty_level: beginner
+  categories: [securite-comptes]
+  tags: [2fa, authentification, annuaire]
+
+- slug: cnil
+  name: CNIL
+  description: Autorité française de protection des données personnelles, qui publie la réglementation, des guides pratiques et des conseils d'hygiène numérique.
+  homepage_url: https://www.cnil.fr/
+  source_type: documentation
+  pricing_model: free
+  publisher: Commission nationale de l'informatique et des libertés
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [protection-donnees, guides-bonnes-pratiques, institutions-publiques]
+  tags: [rgpd, donnees-personnelles, france, droits]

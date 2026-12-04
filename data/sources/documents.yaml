@@ -1,0 +1,75 @@
+# Extraction de texte, OCR, métadonnées et analyse de fichiers.
+
+- slug: apache-tika
+  name: Apache Tika
+  description: Boîte à outils Apache qui détecte le type d'un fichier et en extrait le texte et les métadonnées, pour des centaines de formats.
+  homepage_url: https://tika.apache.org/
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: cli
+  categories: [extraction-texte, metadonnees-documents, analyse-formats]
+  tags: [extraction, metadonnees, formats, apache]
+
+- slug: tesseract-ocr
+  name: Tesseract OCR
+  description: Moteur OCR libre développé à l'origine par Hewlett-Packard, désormais maintenu en open source et considéré comme une référence.
+  homepage_url: https://github.com/tesseract-ocr/tesseract
+  repository_url: https://github.com/tesseract-ocr/tesseract
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: cli
+  categories: [ocr, ocr-documents, outils-cli]
+  tags: [ocr, reconnaissance-de-texte, images]
+
+- slug: ocrmypdf
+  name: OCRmyPDF
+  description: Outil qui ajoute une couche de texte issue de l'OCR aux PDF scannés, en préservant la mise en page du document d'origine.
+  homepage_url: https://ocrmypdf.readthedocs.io/
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: cli
+  categories: [ocr-documents, analyse-pdf, outils-cli]
+  tags: [ocr, pdf, texte-searchable]
+
+- slug: poppler
+  name: Poppler
+  description: Bibliothèque libre de rendu PDF héritière de xpdf, qui fournit les utilitaires standards d'extraction et d'inspection des PDF.
+  homepage_url: https://poppler.freedesktop.org/
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: cli
+  categories: [analyse-pdf, extraction-texte, outils-cli]
+  tags: [pdf, extraction, rendu]
+
+- slug: qpdf
+  name: qpdf
+  description: Outil en ligne de commande pour transformer et inspecter des PDF, de la fusion au chiffrement en passant par la linéarisation.
+  homepage_url: https://qpdf.sourceforge.io/
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: cli
+  categories: [analyse-pdf, outils-cli]
+  tags: [pdf, structure, cli]
+
+- slug: stirling-pdf
+  name: Stirling PDF
+  description: Suite web auto-hébergeable de manipulation de PDF, de la découpe et de la fusion à la conversion en passant par l'OCR.
+  homepage_url: https://github.com/Stirling-Tools/Stirling-PDF
+  repository_url: https://github.com/Stirling-Tools/Stirling-PDF
+  source_type: self_hostable
+  pricing_model: free
+  open_source: true
+  self_hostable: true
+  difficulty_level: intermediate
+  categories: [analyse-pdf, applications-autohebergeables]
+  tags: [pdf, auto-heberge, manipulation]

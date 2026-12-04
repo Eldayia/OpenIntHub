@@ -1,0 +1,54 @@
+# Fact-checking, agences de presse et analyse des médias.
+
+- slug: afp-factuel
+  name: AFP Factuel
+  description: Service de vérification des faits de l'Agence France-Presse, qui documente et démonte les désinformations virales en français.
+  homepage_url: https://factuel.afp.com/
+  source_type: web_tool
+  pricing_model: free
+  publisher: Agence France-Presse
+  difficulty_level: beginner
+  categories: [verification-informations, agences-presse]
+  tags: [fact-checking, desinformation, france, presse]
+
+- slug: google-fact-check-explorer
+  name: Google Fact Check Explorer
+  description: Moteur qui recense les articles de fact-checking publiés par des organisations du monde entier, avec navigation par sujet.
+  homepage_url: https://toolbox.google.com/factcheck/explorer
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [verification-informations, desinformation]
+  tags: [fact-checking, desinformation, moteur-de-recherche]
+
+- slug: les-decodeurs
+  name: Les Décodeurs
+  description: Cellule de vérification des faits du journal Le Monde, qui analyse l'actualité et les chiffres qui circulent.
+  homepage_url: https://www.lemonde.fr/les-decodeurs/
+  source_type: web_tool
+  publisher: Le Monde
+  difficulty_level: beginner
+  categories: [verification-informations, analyse-medias]
+  tags: [fact-checking, france, presse, analyse]
+
+- slug: bellingcat
+  name: Bellingcat
+  description: Rédaction de journalisme d'enquête fondée sur les sources ouvertes, connue pour ses enquêtes géolocalisées et ses méthodologies documentées.
+  homepage_url: https://www.bellingcat.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [verification-informations, desinformation, methodologies]
+  tags: [journalisme-enquete, osint, geoint, transparence]
+
+- slug: gdelt
+  name: GDELT
+  description: Projet qui analyse en continu les médias mondiaux et met à disposition des bases de données explorables pour étudier la couverture d'un événement.
+  homepage_url: https://www.gdeltproject.org/
+  source_type: dataset
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  difficulty_level: advanced
+  categories: [analyse-medias, actualites]
+  tags: [medias, analyse, temps-reel, api]

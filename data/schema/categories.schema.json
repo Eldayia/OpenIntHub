@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenINT Hub category tree",
+  "description": "Layout of data/categories.yaml: a list of root categories, each with optional nested children. Slugs are unique across the whole tree and are what sources reference.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/category" },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 120
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "name"],
+      "properties": {
+        "slug": { "$ref": "#/$defs/slug" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "name_en": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string" },
+        "icon": { "type": "string", "maxLength": 100 },
+        "position": { "type": "integer", "minimum": 0 },
+        "is_archived": { "type": "boolean" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/category" }
+        }
+      }
+    }
+  }
+}

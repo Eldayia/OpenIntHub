@@ -1,0 +1,157 @@
+# Cartographie, imagerie satellite, données géographiques et SIG.
+
+- slug: openstreetmap
+  name: OpenStreetMap
+  description: Carte collaborative mondiale construite par une communauté de contributeurs, librement réutilisable.
+  homepage_url: https://www.openstreetmap.org/
+  source_type: web_tool
+  pricing_model: free
+  open_source: true
+  api_available: true
+  free_api_available: true
+  difficulty_level: beginner
+  categories: [cartographie, geocodage]
+  tags: [cartographie, donnees-ouvertes, collaboratif]
+
+- slug: overpass-turbo
+  name: Overpass Turbo
+  description: Interface web qui permet d'interroger les données d'OpenStreetMap avec le langage Overpass et de visualiser les résultats sur une carte.
+  homepage_url: https://overpass-turbo.eu/
+  source_type: web_tool
+  pricing_model: free
+  open_source: true
+  difficulty_level: advanced
+  categories: [cartographie, analyse-geographique]
+  tags: [openstreetmap, overpass, requetes]
+
+- slug: google-earth
+  name: Google Earth
+  description: Globe virtuel de Google combinant images satellite, photographies aériennes et relief en trois dimensions.
+  homepage_url: https://earth.google.com/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [images-satellites, cartographie]
+  tags: [satellite, globe-virtuel, relief]
+
+- slug: copernicus-browser
+  name: Copernicus Browser
+  description: Explorateur d'images satellite du programme européen Copernicus, avec visualisation et comparaison dans le temps.
+  homepage_url: https://browser.dataspace.copernicus.eu/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [images-satellites]
+  tags: [satellite, copernicus, europe, observation]
+
+- slug: nasa-worldview
+  name: NASA Worldview
+  description: Application de visualisation des images satellite quasi temps réel de la NASA, avec navigation par date et superposition de calques.
+  homepage_url: https://worldview.earthdata.nasa.gov/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [images-satellites, donnees-meteorologiques]
+  tags: [satellite, nasa, meteorologie, observation]
+
+- slug: usgs-earthexplorer
+  name: USGS EarthExplorer
+  description: Portail de l'USGS pour rechercher et télécharger des données d'observation de la Terre, images satellite et photographies aériennes comprises.
+  homepage_url: https://earthexplorer.usgs.gov/
+  source_type: web_tool
+  pricing_model: free_account
+  account_required: true
+  difficulty_level: intermediate
+  categories: [images-satellites, photographies-aeriennes]
+  tags: [satellite, usgs, teledetection]
+
+- slug: geoportail
+  name: Geoportail
+  description: Portail cartographique public français regroupant cartes, orthophotos et données territoriales.
+  homepage_url: https://www.geoportail.gouv.fr/
+  source_type: web_tool
+  pricing_model: free
+  publisher: IGN
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [cartographie, photographies-aeriennes, cartes-historiques]
+  tags: [cartographie, france, orthophotos]
+
+- slug: ign-geoplateforme
+  name: IGN Geoplateforme
+  description: Catalogue des services web de l'IGN, des fonds de carte au géocodage en passant par l'altimétrie, accessibles via API.
+  homepage_url: https://geoservices.ign.fr/
+  source_type: api
+  pricing_model: free
+  publisher: IGN
+  api_available: true
+  free_api_available: true
+  interaction_type: api
+  geographical_coverage: France
+  difficulty_level: intermediate
+  categories: [cartographie, geocodage]
+  tags: [cartographie, api, france, geocodage]
+
+- slug: remonter-le-temps
+  name: Remonter le temps
+  description: Service de l'IGN pour comparer des vues aériennes et satellite d'un même lieu à différentes époques.
+  homepage_url: https://remonterletemps.ign.fr/
+  source_type: web_tool
+  pricing_model: free
+  publisher: IGN
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [cartes-historiques, photographies-aeriennes]
+  tags: [comparaison-temporelle, orthophotos, france]
+
+- slug: qgis
+  name: QGIS
+  description: Système d'information géographique libre et complet pour visualiser, analyser et publier des données géospatiales.
+  homepage_url: https://qgis.org/
+  source_type: desktop
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: desktop
+  categories: [sig, cartographie]
+  tags: [sig, cartographie, donnees-geospatiales]
+
+- slug: opentopomap
+  name: OpenTopoMap
+  description: Rendu topographique des données OpenStreetMap, avec courbes de niveau et ombrage du relief, redistribué librement.
+  homepage_url: https://opentopomap.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [relief-topographie, cartographie]
+  tags: [topographie, openstreetmap, relief]
+
+- slug: mapillary
+  name: Mapillary
+  description: Plateforme d'imagerie au niveau de la rue alimentée par des contributeurs du monde entier, dont la couverture varie selon les régions.
+  homepage_url: https://www.mapillary.com/
+  source_type: web_tool
+  difficulty_level: beginner
+  categories: [cartographie, analyse-geographique]
+  tags: [imagerie-terrain, street-level, collaboratif]
+
+- slug: openhistoricalmap
+  name: OpenHistoricalMap
+  description: Projet de carte mondiale historique construit sur la technologie OpenStreetMap, qui permet d'explorer les lieux à travers le temps.
+  homepage_url: https://www.openhistoricalmap.org/
+  source_type: web_tool
+  pricing_model: free
+  open_source: true
+  difficulty_level: beginner
+  categories: [cartes-historiques, cartographie]
+  tags: [histoire, cartographie, openstreetmap]
+
+- slug: suncalc
+  name: SunCalc
+  description: Application web montrant la position du soleil et la longueur des ombres pour un lieu et une heure donnés, utile pour confronter une photo à une hypothèse.
+  homepage_url: https://www.suncalc.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [analyse-geographique, verification-images]
+  tags: [soleil, ombres, datation, geolocalisation]

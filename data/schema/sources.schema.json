@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenINT Hub seed sources",
+  "description": "Layout of every data/sources/*.yaml file: a list of sources. Only name, homepage_url and categories are required; omitted fields take the database defaults. Worker-managed fields (verification, availability, maintenance and pricing statuses, check timestamps, evidence, discovery_origin, popularity_score, user_modified) are not loadable.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/source" },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 160
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://\\S+$",
+      "maxLength": 2048
+    },
+    "text": { "type": "string" },
+    "string_list": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "source_type": {
+      "enum": [
+        "web_tool",
+        "cli",
+        "desktop",
+        "mobile_app",
+        "browser_extension",
+        "self_hostable",
+        "api",
+        "dataset",
+        "documentation",
+        "learning",
+        "other"
+      ]
+    },
+    "pricing_model": { "enum": ["free", "free_account", "freemium", "paid", "unknown"] },
+    "difficulty_level": { "enum": ["beginner", "intermediate", "advanced", "unknown"] },
+    "interaction_type": { "enum": ["web_ui", "api", "cli", "desktop", "mobile", "mixed"] },
+    "confidence_level": { "enum": ["high", "medium", "low"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "homepage_url", "categories"],
+      "properties": {
+        "slug": {
+          "description": "Derived from the name when omitted.",
+          "$ref": "#/$defs/slug"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "description": { "type": "string" },
+        "detailed_description": { "type": "string" },
+        "homepage_url": { "$ref": "#/$defs/url" },
+        "canonical_url": { "$ref": "#/$defs/url" },
+        "documentation_url": { "$ref": "#/$defs/url" },
+        "repository_url": { "$ref": "#/$defs/url" },
+        "pricing_url": { "$ref": "#/$defs/url" },
+        "api_documentation_url": { "$ref": "#/$defs/url" },
+        "source_type": { "$ref": "#/$defs/source_type" },
+        "publisher": { "type": "string", "maxLength": 255 },
+        "license": { "type": "string", "maxLength": 100 },
+        "pricing_model": { "$ref": "#/$defs/pricing_model" },
+        "free_access_details": { "$ref": "#/$defs/text" },
+        "free_tier_limits": { "$ref": "#/$defs/text" },
+        "account_required": { "type": "boolean" },
+        "open_source": { "type": "boolean" },
+        "self_hostable": { "type": "boolean" },
+        "api_available": { "type": "boolean" },
+        "free_api_available": { "type": "boolean" },
+        "supported_platforms": { "$ref": "#/$defs/string_list" },
+        "supported_languages": { "$ref": "#/$defs/string_list" },
+        "geographical_coverage": { "type": "string", "maxLength": 255 },
+        "difficulty_level": { "$ref": "#/$defs/difficulty_level" },
+        "use_cases": { "$ref": "#/$defs/string_list" },
+        "usage_instructions": { "$ref": "#/$defs/text" },
+        "limitations": { "$ref": "#/$defs/text" },
+        "privacy_notes": { "$ref": "#/$defs/text" },
+        "legal_notes": { "$ref": "#/$defs/text" },
+        "interaction_type": { "$ref": "#/$defs/interaction_type" },
+        "confidence_level": { "$ref": "#/$defs/confidence_level" },
+        "is_archived": { "type": "boolean" },
+        "categories": {
+          "description": "Leaf category slugs; they must exist in categories.yaml.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/slug" },
+          "uniqueItems": true
+        },
+        "tags": {
+          "description": "Tag slugs; missing tags are created.",
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    }
+  }
+}

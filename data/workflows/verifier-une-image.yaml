@@ -1,0 +1,38 @@
+slug: verifier-une-image
+title: Vérifier une image
+title_en: Verify an image
+objective: Déterminer l'origine, la date et le lieu d'une image et repérer d'éventuelles manipulations.
+prerequisites: Aucune compétence particulière ; savoir enregistrer une image depuis une page web suffit.
+difficulty_level: beginner
+position: 1
+steps:
+  - position: 1
+    title: Rassembler le contexte
+    description: Noter où et par qui l'image a été publiée, le texte qui l'accompagne et la date affichée. Une image sans contexte se vérifie mal.
+    recommended_sources: [bellingcat, afp-factuel]
+    tips: Archivez immédiatement la page qui diffuse l'image, avant qu'elle ne soit modifiée ou supprimée.
+    precautions: Ne présumez pas que la date de publication correspond à la date de prise de vue.
+  - position: 2
+    title: Lancer une recherche inversée
+    description: Chercher l'image et des recadrages de l'image dans plusieurs moteurs de recherche inversée pour retrouver des occurrences plus anciennes.
+    recommended_sources: [google-lens, tineye, bing-visual-search]
+    tips: Recadrez l'image sur les zones distinctives (enseignes, reliefs, façades) et relancez la recherche sur chaque recadrage.
+    precautions: L'absence de résultats plus anciens ne prouve pas que l'image est originale.
+  - position: 3
+    title: Examiner les métadonnées et l'authenticité
+    description: Extraire les métadonnées du fichier et appliquer des filtres d'analyse pour repérer des signes de retouche ou de recompression.
+    recommended_sources: [exiftool, forensically, invid-weverify]
+    tips: Des métadonnées absentes sont fréquentes, car les plateformes sociales les suppriment presque toujours.
+    precautions: Un outil d'analyse ne détecte pas toutes les manipulations ; son verdict n'est jamais une preuve à lui seul.
+  - position: 4
+    title: Comparer avec des sources indépendantes
+    description: Croiser l'image avec des sources vérifiées, des collections publiques et les travaux de vérification déjà publiés.
+    recommended_sources: [wikimedia-commons, google-fact-check-explorer, wayback-machine]
+    tips: Cherchez d'abord si un fact-checker a déjà traité cette image ; le travail est peut-être déjà fait.
+    precautions: Respectez le droit d'auteur des images trouvées et vérifiez la licence avant toute republication.
+  - position: 5
+    title: Géolocaliser et dater
+    description: Rapprocher les éléments visibles (relief, végétation, ombres) d'une carte et d'une imagerie satellite pour proposer un lieu et une heure.
+    recommended_sources: [suncalc, google-earth, openstreetmap]
+    tips: Comparez la longueur et la direction des ombres avec la position du soleil au lieu et à la date soupçonnés.
+    precautions: Une géolocalisation reste une hypothèse tant qu'aucun élément vérifiable ne la confirme.

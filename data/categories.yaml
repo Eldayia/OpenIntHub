@@ -1,0 +1,475 @@
+# OpenINT Hub source categories.
+#
+# Nested tree. Each node has:
+#   slug         unique across the whole tree (ASCII; sources reference it)
+#   name         French label (ASCII, no accents: the data files stay ASCII)
+#   name_en      optional English label
+#   description  optional (mainly for root categories)
+#   position     optional, defaults to the order in the file
+#   children     optional list of sub-categories
+# Loaded by `python -m app.services.seeding` (idempotent upsert by slug).
+
+- slug: recherche-generale
+  name: Recherche generale
+  name_en: General search
+  description: Moteurs de recherche et techniques de recherche non specialisees.
+  children:
+    - slug: moteurs-de-recherche
+      name: Moteurs de recherche
+      name_en: Search engines
+    - slug: recherche-specialisee
+      name: Recherche specialisee
+      name_en: Specialised search
+    - slug: recherche-academique
+      name: Recherche academique
+      name_en: Academic search
+    - slug: recherche-documentaire
+      name: Recherche documentaire
+      name_en: Documentary search
+    - slug: recherche-multilingue
+      name: Recherche multilingue
+      name_en: Multilingual search
+
+- slug: identite-numerique
+  name: Identite numerique
+  name_en: Digital identity
+  description: Profils, pseudonymes et presence numerique des personnes.
+  children:
+    - slug: profils-publics
+      name: Profils publics
+      name_en: Public profiles
+    - slug: pseudonymes
+      name: Pseudonymes
+      name_en: Pseudonyms
+    - slug: presence-numerique
+      name: Presence numerique
+      name_en: Digital footprint
+    - slug: reseaux-professionnels
+      name: Reseaux professionnels
+      name_en: Professional networks
+    - slug: verification-comptes
+      name: Verification de comptes
+      name_en: Account verification
+    - slug: protection-identite
+      name: Protection de l'identite
+      name_en: Identity protection
+
+- slug: reseaux-sociaux
+  name: Reseaux sociaux
+  name_en: Social networks
+  description: Plateformes sociales et analyse de leurs publications.
+  children:
+    - slug: reddit
+      name: Reddit
+      name_en: Reddit
+    - slug: mastodon
+      name: Mastodon
+      name_en: Mastodon
+    - slug: bluesky
+      name: Bluesky
+      name_en: Bluesky
+    - slug: youtube
+      name: YouTube
+      name_en: YouTube
+    - slug: linkedin
+      name: LinkedIn
+      name_en: LinkedIn
+    - slug: autres-plateformes
+      name: Autres plateformes
+      name_en: Other platforms
+    - slug: analyse-publications
+      name: Analyse de publications
+      name_en: Post analysis
+    - slug: verification-contenus
+      name: Verification de contenus
+      name_en: Content verification
+
+- slug: domaines-infrastructure
+  name: Domaines et infrastructure
+  name_en: Domains and infrastructure
+  description: DNS, adresses IP, certificats et autres donnees techniques.
+  children:
+    - slug: dns
+      name: DNS
+      name_en: DNS
+    - slug: rdap-whois
+      name: RDAP et WHOIS
+      name_en: RDAP and WHOIS
+    - slug: certificats-tls
+      name: Certificats TLS
+      name_en: TLS certificates
+    - slug: adresses-ip
+      name: Adresses IP
+      name_en: IP addresses
+    - slug: asn
+      name: ASN
+      name_en: Autonomous systems
+    - slug: routage-bgp
+      name: Routage BGP
+      name_en: BGP routing
+    - slug: historique-domaines
+      name: Historique des domaines
+      name_en: Domain history
+    - slug: technologies-web
+      name: Technologies web
+      name_en: Web technologies
+    - slug: reputation-url
+      name: Reputation des URL
+      name_en: URL reputation
+    - slug: analyse-passive-infrastructure
+      name: Analyse passive de l'infrastructure
+      name_en: Passive infrastructure analysis
+
+- slug: images-videos
+  name: Images et videos
+  name_en: Images and videos
+  description: Recherche inversee, metadonnees et verification visuelle.
+  children:
+    - slug: recherche-inversee
+      name: Recherche inversee d'images
+      name_en: Reverse image search
+    - slug: metadonnees-images
+      name: Metadonnees d'images
+      name_en: Image metadata
+    - slug: exif
+      name: Donnees EXIF
+      name_en: EXIF data
+    - slug: verification-images
+      name: Verification d'images
+      name_en: Image verification
+    - slug: verification-videos
+      name: Verification de videos
+      name_en: Video verification
+    - slug: analyse-visuelle
+      name: Analyse visuelle
+      name_en: Visual analysis
+    - slug: identification-manipulations
+      name: Identification de manipulations
+      name_en: Manipulation detection
+    - slug: ocr
+      name: OCR
+      name_en: OCR
+    - slug: archives-audiovisuelles
+      name: Archives audiovisuelles
+      name_en: Audiovisual archives
+
+- slug: geoint
+  name: GEOINT
+  name_en: GEOINT
+  description: Cartographie, imagerie satellite et donnees geographiques.
+  children:
+    - slug: cartographie
+      name: Cartographie
+      name_en: Mapping
+    - slug: images-satellites
+      name: Images satellites
+      name_en: Satellite imagery
+    - slug: cartes-historiques
+      name: Cartes historiques
+      name_en: Historical maps
+    - slug: photographies-aeriennes
+      name: Photographies aeriennes
+      name_en: Aerial photography
+    - slug: relief-topographie
+      name: Relief et topographie
+      name_en: Terrain and topography
+    - slug: geocodage
+      name: Geocodage
+      name_en: Geocoding
+    - slug: donnees-meteorologiques
+      name: Donnees meteorologiques
+      name_en: Weather data
+    - slug: analyse-geographique
+      name: Analyse geographique
+      name_en: Geographic analysis
+    - slug: sig
+      name: Systemes d'information geographique
+      name_en: GIS
+
+- slug: transport
+  name: Transport
+  name_en: Transport
+  description: Aviation, maritime, ferroviaire et mobilite.
+  children:
+    - slug: aviation
+      name: Aviation
+      name_en: Aviation
+    - slug: navigation-maritime
+      name: Navigation maritime
+      name_en: Maritime navigation
+    - slug: transports-ferroviaires
+      name: Transports ferroviaires
+      name_en: Rail transport
+    - slug: mobilite
+      name: Mobilite
+      name_en: Mobility
+    - slug: infrastructure-transport
+      name: Infrastructure de transport
+      name_en: Transport infrastructure
+
+- slug: entreprises-organisations
+  name: Entreprises et organisations
+  name_en: Companies and organisations
+  description: Registres, donnees financieres, marques et sanctions.
+  children:
+    - slug: registres-francais
+      name: Registres francais
+      name_en: French registers
+    - slug: registres-europeens
+      name: Registres europeens
+      name_en: European registers
+    - slug: registres-internationaux
+      name: Registres internationaux
+      name_en: International registers
+    - slug: associations
+      name: Associations
+      name_en: Associations
+    - slug: donnees-financieres
+      name: Donnees financieres
+      name_en: Financial data
+    - slug: marches-publics
+      name: Marches publics
+      name_en: Public procurement
+    - slug: marques
+      name: Marques
+      name_en: Trademarks
+    - slug: brevets
+      name: Brevets
+      name_en: Patents
+    - slug: sanctions-officielles
+      name: Sanctions officielles
+      name_en: Official sanctions
+
+- slug: archives-preservation
+  name: Archives et preservation
+  name_en: Archives and preservation
+  description: Archives web, presse et historique des pages.
+  children:
+    - slug: archives-web
+      name: Archives web
+      name_en: Web archives
+    - slug: archives-historiques
+      name: Archives historiques
+      name_en: Historical archives
+    - slug: bibliotheques-numeriques
+      name: Bibliotheques numeriques
+      name_en: Digital libraries
+    - slug: archives-presse
+      name: Archives de presse
+      name_en: Press archives
+    - slug: preservation-pages
+      name: Preservation de pages
+      name_en: Page preservation
+    - slug: historique-modifications
+      name: Historique des modifications
+      name_en: Change history
+
+- slug: cybersecurite-threat-intel
+  name: Cybersecurite et threat intel
+  name_en: Cybersecurity and threat intelligence
+  description: Vulnerabilites, alertes, reputations et indicateurs de compromise.
+  children:
+    - slug: bases-cve
+      name: Bases CVE
+      name_en: CVE databases
+    - slug: alertes-cert
+      name: Alertes CERT
+      name_en: CERT alerts
+    - slug: avis-securite
+      name: Avis de securite
+      name_en: Security advisories
+    - slug: bases-connaissances
+      name: Bases de connaissances
+      name_en: Knowledge bases
+    - slug: reputation
+      name: Reputation
+      name_en: Reputation
+    - slug: analyse-defensive
+      name: Analyse defensive
+      name_en: Defensive analysis
+    - slug: ioc-publics
+      name: IOC publics
+      name_en: Public IOCs
+    - slug: frameworks-cybersecurite
+      name: Frameworks cybersecurite
+      name_en: Cybersecurity frameworks
+    - slug: veille-logiciels-dependances
+      name: Veille logiciels et dependances
+      name_en: Software and dependency watch
+
+- slug: documents-fichiers
+  name: Documents et fichiers
+  name_en: Documents and files
+  description: Metadonnees, analyse de formats et extraction de texte.
+  children:
+    - slug: metadonnees-documents
+      name: Metadonnees de documents
+      name_en: Document metadata
+    - slug: analyse-pdf
+      name: Analyse PDF
+      name_en: PDF analysis
+    - slug: extraction-texte
+      name: Extraction de texte
+      name_en: Text extraction
+    - slug: ocr-documents
+      name: OCR de documents
+      name_en: Document OCR
+    - slug: analyse-formats
+      name: Analyse de formats
+      name_en: File format analysis
+    - slug: integrite
+      name: Integrite des fichiers
+      name_en: File integrity
+    - slug: verification-signatures
+      name: Verification de signatures
+      name_en: Signature verification
+
+- slug: open-data
+  name: Open data
+  name_en: Open data
+  description: Jeux de donnees publics par perimetre et par theme.
+  children:
+    - slug: france
+      name: France
+      name_en: France
+    - slug: union-europeenne
+      name: Union europeenne
+      name_en: European Union
+    - slug: international
+      name: International
+      name_en: International
+    - slug: statistiques
+      name: Statistiques
+      name_en: Statistics
+    - slug: environnement
+      name: Environnement
+      name_en: Environment
+    - slug: science
+      name: Science
+      name_en: Science
+    - slug: economie
+      name: Economie
+      name_en: Economy
+    - slug: institutions-publiques
+      name: Institutions publiques
+      name_en: Public institutions
+
+- slug: medias-fact-checking
+  name: Medias et fact-checking
+  name_en: Media and fact-checking
+  description: Verification d'informations et analyse des medias.
+  children:
+    - slug: actualites
+      name: Actualites
+      name_en: News
+    - slug: verification-informations
+      name: Verification des informations
+      name_en: Information verification
+    - slug: desinformation
+      name: Desinformation
+      name_en: Disinformation
+    - slug: sources-institutionnelles
+      name: Sources institutionnelles
+      name_en: Institutional sources
+    - slug: agences-presse
+      name: Agences de presse
+      name_en: Press agencies
+    - slug: analyse-medias
+      name: Analyse des medias
+      name_en: Media analysis
+    - slug: publications-scientifiques
+      name: Publications scientifiques
+      name_en: Scientific publications
+
+- slug: outils-osint
+  name: Outils OSINT
+  name_en: OSINT tools
+  description: Outils generaux (CLI, extensions, visualisation, automatisation).
+  children:
+    - slug: outils-cli
+      name: Outils en ligne de commande
+      name_en: Command-line tools
+    - slug: outils-desktop
+      name: Outils desktop
+      name_en: Desktop tools
+    - slug: extensions-navigateur
+      name: Extensions de navigateur
+      name_en: Browser extensions
+    - slug: applications-android
+      name: Applications Android
+      name_en: Android apps
+    - slug: applications-autohebergeables
+      name: Applications auto-hebergeables
+      name_en: Self-hosted apps
+    - slug: visualisation-donnees
+      name: Visualisation de donnees
+      name_en: Data visualisation
+    - slug: analyse-graphes
+      name: Analyse de graphes
+      name_en: Graph analysis
+    - slug: prise-de-notes
+      name: Prise de notes
+      name_en: Note taking
+    - slug: automatisation
+      name: Automatisation
+      name_en: Automation
+
+- slug: apprentissage
+  name: Apprentissage
+  name_en: Learning
+  description: Tutoriels, cours, laboratoires et methodologies.
+  children:
+    - slug: tutoriels
+      name: Tutoriels
+      name_en: Tutorials
+    - slug: documentation
+      name: Documentation
+      name_en: Documentation
+    - slug: livres-gratuits
+      name: Livres gratuits
+      name_en: Free books
+    - slug: cours
+      name: Cours
+      name_en: Courses
+    - slug: ctf
+      name: CTF
+      name_en: CTF
+    - slug: laboratoires-autorises
+      name: Laboratoires autorises
+      name_en: Authorized labs
+    - slug: challenges-osint
+      name: Challenges OSINT
+      name_en: OSINT challenges
+    - slug: communautes
+      name: Communautes
+      name_en: Communities
+    - slug: methodologies
+      name: Methodologies
+      name_en: Methodologies
+
+- slug: opsec-vie-privee
+  name: OPSEC et vie privee
+  name_en: OPSEC and privacy
+  description: Protection des donnees, des comptes et anonymisation.
+  children:
+    - slug: protection-donnees
+      name: Protection des donnees
+      name_en: Data protection
+    - slug: securite-comptes
+      name: Securite des comptes
+      name_en: Account security
+    - slug: navigation-privee
+      name: Navigation privee
+      name_en: Private browsing
+    - slug: verification-expositions
+      name: Verification des expositions
+      name_en: Exposure checks
+    - slug: hygiene-numerique
+      name: Hygiene numerique
+      name_en: Digital hygiene
+    - slug: anonymisation-documents
+      name: Anonymisation de documents
+      name_en: Document anonymisation
+    - slug: guides-bonnes-pratiques
+      name: Guides de bonnes pratiques
+      name_en: Best practice guides

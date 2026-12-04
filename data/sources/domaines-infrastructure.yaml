@@ -1,0 +1,127 @@
+# Domaines, DNS, certificats, IP et routage BGP.
+
+- slug: icann-lookup
+  name: ICANN Lookup
+  description: Recherche officielle des données d'enregistrement des noms de domaine via le protocole RDAP, mise à disposition par l'ICANN.
+  homepage_url: https://lookup.icann.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [rdap-whois]
+  tags: [domaines, rdap, whois]
+
+- slug: rdap
+  name: RDAP
+  description: Service de redirection qui aiguille une requête RDAP vers le registre compétent pour un domaine ou une adresse IP.
+  homepage_url: https://rdap.org/
+  source_type: api
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  interaction_type: api
+  difficulty_level: intermediate
+  categories: [rdap-whois]
+  tags: [rdap, whois, domaines, protocole]
+
+- slug: crt-sh
+  name: crt.sh
+  description: Moteur de recherche des certificats TLS publiquement émis, couramment utilisé pour découvrir des sous-domaines.
+  homepage_url: https://crt.sh/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [certificats-tls, historique-domaines]
+  tags: [tls, certificats, sous-domaines]
+
+- slug: ripestat
+  name: RIPEstat
+  description: Plateforme de RIPE NCC qui regroupe dans une interface unique des données sur les adresses IP, les ASN et le routage.
+  homepage_url: https://stat.ripe.net/
+  source_type: web_tool
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  difficulty_level: intermediate
+  categories: [adresses-ip, asn, routage-bgp]
+  tags: [ip, asn, bgp, reseau]
+
+- slug: ripe-database
+  name: RIPE Database
+  description: Base de données publique de RIPE NCC contenant les enregistrements des ressources Internet de sa région, adresses IP et ASN compris.
+  homepage_url: https://www.ripe.net/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [rdap-whois, asn]
+  tags: [whois, ip, asn, reseau]
+
+- slug: bgp-tools
+  name: BGP.Tools
+  description: Interface moderne d'exploration du routage BGP mondial, avec annonces, voisins, préfixes et relations entre opérateurs.
+  homepage_url: https://bgp.tools/
+  source_type: web_tool
+  difficulty_level: intermediate
+  categories: [routage-bgp, asn]
+  tags: [bgp, asn, reseau, routage]
+
+- slug: hurricane-electric-bgp-toolkit
+  name: Hurricane Electric BGP Toolkit
+  description: Boîte à outils BGP d'Hurricane Electric, avec recherche de préfixes, d'ASN et de statistiques de peering.
+  homepage_url: https://bgp.he.net/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [routage-bgp, asn, adresses-ip]
+  tags: [bgp, asn, reseau, peering]
+
+- slug: dnsviz
+  name: DNSViz
+  description: Outil d'analyse et de visualisation de la configuration DNS d'un domaine, notamment de sa chaîne DNSSEC.
+  homepage_url: https://dnsviz.net/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: advanced
+  categories: [dns]
+  tags: [dns, dnssec, diagnostic]
+
+- slug: google-public-dns
+  name: Google Public DNS
+  description: Résolveur DNS public de Google, utilisable via des adresses IP mémorisables ou les protocoles chiffrés DNS over HTTPS et DNS over TLS.
+  homepage_url: https://dns.google/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [dns]
+  tags: [dns, resolveur, doh]
+
+- slug: google-safe-browsing-transparency-report
+  name: Google Safe Browsing Transparency Report
+  description: Rapport de transparence indiquant si un site est signalé comme dangereux par les protections de navigation de Google.
+  homepage_url: https://transparencyreport.google.com/safe-browsing/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [reputation-url]
+  tags: [reputation, securite, url, phishing]
+
+- slug: wappalyzer
+  name: Wappalyzer
+  description: Outil d'identification des technologies employées par un site web, des CMS aux frameworks en passant par les analytics.
+  homepage_url: https://www.wappalyzer.com/
+  source_type: browser_extension
+  pricing_model: freemium
+  difficulty_level: beginner
+  categories: [technologies-web, extensions-navigateur]
+  tags: [technologies, web, extension, empreinte-technique]
+
+- slug: urlscan-io
+  name: urlscan.io
+  description: Service qui analyse une URL et fournit une capture complète de la page, avec les ressources chargées et les domaines contactés.
+  homepage_url: https://urlscan.io/
+  source_type: web_tool
+  pricing_model: freemium
+  api_available: true
+  free_api_available: true
+  difficulty_level: beginner
+  categories: [reputation-url, analyse-passive-infrastructure, technologies-web]
+  tags: [scan, url, reputation, analyse]

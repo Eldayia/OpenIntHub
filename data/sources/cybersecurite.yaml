@@ -1,0 +1,212 @@
+# Vulnérabilités, alertes, réputation, IOC et plateformes de threat intel.
+
+- slug: cert-fr
+  name: CERT-FR
+  description: Centre gouvernemental de veille et de réponse aux attaques informatiques de l'ANSSI, qui publie alertes, avis et bulletins.
+  homepage_url: https://www.cert.ssi.gouv.fr/
+  source_type: web_tool
+  pricing_model: free
+  publisher: ANSSI
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [alertes-cert]
+  tags: [cert, alertes, france, anssi]
+
+- slug: anssi
+  name: ANSSI
+  description: Agence nationale de la sécurité des systèmes d'information, qui publie guides, recommandations et analyses de référence.
+  homepage_url: https://cyber.gouv.fr/
+  source_type: web_tool
+  pricing_model: free
+  publisher: ANSSI
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [guides-bonnes-pratiques, bases-connaissances]
+  tags: [cybersecurite, france, guides, hygiene]
+
+- slug: cve
+  name: CVE
+  description: Programme mondial d'identification des vulnérabilités logicielles, où chacune porte un identifiant unique CVE.
+  homepage_url: https://www.cve.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [bases-cve]
+  tags: [cve, vulnerabilites, identifiants]
+
+- slug: nvd
+  name: NVD
+  description: Base nationale américaine des vulnérabilités exploitée par le NIST, qui enrichit les CVE de scores CVSS et de références.
+  homepage_url: https://nvd.nist.gov/
+  source_type: web_tool
+  pricing_model: free
+  publisher: NIST
+  api_available: true
+  free_api_available: true
+  difficulty_level: intermediate
+  categories: [bases-cve]
+  tags: [cve, nist, cvss, vulnerabilites]
+
+- slug: cisa
+  name: CISA
+  description: Agence américaine chargée de la cybersécurité et de la sécurité des infrastructures, qui publie alertes, directives et guides.
+  homepage_url: https://www.cisa.gov/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Etats-Unis
+  difficulty_level: beginner
+  categories: [avis-securite, bases-connaissances]
+  tags: [cisa, alertes, infrastructure-critique]
+
+- slug: cisa-kev
+  name: CISA KEV
+  description: Catalogue des vulnérabilités connues pour être activement exploitées, tenu à jour par la CISA comme priorités de remédiation.
+  homepage_url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Etats-Unis
+  difficulty_level: intermediate
+  categories: [bases-cve, veille-logiciels-dependances]
+  tags: [kev, cve, exploitation-active, priorisation]
+
+- slug: first-epss
+  name: FIRST EPSS
+  description: Modèle ouvert porté par FIRST qui estime, sous forme de score, la probabilité qu'une vulnérabilité soit exploitée dans les jours qui suivent.
+  homepage_url: https://www.first.org/epss/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: advanced
+  categories: [bases-cve, veille-logiciels-dependances]
+  tags: [epss, priorisation, vulnerabilites, scores]
+
+- slug: mitre-attack
+  name: MITRE ATT&CK
+  description: Base de connaissances des tactiques et techniques d'attaque réellement observées, référence pour les équipes défensives.
+  homepage_url: https://attack.mitre.org/
+  source_type: documentation
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [frameworks-cybersecurite, bases-connaissances]
+  tags: [attaque, tactiques, techniques, blue-team]
+
+- slug: mitre-d3fend
+  name: MITRE D3FEND
+  description: Ontologie défensive de MITRE qui répond point par point aux techniques d'ATT&CK par des contre-mesures documentées.
+  homepage_url: https://d3fend.mitre.org/
+  source_type: documentation
+  pricing_model: free
+  difficulty_level: advanced
+  categories: [frameworks-cybersecurite]
+  tags: [defense, contre-mesures, attack]
+
+- slug: osv
+  name: OSV
+  description: Base de vulnérabilités des écosystèmes open source, interrogeable par paquet ou par version de logiciel.
+  homepage_url: https://osv.dev/
+  source_type: web_tool
+  pricing_model: free
+  open_source: true
+  api_available: true
+  free_api_available: true
+  difficulty_level: intermediate
+  categories: [bases-cve, veille-logiciels-dependances]
+  tags: [dependances, vulnerabilites, open-source, api]
+
+- slug: github-security-advisories
+  name: GitHub Security Advisories
+  description: Base des avis de sécurité publiés pour les projets hébergés sur GitHub, interrogeable et suivie en flux de veille.
+  homepage_url: https://github.com/advisories
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [avis-securite, veille-logiciels-dependances]
+  tags: [github, avis-securite, dependances, cve]
+
+- slug: euvd
+  name: EUVD
+  description: Base européenne des vulnérabilités opérée par l'ENISA, qui reprend les données mondiales en les enrichissant pour l'Union européenne.
+  homepage_url: https://euvd.enisa.europa.eu/
+  source_type: web_tool
+  pricing_model: free
+  publisher: ENISA
+  geographical_coverage: Union européenne
+  difficulty_level: intermediate
+  categories: [bases-cve]
+  tags: [cve, enisa, europe, vulnerabilites]
+
+- slug: virustotal
+  name: VirusTotal
+  description: Service d'analyse qui soumet fichiers et URL à des dizaines de moteurs antivirus simultanément et agrège leurs verdicts.
+  homepage_url: https://www.virustotal.com/
+  source_type: web_tool
+  pricing_model: freemium
+  api_available: true
+  free_api_available: true
+  difficulty_level: beginner
+  categories: [reputation]
+  tags: [antivirus, malware, reputation, fichiers]
+
+- slug: urlhaus
+  name: URLhaus
+  description: Base d'URL servant à distribuer des malwares, tenue à jour par la communauté autour d'abuse.ch.
+  homepage_url: https://urlhaus.abuse.ch/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [ioc-publics]
+  tags: [ioc, malware, url, abuse-ch]
+
+- slug: threatfox
+  name: ThreatFox
+  description: Base d'indicateurs de compromission partagée par la communauté, couvrant adresses IP, domaines et empreintes associées à des menaces.
+  homepage_url: https://threatfox.abuse.ch/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [ioc-publics]
+  tags: [ioc, menaces, abuse-ch, communaute]
+
+- slug: malwarebazaar
+  name: MalwareBazaar
+  description: Base d'échantillons de malwares partagée par la communauté, utile à l'analyse défensive et à la recherche de menaces.
+  homepage_url: https://bazaar.abuse.ch/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [ioc-publics, analyse-defensive]
+  tags: [malware, echantillons, abuse-ch]
+
+- slug: have-i-been-pwned
+  name: Have I Been Pwned
+  description: Service qui permet de vérifier si une adresse électronique apparaît dans des fuites de données publiées.
+  homepage_url: https://haveibeenpwned.com/
+  source_type: web_tool
+  pricing_model: freemium
+  api_available: true
+  free_api_available: true
+  difficulty_level: beginner
+  categories: [verification-expositions]
+  tags: [fuites-de-donnees, emails, mots-de-passe]
+
+- slug: misp
+  name: MISP
+  description: Plateforme libre de partage d'indicateurs de compromission et de renseignement sur les menaces, déployée par de nombreuses organisations.
+  homepage_url: https://www.misp-project.org/
+  source_type: self_hostable
+  pricing_model: free
+  open_source: true
+  self_hostable: true
+  difficulty_level: advanced
+  categories: [ioc-publics, applications-autohebergeables]
+  tags: [ioc, threat-intel, partage, auto-heberge]
+
+- slug: opencti
+  name: OpenCTI
+  description: Plateforme libre de gestion du renseignement sur les menaces développée par Filigran, organisée autour de graphes de connaissances.
+  homepage_url: https://www.filigran.io/
+  source_type: self_hostable
+  open_source: true
+  self_hostable: true
+  difficulty_level: advanced
+  categories: [ioc-publics, applications-autohebergeables, analyse-graphes]
+  tags: [threat-intel, graphes, auto-heberge, stix]

@@ -1,0 +1,62 @@
+# Annuaires et listes organisées d'outils OSINT.
+
+- slug: osint-framework
+  name: OSINT Framework
+  description: Annuaire historique d'outils et de ressources OSINT, organisé selon le type de données recherché.
+  homepage_url: https://osintframework.com/
+  source_type: documentation
+  difficulty_level: beginner
+  categories: [recherche-specialisee]
+  tags: [annuaire, osint, outils]
+
+- slug: bellingcat-toolkit
+  name: Bellingcat Toolkit
+  description: Annuaire maintenu par Bellingcat qui recense des outils d'enquête, assorti de guides d'utilisation et d'exemples concrets.
+  homepage_url: https://bellingcat.gitbook.io/toolkit
+  source_type: documentation
+  difficulty_level: beginner
+  categories: [methodologies, recherche-specialisee]
+  tags: [annuaire, osint, enquete, guides]
+
+- slug: bellingcat-toolkit-github
+  name: Bellingcat Toolkit GitHub
+  description: Dépôt GitHub du toolkit de Bellingcat, où la communauté peut proposer de nouveaux outils et corriger les fiches existantes.
+  homepage_url: https://github.com/bellingcat/toolkit
+  repository_url: https://github.com/bellingcat/toolkit
+  source_type: documentation
+  open_source: true
+  difficulty_level: beginner
+  categories: [methodologies]
+  tags: [annuaire, github, osint]
+
+- slug: osint-tools-map
+  name: OSINT Tools Map
+  description: Cartographie des outils OSINT maintenue sur GitHub et classée par cas d'usage.
+  homepage_url: https://github.com/cipher387/osintmap
+  repository_url: https://github.com/cipher387/osintmap
+  source_type: documentation
+  open_source: true
+  difficulty_level: beginner
+  categories: [recherche-specialisee]
+  tags: [annuaire, github, osint, outils]
+
+- slug: awesome-osint
+  name: Awesome OSINT
+  description: Liste collaborative d'outils et de ressources OSINT hébergée sur GitHub, l'une des plus complètes du domaine.
+  homepage_url: https://github.com/jivoi/awesome-osint
+  repository_url: https://github.com/jivoi/awesome-osint
+  source_type: documentation
+  open_source: true
+  difficulty_level: beginner
+  categories: [recherche-specialisee]
+  tags: [annuaire, github, awesome-list]
+
+- slug: osint-fr
+  name: OSINT-FR
+  description: Communauté francophone dédiée à l'OSINT, qui propose des ressources et des échanges entre praticiens.
+  homepage_url: https://osintfr.com/
+  source_type: documentation
+  geographical_coverage: France et francophonie
+  difficulty_level: beginner
+  categories: [communautes]
+  tags: [communaute, francophone, osint]

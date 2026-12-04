@@ -1,0 +1,50 @@
+slug: apprendre-geoint
+title: Apprendre la GEOINT
+title_en: Learn GEOINT
+objective: Acquérir les bases de l'investigation géographique, de la lecture de carte à l'exploitation de l'imagerie satellite et de terrain.
+prerequisites: Aucune ; de la curiosité et une bonne connaissance de la géographie de la zone étudiée.
+difficulty_level: intermediate
+position: 6
+steps:
+  - position: 1
+    title: Se repérer avec les cartes collaboratives
+    description: Explorer OpenStreetMap et ses rendus thématiques pour comprendre ce qu'une communauté peut cartographier d'un lieu.
+    recommended_sources: [openstreetmap, opentopomap]
+    tips: Le rendu topographique révèle des détails de relief invisibles sur un plan classique.
+    precautions: Les données collaboratives peuvent être incomplètes ou datées ; croisez toujours avec une seconde source.
+  - position: 2
+    title: Interroger les données cartographiques
+    description: Apprendre le langage Overpass pour extraire précisément des objets, leurs attributs et leurs évolutions.
+    recommended_sources: [overpass-turbo]
+    tips: Commencez par des requêtes simples sur une petite zone avant d'élargir.
+    precautions: Une requête trop large peut échouer ; limitez la zone et le nombre de résultats.
+  - position: 3
+    title: Explorer l'imagerie satellite
+    description: Comparer les images satellite de plusieurs fournisseurs et dater une vue grâce aux archives.
+    recommended_sources: [google-earth, copernicus-browser, nasa-worldview, usgs-earthexplorer]
+    tips: Deux fournisseurs n'ont ni la même résolution ni la même date de prise de vue ; la différence est une information.
+    precautions: La date affichée d'une image satellite est souvent approximative ; ne l'utilisez pas comme horodatage exact.
+  - position: 4
+    title: Exploiter les référentiels français
+    description: Utiliser les orthophotos, cartes et comparaisons temporelles de l'IGN pour la France.
+    recommended_sources: [geoportail, remonter-le-temps, ign-geoplateforme]
+    tips: La comparaison temporelle est souvent le moyen le plus rapide de dater un changement sur un site.
+    precautions: Les services publics ont des conditions d'utilisation ; vérifiez la licence avant une republication.
+  - position: 5
+    title: Croiser avec l'imagerie de terrain
+    description: Compléter la vue aérienne par des photographies prises au sol pour confirmer une hypothèse de localisation.
+    recommended_sources: [mapillary, openhistoricalmap]
+    tips: Une enseigne ou une plaque visible au niveau de la rue valide souvent ce que la vue aérienne laissait supposer.
+    precautions: L'imagerie de terrain peut être ancienne ; vérifiez sa date avant de l'utiliser comme preuve d'état actuel.
+  - position: 6
+    title: Analyser et produire
+    description: Importer les données collectées dans un SIG pour les analyser et publier une carte de résultats documentée.
+    recommended_sources: [qgis]
+    tips: Gardez vos couches sources séparées de vos couches d'analyse pour pouvoir recommencer proprement.
+    precautions: Sur une carte publiée, indiquez les sources et les dates ; une carte sans provenance n'est pas exploitable.
+  - position: 7
+    title: S'entraîner sur des défis
+    description: Pratiquer la géolocalisation sur des challenges guidés, avec correction et méthodologie.
+    recommended_sources: [osint-dojo, bellingcat-toolkit]
+    tips: Reprenez les défis résolus par d'autres pour comparer votre méthode à la leur.
+    precautions: Restez dans le périmètre des défis ; ne géolocalisez jamais des personnes réelles sans raison légitime.

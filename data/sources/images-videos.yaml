@@ -1,0 +1,109 @@
+# Recherche inversée, métadonnées et vérification d'images et de vidéos.
+
+- slug: google-lens
+  name: Google Lens
+  description: Recherche visuelle de Google, capable d'identifier des objets, des lieux et du texte à partir d'une image.
+  homepage_url: https://lens.google/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [recherche-inversee]
+  tags: [recherche-inversee, vision, google]
+
+- slug: tineye
+  name: TinEye
+  description: Moteur de recherche inversée d'images de longue date, capable d'indiquer la date et la source de première apparition d'une image en ligne.
+  homepage_url: https://tineye.com/
+  source_type: web_tool
+  pricing_model: freemium
+  difficulty_level: beginner
+  categories: [recherche-inversee]
+  tags: [recherche-inversee, images]
+
+- slug: bing-visual-search
+  name: Bing Visual Search
+  description: Recherche visuelle de Bing, qui trouve des pages et des images similaires à partir d'une image fournie.
+  homepage_url: https://www.bing.com/visualsearch
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [recherche-inversee]
+  tags: [recherche-inversee, images, bing]
+
+- slug: wikimedia-commons
+  name: Wikimedia Commons
+  description: Médiathèque libre de la Wikimedia Foundation, riche en images de référence et en documents historiques librement réutilisables.
+  homepage_url: https://commons.wikimedia.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [archives-audiovisuelles, bibliotheques-numeriques]
+  tags: [images, licences-libres, wikimedia, archives]
+
+- slug: exiftool
+  name: ExifTool
+  description: Outil de référence pour lire et modifier les métadonnées de fichiers, qu'il s'agisse d'EXIF, d'IPTC ou de XMP.
+  homepage_url: https://exiftool.org/
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: cli
+  categories: [metadonnees-images, exif, metadonnees-documents]
+  tags: [exif, metadonnees, fichiers]
+
+- slug: invid-weverify
+  name: InVID-WeVerify
+  description: Extension de navigateur issue des projets européens InVID et WeVerify, conçue pour la vérification de vidéos et d'images.
+  homepage_url: https://www.invid-project.eu/
+  source_type: browser_extension
+  pricing_model: free
+  difficulty_level: intermediate
+  categories: [verification-videos, verification-images]
+  tags: [verification-video, extension, fact-checking]
+
+- slug: forensically
+  name: Forensically
+  description: Suite d'outils d'analyse d'images en ligne, avec loupe, filtres de niveaux et détection de copier-coller.
+  homepage_url: https://29a.ch/photo-forensics/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [identification-manipulations, analyse-visuelle]
+  tags: [manipulation, images, analyse]
+
+- slug: imagemagick
+  name: ImageMagick
+  description: Suite libre de traitement d'images en ligne de commande, employée pour convertir, transformer et examiner de nombreux formats.
+  homepage_url: https://imagemagick.org/
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: intermediate
+  interaction_type: cli
+  categories: [analyse-formats, analyse-visuelle, outils-cli]
+  tags: [images, conversion, cli, formats]
+
+- slug: ffmpeg
+  name: FFmpeg
+  description: Collection libre de codecs et d'outils de traitement audio et vidéo, capable d'extraire des images, des métadonnées et des flux.
+  homepage_url: https://ffmpeg.org/
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: advanced
+  interaction_type: cli
+  categories: [verification-videos, analyse-formats, outils-cli]
+  tags: [video, audio, codecs, cli]
+
+- slug: mediainfo
+  name: MediaInfo
+  description: Outil qui lit les métadonnées techniques des fichiers audio et vidéo, des codecs aux pistes en passant par les durées.
+  homepage_url: https://mediaarea.net/MediaInfo
+  source_type: cli
+  pricing_model: free
+  open_source: true
+  difficulty_level: beginner
+  interaction_type: cli
+  categories: [analyse-formats, verification-videos]
+  tags: [video, metadonnees, formats]

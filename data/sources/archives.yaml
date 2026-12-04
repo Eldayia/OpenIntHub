@@ -1,0 +1,92 @@
+# Archives web, préservation de pages et bibliothèques numériques.
+
+- slug: wayback-machine
+  name: Wayback Machine
+  description: Archive d'instantanés du web maintenue par l'Internet Archive, consultable par URL et par date depuis 1996.
+  homepage_url: https://web.archive.org/
+  source_type: web_tool
+  pricing_model: free
+  api_available: true
+  free_api_available: true
+  difficulty_level: beginner
+  categories: [archives-web, historique-modifications]
+  tags: [archives, web, historique]
+
+- slug: internet-archive
+  name: Internet Archive
+  description: Bibliothèque numérique à but non lucratif qui préserve le web, des livres, des enregistrements audiovisuels et des logiciels.
+  homepage_url: https://archive.org/
+  source_type: web_tool
+  pricing_model: free
+  difficulty_level: beginner
+  categories: [archives-web, bibliotheques-numeriques]
+  tags: [archives, patrimoine-numerique, web]
+
+- slug: common-crawl
+  name: Common Crawl
+  description: Organisation qui publie régulièrement des instantanés massifs du web sous forme de corpus ouverts, destinés à la recherche et à l'analyse.
+  homepage_url: https://commoncrawl.org/
+  source_type: dataset
+  pricing_model: free
+  difficulty_level: advanced
+  categories: [archives-web]
+  tags: [corpus, web, donnees-massives, science-ouverte]
+
+- slug: arquivo-pt
+  name: Arquivo.pt
+  description: Archive du web portugais qui préserve les pages du domaine national et de la lusophonie.
+  homepage_url: https://arquivo.pt/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Portugal et lusophonie
+  difficulty_level: beginner
+  categories: [archives-web]
+  tags: [archives, web, portugal]
+
+- slug: singlefile
+  name: SingleFile
+  description: Extension de navigateur qui sauvegarde une page web complète dans un unique fichier HTML.
+  homepage_url: https://github.com/gildas-lormeau/SingleFile
+  repository_url: https://github.com/gildas-lormeau/SingleFile
+  source_type: browser_extension
+  pricing_model: free
+  open_source: true
+  difficulty_level: beginner
+  categories: [preservation-pages, extensions-navigateur]
+  tags: [archivage, extension, html]
+
+- slug: archivebox
+  name: ArchiveBox
+  description: Application auto-hébergeable qui archive des pages web (HTML, captures, PDF) à partir d'une liste d'URL.
+  homepage_url: https://github.com/ArchiveBox/ArchiveBox
+  repository_url: https://github.com/ArchiveBox/ArchiveBox
+  source_type: self_hostable
+  pricing_model: free
+  open_source: true
+  self_hostable: true
+  difficulty_level: intermediate
+  categories: [preservation-pages, applications-autohebergeables]
+  tags: [archivage, auto-heberge, preservation]
+
+- slug: gallica
+  name: Gallica
+  description: Bibliothèque numérique de la Bibliothèque nationale de France, donnant accès à des millions de documents numérisés.
+  homepage_url: https://gallica.bnf.fr/
+  source_type: web_tool
+  pricing_model: free
+  publisher: Bibliothèque nationale de France
+  geographical_coverage: France
+  difficulty_level: beginner
+  categories: [bibliotheques-numeriques, archives-historiques]
+  tags: [patrimoine, presse, livres, france]
+
+- slug: europeana
+  name: Europeana
+  description: Agrégateur européen qui donne accès aux collections numérisées de milliers d'institutions culturelles.
+  homepage_url: https://www.europeana.eu/
+  source_type: web_tool
+  pricing_model: free
+  geographical_coverage: Europe
+  difficulty_level: beginner
+  categories: [bibliotheques-numeriques, archives-historiques]
+  tags: [patrimoine, culture, europe]
