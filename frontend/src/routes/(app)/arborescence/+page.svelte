@@ -123,7 +123,7 @@
 	});
 
 	/* d3-hierarchy layout, filtered by the expanded set. */
-	const layout = d3tree<TreeNode>().nodeSize([64, 320]);
+	const layout = d3tree<TreeNode>().nodeSize([44, 320]);
 
 	const view = $derived.by(() => {
 		const hierarchyRoot = hierarchy<TreeNode>(
@@ -175,6 +175,14 @@
 		select(svgEl).call(zoomBehavior.scaleBy, factor);
 	}
 
+	/* Narrow canvases fit the width as well. The fitted box counts what
+	 * extends past the node centres: the expand button left of the root and
+	 * the badge + name label right of the deepest nodes (224px measured on the
+	 * longest label of the catalog). */
+	const NARROW_WIDTH = 640;
+	const BUTTON_EXTENT = 28;
+	const LABEL_EXTENT = 224;
+
 	function fitView() {
 		if (!svgEl || !zoomBehavior) return;
 		const nodes = view.nodes;
@@ -186,15 +194,18 @@
 		const maxX = Math.max(...xs);
 		const minY = Math.min(...ys);
 		const maxY = Math.max(...ys);
-		const padding = 96;
-		const spanX = Math.max(maxY - minY, 1);
+		const padding = 40;
+		const narrow = rect.width < NARROW_WIDTH;
+		const spanX = Math.max(maxY - minY, 1) + (narrow ? BUTTON_EXTENT + LABEL_EXTENT : 0);
 		const spanY = Math.max(maxX - minX, 1);
 		const k = Math.min(
 			1.25,
 			Math.max(0.2, Math.min((rect.width - padding * 2) / spanX, (rect.height - padding * 2) / spanY))
 		);
 		const centerX = (minX + maxX) / 2;
-		const centerY = (minY + maxY) / 2;
+		/* Midpoint of the fitted box: the node centres, or that span extended
+		 * by the button and the label on narrow canvases. */
+		const centerY = (minY + maxY) / 2 + (narrow ? (LABEL_EXTENT - BUTTON_EXTENT) / 2 : 0);
 		const next = zoomIdentity
 			.translate(rect.width / 2 - k * centerY, rect.height / 2 - k * centerX)
 			.scale(k);
@@ -206,6 +217,22 @@
 		if (!svgEl || centered) return;
 		centered = true;
 		fitView();
+	});
+
+	/* Below the `sm` breakpoint (Tailwind's 640px) the canvas is too narrow
+	 * for corner controls: they move into the toolbar row. The server renders
+	 * the wide layout and the effect switches on the client, so the group is
+	 * never in the DOM twice. */
+	let narrow = $state(false);
+
+	$effect(() => {
+		const query = window.matchMedia('(min-width: 640px)');
+		const sync = () => {
+			narrow = !query.matches;
+		};
+		sync();
+		query.addEventListener('change', sync);
+		return () => query.removeEventListener('change', sync);
 	});
 
 	/* Right slide-over with the sources of the clicked category. */
@@ -267,7 +294,7 @@
 {:else if (data.tree.data ?? []).length === 0}
 	<EmptyState title={t('tree.empty')} />
 {:else}
-	<div class="mb-3 flex flex-wrap items-center gap-2">
+	<div class="mb-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
 		<div class="relative min-w-56 flex-1">
 			<Search
 				class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-text-muted"
@@ -290,7 +317,7 @@
 				{/if}
 			</span>
 		{/if}
-		<div class="ml-auto flex items-center gap-1">
+		<div class="ml-auto flex items-center gap-2 sm:gap-1">
 			<button
 				type="button"
 				class="btn btn-ghost size-11"
@@ -309,6 +336,11 @@
 			>
 				<ChevronsUp class="size-4" aria-hidden="true" />
 			</button>
+			{#if narrow}
+				<div class="flex gap-2">
+					{@render zoomButtons()}
+				</div>
+			{/if}
 		</div>
 	</div>
 
@@ -411,35 +443,11 @@
 				{/each}
 			</g>
 		</svg>
-		<div class="absolute top-2 right-2 flex flex-col gap-1">
-			<button
-				type="button"
-				class="btn btn-ghost size-11"
-				onclick={() => zoomBy(1.25)}
-				title={t('tree.zoomIn')}
-				aria-label={t('tree.zoomIn')}
-			>
-				<ZoomIn class="size-4" aria-hidden="true" />
-			</button>
-			<button
-				type="button"
-				class="btn btn-ghost size-11"
-				onclick={() => zoomBy(1 / 1.25)}
-				title={t('tree.zoomOut')}
-				aria-label={t('tree.zoomOut')}
-			>
-				<ZoomOut class="size-4" aria-hidden="true" />
-			</button>
-			<button
-				type="button"
-				class="btn btn-ghost size-11"
-				onclick={fitView}
-				title={t('tree.resetZoom')}
-				aria-label={t('tree.resetZoom')}
-			>
-				<RotateCcw class="size-4" aria-hidden="true" />
-			</button>
-		</div>
+		{#if !narrow}
+			<div class="absolute top-2 right-2 flex flex-col gap-1">
+				{@render zoomButtons()}
+			</div>
+		{/if}
 	</div>
 	<p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
 		<span>{t('tree.panHint')}</span>
@@ -449,6 +457,36 @@
 		{/if}
 	</p>
 {/if}
+
+{#snippet zoomButtons()}
+	<button
+		type="button"
+		class="btn btn-ghost size-11"
+		onclick={() => zoomBy(1.25)}
+		title={t('tree.zoomIn')}
+		aria-label={t('tree.zoomIn')}
+	>
+		<ZoomIn class="size-4" aria-hidden="true" />
+	</button>
+	<button
+		type="button"
+		class="btn btn-ghost size-11"
+		onclick={() => zoomBy(1 / 1.25)}
+		title={t('tree.zoomOut')}
+		aria-label={t('tree.zoomOut')}
+	>
+		<ZoomOut class="size-4" aria-hidden="true" />
+	</button>
+	<button
+		type="button"
+		class="btn btn-ghost size-11"
+		onclick={fitView}
+		title={t('tree.resetZoom')}
+		aria-label={t('tree.resetZoom')}
+	>
+		<RotateCcw class="size-4" aria-hidden="true" />
+	</button>
+{/snippet}
 
 {#if panelNode}
 	<button

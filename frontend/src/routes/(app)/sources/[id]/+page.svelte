@@ -339,7 +339,7 @@
 
 	<article class="space-y-6">
 		<header class="card p-5">
-			<div class="flex flex-wrap items-start gap-4">
+			<div class="flex flex-col gap-4 lg:flex-row lg:items-start">
 				<div class="min-w-0 flex-1">
 					<div class="flex flex-wrap items-center gap-2">
 						<h1 class="text-2xl font-bold text-text">{source.name}</h1>
@@ -351,7 +351,7 @@
 						<p class="mt-1 text-xs text-text-muted">{t('source.field.publisher')} : {source.publisher}</p>
 					{/if}
 				</div>
-				<div class="flex flex-wrap items-center gap-2">
+				<div class="flex flex-wrap items-center gap-2 lg:max-w-[45%] lg:justify-end">
 					<a class="btn btn-primary" href={source.homepage_url} target="_blank" rel="noopener noreferrer">
 						<ExternalLink class="size-4" aria-hidden="true" />
 						{hostname(source.homepage_url)}

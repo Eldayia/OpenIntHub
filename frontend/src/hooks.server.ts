@@ -13,6 +13,12 @@ import { API_URL } from '$app/env/private';
  * is a bare base and nothing is stripped or rewritten. The upstream
  * response is streamed back as-is. The browser therefore never needs to
  * reach the API container, which stays on an internal network.
+ *
+ * This hook stays in production: the `event.fetch('/api/...')` calls of the
+ * SSR load functions are routed through it inside the SvelteKit process and
+ * never reach server.mjs. Requests from browsers and MCP clients, however,
+ * are proxied by frontend/server.mjs BEFORE SvelteKit, which bypasses its
+ * CSRF gate for these paths (see that file for why it is safe).
  */
 
 const API_PREFIX = '/api/';

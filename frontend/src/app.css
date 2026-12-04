@@ -110,6 +110,26 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Base classes that other components build on (`.select`, `.textarea`,
+   `.modal-panel`). They are declared with `@utility` because Tailwind 4 only
+   lets `@apply` target real utilities, not plain classes from `@layer`.
+   `card-hover` has to be a utility as well: utilities are emitted after
+   `@layer components`, so from that layer its `:hover` shadow could never
+   override `card` (cascade layers win over specificity).
+   --------------------------------------------------------------------------- */
+@utility input {
+	@apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text transition-colors placeholder:text-text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/40 focus:outline-none disabled:opacity-50;
+}
+
+@utility card {
+	@apply rounded-xl border border-border bg-surface shadow-sm;
+}
+
+@utility card-hover {
+	@apply transition-shadow hover:shadow-md;
+}
+
+/* ---------------------------------------------------------------------------
    Component utilities. Small, composable, theme-aware.
    --------------------------------------------------------------------------- */
 @layer components {
@@ -137,9 +157,6 @@
 	.label {
 		@apply mb-1 block text-xs font-medium tracking-wide text-text-muted uppercase;
 	}
-	.input {
-		@apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text transition-colors placeholder:text-text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/40 focus:outline-none disabled:opacity-50;
-	}
 	.select {
 		@apply input appearance-none pr-9;
 	}
@@ -154,12 +171,6 @@
 	}
 
 	/* Surfaces */
-	.card {
-		@apply rounded-xl border border-border bg-surface shadow-sm;
-	}
-	.card-hover {
-		@apply transition-shadow hover:shadow-md;
-	}
 	.alert {
 		@apply flex items-start gap-3 rounded-lg border px-4 py-3 text-sm;
 	}
@@ -223,7 +234,7 @@
 
 	/* Tables */
 	.th {
-		@apply px-3 py-2 text-left text-xs font-semibold tracking-wide text-text-muted uppercase;
+		@apply px-3 py-2 text-left text-xs font-semibold tracking-wide text-text-muted uppercase whitespace-nowrap;
 	}
 	.td {
 		@apply px-3 py-2 text-sm align-middle;

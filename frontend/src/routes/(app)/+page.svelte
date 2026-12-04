@@ -79,7 +79,7 @@
 			<Skeleton class="h-24" />
 		{/each}
 	</section>
-	<div class="mt-6 grid gap-6 lg:grid-cols-3">
+	<div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
 		<Skeleton class="h-64 lg:col-span-2" />
 		<Skeleton class="h-64" />
 	</div>
@@ -92,13 +92,13 @@
 				</span>
 				<span class="min-w-0">
 					<span class="block text-2xl font-bold tabular-nums text-text">{formatNumber(card.value, intlLocale())}</span>
-					<span class="block truncate text-xs text-text-muted">{card.label}</span>
+					<span class="block text-xs text-text-muted">{card.label}</span>
 				</span>
 			</a>
 		{/each}
 	</section>
 
-	<div class="mt-6 grid gap-6 lg:grid-cols-3">
+	<div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
 		<section class="card p-5 lg:col-span-2" aria-labelledby="recent-title">
 			<h2 id="recent-title" class="mb-3 font-semibold text-text">{t('dashboard.recentChanges')}</h2>
 			{#if stats.recent_changes.length === 0}
@@ -157,7 +157,7 @@
 								<link.icon class="size-5 shrink-0 text-accent" aria-hidden="true" />
 								<span class="min-w-0">
 									<span class="block text-sm font-medium text-text">{link.label}</span>
-									<span class="block truncate text-xs text-text-muted">{link.hint}</span>
+									<span class="block line-clamp-2 text-xs text-text-muted">{link.hint}</span>
 								</span>
 							</a>
 						</li>

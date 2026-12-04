@@ -124,6 +124,9 @@
 	function onKeydown(event: KeyboardEvent) {
 		if (event.key === 'Escape') {
 			userMenuOpen = false;
+			// A modal dialog (Modal, CommandPalette, tree panel) sits above the drawer
+			// and closes itself on Escape: let it consume the key first.
+			if (sidebarOpen && !document.querySelector('[role="dialog"][aria-modal="true"]')) sidebarOpen = false;
 			return;
 		}
 		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -180,14 +183,14 @@
 			? 'translate-x-0'
 			: '-translate-x-full'}"
 	>
-		<a href="/" class="flex h-16 items-center gap-3 border-b border-border px-4">
+		<a href="/" class="flex h-16 shrink-0 items-center gap-3 border-b border-border px-4">
 			<img src={asset('favicon.svg')} alt="" width="32" height="32" class="size-8" />
 			<span class="font-semibold text-text">{t('app.name')}</span>
 		</a>
 
-		<nav class="scroll-thin flex-1 overflow-y-auto p-3" aria-label={t('layout.mainNav')}>
+		<nav class="scroll-thin min-h-0 flex-1 overflow-y-auto px-3 pb-2" aria-label={t('layout.mainNav')}>
 			{#each visibleNav as group (group.labelKey)}
-				<p class="px-3 pt-4 pb-1 text-[11px] font-semibold tracking-wider text-text-muted uppercase">
+				<p class="px-3 pt-3 pb-0.5 text-[11px] font-semibold tracking-wider text-text-muted uppercase">
 					{t(group.labelKey)}
 				</p>
 				<ul class="space-y-0.5">
@@ -195,7 +198,7 @@
 						<li>
 							<a
 								href={item.href}
-								class="nav-link {isActive(item) ? 'nav-link-active' : ''}"
+								class="nav-link py-1.5 {isActive(item) ? 'nav-link-active' : ''}"
 								aria-current={isActive(item) ? 'page' : undefined}
 							>
 								<item.icon class="size-4 shrink-0" aria-hidden="true" />
@@ -207,8 +210,29 @@
 			{/each}
 		</nav>
 
-		<div class="border-t border-border p-4">
-			<p class="text-[11px] leading-relaxed text-text-muted">{t('app.tagline')}</p>
+		<div class="shrink-0 border-t border-border p-3">
+			<p class="text-[11px] leading-snug text-text-muted">{t('app.tagline')}</p>
+			<div class="mt-1.5 flex items-center gap-2">
+				<span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
+					{initials(userName)}
+				</span>
+				<div class="min-w-0 flex-1">
+					<p class="truncate text-xs font-medium text-text">{userName}</p>
+					{#if auth.user?.email && auth.user.email !== userName}
+						<p class="truncate text-[11px] text-text-muted">{auth.user.email}</p>
+					{/if}
+				</div>
+				<button
+					type="button"
+					class="btn btn-ghost btn-icon size-8 shrink-0 text-text-muted hover:text-danger"
+					onclick={logout}
+					disabled={loggingOut}
+					title={t('common.logout')}
+				>
+					<LogOut class="size-4" aria-hidden="true" />
+					<span class="sr-only">{t('common.logout')}</span>
+				</button>
+			</div>
 		</div>
 	</aside>
 
@@ -225,7 +249,7 @@
 
 			<button
 				type="button"
-				class="btn btn-ghost flex-1 justify-start gap-3 font-normal md:max-w-md"
+				class="btn btn-ghost flex-1 min-w-0 justify-start gap-3 font-normal md:max-w-md"
 				onclick={() => (paletteOpen = true)}
 				aria-label={t('layout.quickSearch')}
 			>
@@ -298,7 +322,7 @@
 			</div>
 		{/if}
 
-		<main id="main" class="flex-1 px-4 py-6 lg:px-8">
+		<main id="main" class="min-w-0 flex-1 px-4 py-6 lg:px-8">
 			{@render children()}
 		</main>
 	</div>

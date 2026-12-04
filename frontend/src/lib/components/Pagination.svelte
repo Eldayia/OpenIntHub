@@ -37,7 +37,7 @@
 {#if pages > 1}
 	<nav class="flex flex-wrap items-center justify-between gap-3" aria-label={t('common.page')}>
 		<p class="text-sm text-text-muted" aria-live="polite">{t('explorer.pagination', { page, pages })}</p>
-		<ul class="flex items-center gap-1">
+		<ul class="flex flex-wrap items-center justify-center gap-1">
 			<li>
 				<button
 					type="button"

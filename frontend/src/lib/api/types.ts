@@ -44,6 +44,9 @@ export type ConfidenceLevel = 'high' | 'medium' | 'low';
 
 export type SubmissionStatus = 'pending' | 'approved' | 'rejected' | 'needs_info';
 
+/** What approving a submission does; REST and extension submissions carry no kind (`source`). */
+export type SubmissionKind = 'source' | 'update' | 'category' | 'note' | 'evidence' | 'broken';
+
 export type SubmissionOrigin = 'manual' | 'hermes' | 'extension' | 'import';
 
 export type CheckType = 'http' | 'functional' | 'pricing' | 'repository';
@@ -454,6 +457,8 @@ export interface WorkflowRead {
 export interface SubmissionRead {
 	id: string;
 	submitted_by: SubmissionOrigin;
+	/** Top-level kind; absent on older servers (then read `payload.kind`, default `source`). */
+	kind?: SubmissionKind;
 	url: string;
 	name: string | null;
 	payload: Record<string, unknown>;

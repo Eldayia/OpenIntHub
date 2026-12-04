@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { ChevronDown } from '@lucide/svelte';
 
+	const autoId = $props.id();
+
 	let {
 		label,
 		value,
 		options,
 		onchange,
-		id = `select-${Math.random().toString(36).slice(2, 9)}`,
+		id = autoId,
 		class: className = '',
 		disabled = false
 	}: {
