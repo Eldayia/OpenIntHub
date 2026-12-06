@@ -15,7 +15,9 @@ concurrency:
 # astral-sh/setup-uv publishes no moving `v10` tag (only `v10.x.y` releases),
 # so it is pinned to an exact release. actions/checkout@v7 and
 # actions/setup-node@v7 run on Node 24; the v4 majors they replace ran on the
-# deprecated Node 20 runtime.
+# deprecated Node 20 runtime. actions/upload-artifact and
+# actions/download-artifact are versioned independently: v7 and v8 are not
+# meant to match.
 jobs:
   backend:
     name: Backend (lint + type check + tests)
@@ -113,20 +115,37 @@ jobs:
     needs: [backend, cli, frontend, docker]
     # Main pushes only: a pull request must never move `latest`.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
       packages: write
-    env:
-      # GHCR accepts lowercase image names only, so they are literal rather
-      # than derived from github.repository (Eldayia/OpenIntHub).
-      API_IMAGE: ghcr.io/eldayia/openint-hub-api
-      WEB_IMAGE: ghcr.io/eldayia/openint-hub-web
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web]
+        target: [amd64, arm64]
+        include:
+          # GHCR accepts lowercase image names only, so they are literal rather
+          # than derived from github.repository (Eldayia/OpenIntHub). The env
+          # context is not available in a matrix, hence no job-level env.
+          - image: api
+            name: ghcr.io/eldayia/openint-hub-api
+            dockerfile: backend/Dockerfile
+          - image: web
+            name: ghcr.io/eldayia/openint-hub-web
+            dockerfile: frontend/Dockerfile
+          # The server architecture is unknown: publish both platforms. Each
+          # platform builds on its own native runner (the arm64 ones are free
+          # on a public repository) instead of under QEMU on an x86_64 runner,
+          # where the Node.js of the web image dies with SIGILL (exit 132).
+          - target: amd64
+            platform: linux/amd64
+            runner: ubuntu-24.04
+          - target: arm64
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v7
-      # The server architecture is unknown: publish both platforms. The RUN
-      # steps of the non-native arm64 image need the QEMU emulation handlers.
-      - uses: docker/setup-qemu-action@v4
       - uses: docker/setup-buildx-action@v4
       - name: Log in to GHCR
         uses: docker/login-action@v4
@@ -134,29 +153,103 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Compute short sha
+      # Each job pushes one platform by digest only: the `merge` job assembles
+      # the digests into the tagged multi-arch manifests.
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: ${{ matrix.platform }}
+          outputs: type=image,name=${{ matrix.name }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.target }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.target }}
+      - name: Export digest
+        run: |
+          mkdir -p "$RUNNER_TEMP/${{ matrix.image }}"
+          digest="${{ steps.build.outputs.digest }}"
+          touch "$RUNNER_TEMP/${{ matrix.image }}/${digest#sha256:}"
+      - name: Upload digest
+        uses: actions/upload-artifact@v7
+        with:
+          name: digests-${{ matrix.image }}-${{ matrix.target }}
+          path: ${{ runner.temp }}/${{ matrix.image }}/
+          if-no-files-found: error
+          retention-days: 1
+          # A re-run of a failed leg uploads the same artifact name again;
+          # without this the upload fails on the already-existing artifact.
+          overwrite: true
+
+  merge:
+    name: Publish multi-arch manifests
+    needs: publish
+    # Main pushes only: a pull request must never move `latest`.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      # Same lowercase literals as the publish matrix: GHCR accepts lowercase
+      # names only, and the matrix values are not visible outside `publish`.
+      API_IMAGE: ghcr.io/eldayia/openint-hub-api
+      WEB_IMAGE: ghcr.io/eldayia/openint-hub-web
+    steps:
+      # upload-artifact flattens the exported directory, so each artifact
+      # holds its bare digest at its root. The two downloads therefore go
+      # into separate directories: one merged `digests-*` download would mix
+      # the four digests together.
+      - name: Download api digests
+        uses: actions/download-artifact@v8
+        with:
+          pattern: digests-api-*
+          path: ${{ runner.temp }}/digests/api
+          merge-multiple: true
+      - name: Download web digests
+        uses: actions/download-artifact@v8
+        with:
+          pattern: digests-web-*
+          path: ${{ runner.temp }}/digests/web
+          merge-multiple: true
+      - uses: docker/setup-buildx-action@v4
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compute short SHA
         run: echo "SHA_SHORT=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
-      - name: Build and push API image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: backend/Dockerfile
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: |
-            ${{ env.API_IMAGE }}:latest
-            ${{ env.API_IMAGE }}:sha-${{ env.SHA_SHORT }}
-          cache-from: type=gha,scope=api
-          cache-to: type=gha,mode=max,scope=api
-      - name: Build and push web image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: frontend/Dockerfile
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: |
-            ${{ env.WEB_IMAGE }}:latest
-            ${{ env.WEB_IMAGE }}:sha-${{ env.SHA_SHORT }}
-          cache-from: type=gha,scope=web
-          cache-to: type=gha,mode=max,scope=web
+      - name: Tag multi-arch manifests
+        run: |
+          set -euo pipefail
+
+          # Assemble one multi-arch manifest per image from its two
+          # per-platform digests. Fewer than two digests mean a publish leg
+          # did not run or its artifact was not downloaded: pushing anyway
+          # would silently drop a platform from the manifest.
+          create_manifest() {
+            local image="$1"
+            local digest_dir="$2"
+            local args=()
+            local found=0
+            if [[ -d "$digest_dir" ]]; then
+              for file in "$digest_dir"/*; do
+                [[ -f "$file" ]] || continue
+                args+=("$image@sha256:${file##*/}")
+                found=$((found + 1))
+              done
+            fi
+            if (( found < 2 )); then
+              echo "::error::expected at least 2 digests in $digest_dir, found $found" >&2
+              exit 1
+            fi
+            docker buildx imagetools create \
+              --tag "$image:latest" \
+              --tag "$image:sha-${SHA_SHORT}" \
+              "${args[@]}"
+          }
+
+          create_manifest "$API_IMAGE" "$RUNNER_TEMP/digests/api"
+          create_manifest "$WEB_IMAGE" "$RUNNER_TEMP/digests/web"
