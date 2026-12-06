@@ -27,6 +27,12 @@ everything else to SvelteKit.
 
 ## Quickstart
 
+On a server, deploy the prebuilt images published by CI instead of building
+locally: the procedure (based on `compose.prod.yaml` and a filled `.env`)
+lives in the [deployment guide](docs/deployment.md). The quickstart below is
+the local development flow with `compose.yaml`, where images are built on
+your machine.
+
 Requirements: Docker with Compose v2, GNU make.
 
 ```sh
@@ -84,9 +90,9 @@ make seed
   docker network inspect proxy >/dev/null 2>&1 || docker network create proxy
   ```
 
-- Only `openint-web` is attached to `proxy`. In production the reverse proxy
-  (e.g. Nginx Proxy Manager) uses `openint-web:3000` as upstream, and the
-  dev port mapping can be removed.
+- Only `openint-web` is attached to `proxy`. The reverse proxy (e.g. Nginx
+  Proxy Manager) uses `openint-web:3000` as upstream: the dev port mapping is
+  dev-only, and `compose.prod.yaml` publishes no host port at all.
 - Only `openint-worker` can reach the internet (`openint-egress`), for source
   verification checks. The API and the database are internal-only.
 
@@ -128,13 +134,14 @@ integrations/       Hermes skills, cron jobs and config; Discord and Obsidian gu
 browser-extension/  Firefox and Chromium extension + bookmarklet (send a page as a suggestion)
 docs/               deployment guide and known limitations
 scripts/            operational scripts (later)
-compose.yaml        PostgreSQL + API + worker + web
+compose.yaml        PostgreSQL + API + worker + web (dev: images built locally)
+compose.prod.yaml   Production: same stack from prebuilt GHCR images
 ```
 
 ## Documentation
 
-- [Deployment guide](docs/deployment.md): production setup, reverse proxy,
-  backups and upgrades
+- [Deployment guide](docs/deployment.md): server deployment with prebuilt
+  GHCR images (`compose.prod.yaml`), reverse proxy, backups and upgrades
 - [Known limitations](docs/limitations.md): accepted tradeoffs and security
   notes
 - [Hermes integration](integrations/hermes/README.md): MCP config, skills and

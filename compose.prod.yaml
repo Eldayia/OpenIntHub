@@ -1,0 +1,201 @@
+# OpenINT Hub - production deployment with prebuilt GHCR images.
+#
+# No image is built on the server. Nginx Proxy Manager reaches openint-web
+# through the external `proxy` network; no host port is published by default.
+#
+# Server flow:
+#   1. Authenticate with a classic PAT that has read:packages (private images):
+#          docker login ghcr.io
+#   2. Copy this file and a filled .env to the server (start from .env.example,
+#      then set the required secrets and OPENINT_ORIGIN; never commit .env).
+#   3. docker compose -f compose.prod.yaml pull
+#   4. docker compose -f compose.prod.yaml up -d
+#   5. Optional, idempotent catalog seed:
+#          docker compose -f compose.prod.yaml --profile tools run --rm openint-seed
+#
+# The first admin is created at first start when OPENINT_ADMIN_EMAIL and
+# OPENINT_ADMIN_PASSWORD are set (read only while the users table is empty).
+# Alternatively, after startup:
+#   docker compose -f compose.prod.yaml exec openint-api python -m app.services.users create-admin --email admin@example.com
+#
+# Upgrade: run `pull`, then `up -d`; openint-migrate applies new migrations
+# before the API and worker start. To roll back images, pin a known release
+# with OPENINT_IMAGE_TAG in .env, then run `pull` and `up -d` again (database
+# migrations are not rolled back automatically).
+#
+# Services
+#   openint-db       PostgreSQL 16 (internal only, no host port)
+#   openint-migrate  one-shot Alembic upgrade before API/worker startup
+#   openint-api      FastAPI (internal only)
+#   openint-worker   verification worker (internal + egress network only)
+#   openint-web      SvelteKit (adapter-node), the only service on `proxy`
+#   openint-seed     optional one-shot catalog seed (`tools` profile)
+#
+# Networks
+#   proxy           EXTERNAL, shared with the reverse proxy. Compose never
+#                   creates it. Create it once on the server if missing:
+#                       docker network inspect proxy >/dev/null 2>&1 || docker network create proxy
+#   openint-front   web + api (internal: no internet access)
+#   openint-back    migrate + api + worker + db + seed (internal: no internet)
+#   openint-egress  worker only: internet access for source verification checks
+
+name: openint-hub
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-backend-image: &backend-image ghcr.io/eldayia/openint-hub-api:${OPENINT_IMAGE_TAG:-latest}
+
+x-backend-env: &backend-env
+  DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in .env (see .env.example)}
+  OPENINT_SECRET_KEY: ${OPENINT_SECRET_KEY:?OPENINT_SECRET_KEY must be set in .env (see .env.example)}
+  # Comma-separated allowed CORS origins; empty disables the middleware.
+  OPENINT_CORS_ORIGINS: ${OPENINT_CORS_ORIGINS:-}
+  # Trust X-Forwarded-For / X-Forwarded-Proto. The API always sits behind
+  # openint-web, which recomputes the x-forwarded-* headers.
+  OPENINT_BEHIND_PROXY: ${OPENINT_BEHIND_PROXY:-1}
+  # Seed YAML directory inside the backend image.
+  OPENINT_DATA_DIR: ${OPENINT_DATA_DIR:-/app/data}
+  # First-boot admin bootstrap, read only while the users table is empty;
+  # empty keeps the CLI flow (`python -m app.services.users create-admin`).
+  OPENINT_ADMIN_EMAIL: ${OPENINT_ADMIN_EMAIL:-}
+  OPENINT_ADMIN_PASSWORD: ${OPENINT_ADMIN_PASSWORD:-}
+  TZ: ${TZ:-Europe/Paris}
+
+services:
+  openint-db:
+    image: postgres:16-alpine
+    container_name: openint-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openint}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env (see .env.example)}
+      POSTGRES_DB: ${POSTGRES_DB:-openint}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ${OPENINT_DATA_ROOT:-/srv/docker/tools/openint-hub}/postgres:/var/lib/postgresql/data
+    networks:
+      - openint-back
+    healthcheck:
+      # "$$" is escaped so the variables are resolved inside the container.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: ${OPENINT_DB_CPUS:-1.0}
+          memory: ${OPENINT_DB_MEMORY:-1g}
+
+  openint-migrate:
+    image: *backend-image
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-env
+    networks:
+      - openint-back
+    depends_on:
+      openint-db:
+        condition: service_healthy
+    logging: *default-logging
+
+  openint-api:
+    image: *backend-image
+    container_name: openint-api
+    restart: unless-stopped
+    environment: *backend-env
+    networks:
+      - openint-front
+      - openint-back
+    depends_on:
+      openint-db:
+        condition: service_healthy
+      openint-migrate:
+        condition: service_completed_successfully
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: ${OPENINT_API_CPUS:-0.5}
+          # Headroom for Argon2id password checks and the create-admin CLI.
+          memory: ${OPENINT_API_MEMORY:-512M}
+
+  openint-worker:
+    # Same image as openint-api, different entrypoint.
+    image: *backend-image
+    container_name: openint-worker
+    restart: unless-stopped
+    command: ["python", "-m", "app.workers.main"]
+    # The image HEALTHCHECK probes the API port, which the worker does not
+    # serve. Disabled until the real job loop ships its own liveness check.
+    healthcheck:
+      disable: true
+    environment: *backend-env
+    networks:
+      - openint-back
+      - openint-egress
+    depends_on:
+      openint-db:
+        condition: service_healthy
+      openint-migrate:
+        condition: service_completed_successfully
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: ${OPENINT_WORKER_CPUS:-0.5}
+          memory: ${OPENINT_WORKER_MEMORY:-256M}
+
+  openint-web:
+    image: ghcr.io/eldayia/openint-hub-web:${OPENINT_IMAGE_TAG:-latest}
+    container_name: openint-web
+    restart: unless-stopped
+    environment:
+      # Public origin used by adapter-node to build absolute URLs. Required
+      # in production and must match the URL used to reach the app.
+      ORIGIN: ${OPENINT_ORIGIN:?OPENINT_ORIGIN must be set to the public http(s) URL in .env}
+      # Internal base URL used by the SvelteKit server for API calls.
+      API_URL: http://openint-api:8000
+      TZ: ${TZ:-Europe/Paris}
+    networks:
+      - proxy
+      - openint-front
+    depends_on:
+      openint-api:
+        condition: service_healthy
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: ${OPENINT_WEB_CPUS:-0.5}
+          memory: ${OPENINT_WEB_MEMORY:-256M}
+
+  openint-seed:
+    # Idempotent optional seed, run explicitly with the `tools` profile.
+    profiles: ["tools"]
+    image: *backend-image
+    restart: "no"
+    command: ["python", "-m", "app.services.seeding"]
+    environment: *backend-env
+    networks:
+      - openint-back
+    depends_on:
+      openint-migrate:
+        condition: service_completed_successfully
+    logging: *default-logging
+
+networks:
+  proxy:
+    name: proxy
+    external: true
+  openint-front:
+    internal: true
+  openint-back:
+    internal: true
+  openint-egress: {}
