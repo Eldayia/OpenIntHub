@@ -52,9 +52,7 @@ def configured(monkeypatch: pytest.MonkeyPatch) -> str:
 def write_config() -> ConfigWriter:
     """Writes a config file in the isolated directory and returns its path."""
 
-    def write(
-        url: str | None = None, token: str | None = None, *, raw: str | None = None
-    ) -> Path:
+    def write(url: str | None = None, token: str | None = None, *, raw: str | None = None) -> Path:
         path = Path(os.environ["XDG_CONFIG_HOME"]) / "openint" / "config.toml"
         path.parent.mkdir(parents=True)
         text = raw if raw is not None else render_document({"url": url, "token": token})

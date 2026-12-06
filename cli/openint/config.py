@@ -129,14 +129,10 @@ def read_file(path: Path, state: State) -> dict[str, str]:
     return values
 
 
-def resolve(
-    *, url_flag: str | None, token_flag: str | None, path: Path, state: State
-) -> Config:
+def resolve(*, url_flag: str | None, token_flag: str | None, path: Path, state: State) -> Config:
     file_values = read_file(path, state)
     raw_url, url_source = _pick(url_flag, os.environ.get(URL_ENV), file_values.get("url"))
-    token, token_source = _pick(
-        token_flag, os.environ.get(TOKEN_ENV), file_values.get("token")
-    )
+    token, token_source = _pick(token_flag, os.environ.get(TOKEN_ENV), file_values.get("token"))
     url = normalize_url(raw_url, state) if raw_url else None
     return Config(
         url=url,

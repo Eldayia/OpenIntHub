@@ -336,9 +336,7 @@ def test_verify_unknown_source_exits_3(
 def test_add_posts_a_submission_and_prints_it(
     runner: CliRunner, configured: str, api: respx.MockRouter
 ) -> None:
-    route = api.post(f"{API}/submissions").mock(
-        return_value=httpx.Response(201, json=SUBMISSION)
-    )
+    route = api.post(f"{API}/submissions").mock(return_value=httpx.Response(201, json=SUBMISSION))
     result = runner.invoke(
         app,
         [
@@ -374,9 +372,7 @@ def test_add_posts_a_submission_and_prints_it(
 def test_add_minimal_payload_and_json(
     runner: CliRunner, configured: str, api: respx.MockRouter
 ) -> None:
-    route = api.post(f"{API}/submissions").mock(
-        return_value=httpx.Response(201, json=SUBMISSION)
-    )
+    route = api.post(f"{API}/submissions").mock(return_value=httpx.Response(201, json=SUBMISSION))
     result = runner.invoke(app, ["--json", "add", "https://example.org/tool"])
     assert result.exit_code == 0, result.output
     assert json.loads(route.calls.last.request.content) == {"url": "https://example.org/tool"}
@@ -450,7 +446,9 @@ def test_export_yaml_to_a_file(
     assert f"Export yaml écrit dans {target} ({len(body)} octets)" in result.stdout
     result = runner.invoke(app, ["--json", "export", "-f", "yaml", "-o", str(target)])
     assert json.loads(result.stdout) == {
-        "format": "yaml", "written": str(target), "bytes": len(body)
+        "format": "yaml",
+        "written": str(target),
+        "bytes": len(body),
     }
 
 

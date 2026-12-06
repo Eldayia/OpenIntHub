@@ -388,12 +388,8 @@ def add(
     category: Annotated[
         str | None, typer.Option("--category", help="Slug de la catégorie.")
     ] = None,
-    tag: Annotated[
-        list[str] | None, typer.Option("--tag", help="Slug de tag (répétable).")
-    ] = None,
-    notes: Annotated[
-        str | None, typer.Option("--notes", help="Note pour la modération.")
-    ] = None,
+    tag: Annotated[list[str] | None, typer.Option("--tag", help="Slug de tag (répétable).")] = None,
+    notes: Annotated[str | None, typer.Option("--notes", help="Note pour la modération.")] = None,
 ) -> None:
     """Propose une nouvelle source : soumission relue par un modérateur."""
     root = _root(ctx)
@@ -469,9 +465,7 @@ def export(
     report = {"format": format.value, "written": str(target), "bytes": written}
 
     def render() -> None:
-        root.state.console.print(
-            f"Export {format.value} écrit dans {target} ({written} octets)."
-        )
+        root.state.console.print(f"Export {format.value} écrit dans {target} ({written} octets).")
 
     root.state.emit(report, render)
 
@@ -582,9 +576,7 @@ def config_init(
     ctx: typer.Context,
     url: Annotated[str | None, typer.Option("--url", help="URL du serveur.")] = None,
     token: Annotated[str | None, typer.Option("--token", help="Token API personnel.")] = None,
-    force: Annotated[
-        bool, typer.Option("--force", help="Remplace le fichier existant.")
-    ] = False,
+    force: Annotated[bool, typer.Option("--force", help="Remplace le fichier existant.")] = False,
 ) -> None:
     """Crée le fichier de configuration (lisible par vous seul)."""
     root = _root(ctx)
