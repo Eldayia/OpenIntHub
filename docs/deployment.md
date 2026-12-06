@@ -86,11 +86,12 @@ network, or it cannot resolve `openint-web`.
 docker compose -f compose.prod.yaml pull
 ```
 
-If `docker compose pull` is denied, the package is still private: either
-change its visibility to public (GitHub, Packages, the package, Package
-settings, Danger Zone, Change visibility), or log in on the server with
-`docker login ghcr.io` using a classic personal access token carrying
-`read:packages` (a fine-grained token does not work for GHCR).
+The images are public: the repository is public and its packages inherit that
+visibility, so the pull works without logging in. If the pull is denied, the
+package visibility was changed on GitHub: either set it back to public
+(GitHub, Packages, the package, Package settings, Change visibility) or log in
+on the server with `docker login ghcr.io` using a classic personal access
+token carrying `read:packages` (a fine-grained token does not work for GHCR).
 
 ### Start
 

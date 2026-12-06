@@ -4,8 +4,11 @@
 # through the external `proxy` network; no host port is published by default.
 #
 # Server flow:
-#   1. Authenticate with a classic PAT that has read:packages (private images):
-#          docker login ghcr.io
+#   1. The images are public (the repository is public); no login is needed.
+#      If `docker compose pull` is ever denied, the package visibility was
+#      changed on GitHub; either make it public again (GitHub > Packages >
+#      the package > Package settings > Change visibility) or log in with a
+#      classic personal access token carrying `read:packages`.
 #   2. Copy this file and a filled .env to the server (start from .env.example,
 #      then set the required secrets and OPENINT_ORIGIN; never commit .env).
 #   3. docker compose -f compose.prod.yaml pull
