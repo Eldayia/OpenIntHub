@@ -197,6 +197,197 @@ def test_patch_rejects_null_required_fields_and_unknown_links(admin_client: Test
     assert admin_client.get(url).json()["name"] == "Validations"
 
 
+def test_patch_accepts_the_status_axes_the_edit_form_sends(
+    admin_client: TestClient, engine: Engine
+) -> None:
+    created = create_source(admin_client, "Statuses")
+    body = {
+        "description": "Edited by hand",
+        "availability_status": "degraded",
+        "maintenance_status": "stale",
+        "verification_status": "verified",
+        "pricing_status": "free_confirmed",
+    }
+    response = admin_client.patch(
+        f"{SOURCES}/{created['id']}", json=body, headers=csrf_headers(admin_client)
+    )
+    assert response.status_code == 200, response.text
+    fetched = admin_client.get(f"{SOURCES}/{created['id']}").json()
+    assert {key: fetched[key] for key in body} == body
+    assert fetched["is_archived"] is False
+
+    history = admin_client.get(f"{SOURCES}/{created['id']}/history").json()
+    assert [revision["revision"] for revision in history] == [2, 1]
+    assert {key: history[0]["data"][key] for key in body} == body
+    with Session(engine) as session:
+        audit = session.scalars(select(AuditLog).where(AuditLog.action == "source.update")).all()
+    assert len(audit) == 1
+    assert audit[0].entity_id == created["id"]
+    assert audit[0].details == {"fields": sorted(body)}
+
+
+def test_patch_with_only_the_status_axes_is_accepted(admin_client: TestClient) -> None:
+    created = create_source(admin_client, "Only Statuses")
+    statuses = {
+        "availability_status": "restricted",
+        "maintenance_status": "maintained",
+        "verification_status": "pending",
+        "pricing_status": "unknown",
+    }
+    response = admin_client.patch(
+        f"{SOURCES}/{created['id']}", json=statuses, headers=csrf_headers(admin_client)
+    )
+    assert response.status_code == 200, response.text
+    updated = response.json()
+    assert {key: updated[key] for key in statuses} == statuses
+    assert updated["name"] == created["name"]  # only the provided fields changed
+    assert len(admin_client.get(f"{SOURCES}/{created['id']}/history").json()) == 2
+
+
+def test_patch_archiving_through_maintenance_status_sets_is_archived(
+    admin_client: TestClient, engine: Engine
+) -> None:
+    created = create_source(admin_client, "To Retire")
+    response = admin_client.patch(
+        f"{SOURCES}/{created['id']}",
+        json={"maintenance_status": "archived"},
+        headers=csrf_headers(admin_client),
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["is_archived"] is True
+    assert response.json()["maintenance_status"] == "archived"
+    assert names(admin_client) == []
+    assert names(admin_client, is_archived="true") == ["To Retire"]
+
+    # The other direction still holds: un-archiving restores a neutral status.
+    restored = admin_client.patch(
+        f"{SOURCES}/{created['id']}",
+        json={"is_archived": False},
+        headers=csrf_headers(admin_client),
+    )
+    assert restored.status_code == 200, restored.text
+    assert restored.json()["maintenance_status"] == "unknown"
+
+    with Session(engine) as session:
+        audit = session.scalars(
+            select(AuditLog)
+            .where(AuditLog.entity_id == created["id"])
+            .order_by(AuditLog.created_at)
+        ).all()
+    assert [(entry.action, entry.details) for entry in audit] == [
+        ("source.create", {"slug": "to-retire", "name": "To Retire"}),
+        ("source.archive", {"fields": ["is_archived", "maintenance_status"]}),
+        ("source.unarchive", {"fields": ["is_archived"]}),
+    ]
+
+
+def test_patch_rejects_an_invalid_status_value(admin_client: TestClient) -> None:
+    created = create_source(admin_client, "Bad Status")
+    response = admin_client.patch(
+        f"{SOURCES}/{created['id']}",
+        json={"maintenance_status": "deleted"},
+        headers=csrf_headers(admin_client),
+    )
+    assert response.status_code == 422
+    fetched = admin_client.get(f"{SOURCES}/{created['id']}").json()
+    assert fetched["maintenance_status"] == "unknown"
+    assert fetched["user_modified"] is False
+
+
+def test_patch_resending_the_current_values_is_a_noop(
+    admin_client: TestClient, engine: Engine
+) -> None:
+    # The edit form re-sends every field on each save: identical values must not
+    # count as a change (no user_modified flag, no revision, no audit row).
+    dns = create_category(admin_client, "dns", "DNS")
+    whois = create_category(admin_client, "whois", "Whois")
+    created = create_source(admin_client, "Untouched", category_ids=[dns["id"], whois["id"]])
+    body = {
+        "name": created["name"],
+        "description": created["description"],
+        "availability_status": created["availability_status"],
+        "maintenance_status": created["maintenance_status"],
+        "verification_status": created["verification_status"],
+        "pricing_status": created["pricing_status"],
+        "is_archived": False,
+        "category_ids": [whois["id"], dns["id"]],  # same set, another order
+    }
+    response = admin_client.patch(
+        f"{SOURCES}/{created['id']}", json=body, headers=csrf_headers(admin_client)
+    )
+    assert response.status_code == 200, response.text
+    updated = response.json()
+    assert updated["user_modified"] is False
+    assert {item["slug"] for item in updated["categories"]} == {"dns", "whois"}
+
+    history = admin_client.get(f"{SOURCES}/{created['id']}/history").json()
+    assert [revision["revision"] for revision in history] == [1]
+    with Session(engine) as session:
+        entries = session.scalars(select(AuditLog).where(AuditLog.entity_id == created["id"])).all()
+    assert [(entry.action, entry.details) for entry in entries] == [
+        ("source.create", {"slug": "untouched", "name": "Untouched"})
+    ]
+
+
+def test_patch_audits_only_the_effective_changes(admin_client: TestClient, engine: Engine) -> None:
+    created = create_source(admin_client, "Mostly Untouched")
+    body = {
+        "name": created["name"],
+        "description": "Edited for real",
+        "availability_status": created["availability_status"],
+        "maintenance_status": created["maintenance_status"],
+        "verification_status": created["verification_status"],
+        "pricing_status": created["pricing_status"],
+        "is_archived": False,
+    }
+    response = admin_client.patch(
+        f"{SOURCES}/{created['id']}", json=body, headers=csrf_headers(admin_client)
+    )
+    assert response.status_code == 200, response.text
+    updated = response.json()
+    assert updated["user_modified"] is True
+    assert updated["description"] == "Edited for real"
+
+    history = admin_client.get(f"{SOURCES}/{created['id']}/history").json()
+    assert [revision["revision"] for revision in history] == [2, 1]
+    assert history[0]["data"]["description"] == "Edited for real"
+    with Session(engine) as session:
+        audit = session.scalars(select(AuditLog).where(AuditLog.action == "source.update")).all()
+    assert len(audit) == 1
+    assert audit[0].entity_id == created["id"]
+    assert audit[0].details == {"fields": ["description"]}
+
+
+def test_patch_reordering_the_links_writes_no_revision(admin_client: TestClient) -> None:
+    dns = create_category(admin_client, "dns", "DNS")
+    whois = create_category(admin_client, "whois", "Whois")
+    alpha = admin_client.post(
+        f"{API}/tags", json={"name": "alpha"}, headers=csrf_headers(admin_client)
+    )
+    assert alpha.status_code == 201, alpha.text
+    beta = admin_client.post(
+        f"{API}/tags", json={"name": "beta"}, headers=csrf_headers(admin_client)
+    )
+    assert beta.status_code == 201, beta.text
+    created = create_source(
+        admin_client,
+        "Reordered",
+        category_ids=[dns["id"], whois["id"]],
+        tag_ids=[alpha.json()["id"], beta.json()["id"]],
+    )
+    response = admin_client.patch(
+        f"{SOURCES}/{created['id']}",
+        json={
+            "category_ids": [whois["id"], dns["id"]],
+            "tag_ids": [beta.json()["id"], alpha.json()["id"]],
+        },
+        headers=csrf_headers(admin_client),
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["user_modified"] is False
+    assert len(admin_client.get(f"{SOURCES}/{created['id']}/history").json()) == 1
+
+
 def test_unknown_source_is_404(admin_client: TestClient) -> None:
     assert admin_client.get(f"{SOURCES}/{uuid4()}").status_code == 404
     assert admin_client.get(f"{SOURCES}/{uuid4()}").json() == {

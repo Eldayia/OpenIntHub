@@ -258,26 +258,43 @@ def create_source(
 def update_source(
     session: Session, source: Source, data: SourceUpdate, *, actor: AuthContext
 ) -> Source:
-    """Apply the provided fields, flag the row as ``user_modified`` (the seed
-    loader then leaves it alone) and snapshot a new revision."""
+    """Apply the effective changes, flag the row as ``user_modified`` (the seed
+    loader then leaves it alone) and snapshot a new revision; re-sending the
+    current values is a no-op."""
     changes: dict[str, Any] = data.model_dump(exclude_unset=True)
     category_ids = changes.pop("category_ids", None)
     tag_ids = changes.pop("tag_ids", None)
     for key, value in changes.items():
         if value is None and not Source.__table__.columns[key].nullable:
             raise ApiError(422, f"'{key}' cannot be null", code="validation_error")
+    # The edit form re-sends every field on each save: keep only the effective
+    # changes, or an untouched save would flag the row as user-modified (and
+    # detach it from the seed loader's future updates).
+    changes = {key: value for key, value in changes.items() if getattr(source, key) != value}
+    if category_ids is not None:
+        current_ids = {category.id for category in source.categories}
+        if set(category_ids) == current_ids:
+            category_ids = None
+    if tag_ids is not None:
+        current_ids = {tag.id for tag in source.tags}
+        if set(tag_ids) == current_ids:
+            tag_ids = None
+    if not changes and category_ids is None and tag_ids is None:
+        return source
     was_archived = source.is_archived
     for key, value in changes.items():
         setattr(source, key, value)
-    if not source.is_archived and source.maintenance_status is MaintenanceStatus.ARCHIVED:
+    if changes.get("maintenance_status") == MaintenanceStatus.ARCHIVED and not source.is_archived:
+        # Archiving through the maintenance status hides the source too.
+        source.is_archived = True
+        changes["is_archived"] = True
+    elif not source.is_archived and source.maintenance_status is MaintenanceStatus.ARCHIVED:
         # Un-archiving through PATCH restores a neutral maintenance status.
         source.maintenance_status = MaintenanceStatus.UNKNOWN
     if category_ids is not None:
         source.categories = _load_categories(session, category_ids)
     if tag_ids is not None:
         source.tags = _load_tags(session, tag_ids)
-    if not changes and category_ids is None and tag_ids is None:
-        return source
     source.user_modified = True
     _flush_and_refresh(session, source)
     write_revision(session, source, actor=actor)

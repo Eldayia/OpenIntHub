@@ -189,6 +189,11 @@ class SourceUpdate(InputModel):
     legal_notes: str | None = None
     interaction_type: InteractionType | None = None
     confidence_level: ConfidenceLevel | None = None
+    # Status axes the worker refreshes; an administrator may also set them by hand.
+    availability_status: AvailabilityStatus | None = None
+    maintenance_status: MaintenanceStatus | None = None
+    verification_status: VerificationStatus | None = None
+    pricing_status: PricingStatus | None = None
     is_archived: bool | None = None
     category_ids: list[UUID] | None = None
     tag_ids: list[UUID] | None = None
