@@ -245,6 +245,9 @@ export type SourceWrite = Partial<
 > & {
 	categories?: string[];
 	tags?: string[];
+	/** Ids accepted by `POST /sources` and `PATCH /sources/{id}`. */
+	category_ids?: string[];
+	tag_ids?: string[];
 };
 
 /** Query string of `GET /sources`. */

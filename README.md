@@ -2,7 +2,9 @@
 
 Self-hosted OSINT resource catalog (an alternative to osintframework.com).
 Single-admin private web app: curate sources, categories and workflows, and keep
-them verified.
+them verified. Sources can be created and edited from the web interface
+(`/sources/nouveau` and the edit form on a source page), including their
+categories, tags and statuses.
 
 > **Status: usable.** Single-admin instance with a seeded catalog, MCP server,
 > browser extension and CLI. See [Documentation](#documentation) for the

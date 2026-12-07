@@ -10,7 +10,7 @@
 	let { items, hrefBase = '/sources' }: { items: SourceListItem[]; hrefBase?: string } = $props();
 </script>
 
-<div class="card overflow-x-auto">
+<div class="card relative overflow-x-auto">
 	<table class="w-full text-left text-sm">
 		<thead class="border-b border-border bg-surface-2">
 			<tr>

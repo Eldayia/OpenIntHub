@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { navigating, page } from '$app/state';
-	import { ArrowUpDown, LayoutGrid, LayoutList, Rows3, Search, SlidersHorizontal, X } from '@lucide/svelte';
+	import { ArrowUpDown, LayoutGrid, LayoutList, Plus, Rows3, Search, SlidersHorizontal, X } from '@lucide/svelte';
 	import type { PageData } from './$types';
 	import { t } from '#lib/i18n/index.svelte';
 	import type { CategoryNode } from '#lib/api/types';
@@ -155,7 +155,14 @@
 	<title>{t('explorer.title')} - {t('app.name')}</title>
 </svelte:head>
 
-<PageHeader title={t('explorer.title')} subtitle={t('explorer.subtitle')} />
+<PageHeader title={t('explorer.title')} subtitle={t('explorer.subtitle')}>
+	{#snippet actions()}
+		<a class="btn btn-primary" href="/sources/nouveau">
+			<Plus class="size-4" aria-hidden="true" />
+			{t('sources.new.action')}
+		</a>
+	{/snippet}
+</PageHeader>
 
 <section class="card mb-4 p-4" aria-label={t('explorer.filters')}>
 	<div class="flex flex-wrap items-end gap-3">

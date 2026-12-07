@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto, refreshAll } from '$app/navigation';
-	import { Check, ExternalLink, TriangleExclamationPoint, X } from '@lucide/svelte';
+	import { Check, ExternalLink, Plus, TriangleExclamationPoint, X } from '@lucide/svelte';
 	import type { PageData } from './$types';
 	import { api } from '#lib/api/endpoints';
 	import type { DiscoveryOrigin, SubmissionKind, SubmissionRead } from '#lib/api/types';
@@ -230,6 +230,12 @@
 <PageHeader title={t('suggestions.title')} subtitle={t('suggestions.subtitle')}>
 	{#snippet children()}
 		<Tabs tabs={tabs} value={data.status} onchange={(value) => go(value)} label={t('common.status')} />
+	{/snippet}
+	{#snippet actions()}
+		<a class="btn btn-primary" href="/sources/nouveau">
+			<Plus class="size-4" aria-hidden="true" />
+			{t('sources.new.action')}
+		</a>
 	{/snippet}
 </PageHeader>
 

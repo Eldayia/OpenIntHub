@@ -11,7 +11,7 @@
 		GitBranch,
 		Inbox,
 		LayoutGrid,
-		Lightbulb,
+		Plus,
 		RefreshCw,
 		Sparkles,
 		Star,
@@ -50,7 +50,7 @@
 		{ href: '/explorer', label: t('dashboard.explore'), hint: t('dashboard.exploreHint'), icon: Compass },
 		{ href: '/arborescence', label: t('dashboard.tree'), hint: t('dashboard.treeHint'), icon: FolderTree },
 		{ href: '/a-verifier', label: t('dashboard.verify'), hint: t('dashboard.verifyHint'), icon: ClipboardCheck },
-		{ href: '/suggestions', label: t('dashboard.suggest'), hint: t('dashboard.suggestHint'), icon: Lightbulb }
+		{ href: '/sources/nouveau', label: t('dashboard.suggest'), hint: t('dashboard.suggestHint'), icon: Plus }
 	]);
 </script>
 

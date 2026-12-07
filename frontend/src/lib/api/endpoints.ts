@@ -135,7 +135,8 @@ export function createApi(fetchImpl?: FetchLike) {
 		},
 
 		tags: {
-			list: () => http.get<Tag[]>('/tags')
+			list: () => http.get<Tag[]>('/tags'),
+			create: (body: { name: string; slug?: string }) => http.post<Tag>('/tags', { body })
 		},
 
 		search: {

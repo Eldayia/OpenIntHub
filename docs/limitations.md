@@ -50,8 +50,9 @@ approving it will do.
 
 ## Test counts (December 2026)
 
-- Backend: 267 pytest tests
+- Backend: 274 pytest tests
 - Frontend: 73 vitest tests (61 unit + 11 on the proxy server + 1)
 - CLI: 83 pytest tests
 - Browser smoke in headless Chromium: 35 page visits (desktop 1366x768,
-  mobile 390x844, small 360x640), 220 assertions, zero console errors.
+  mobile 390x844, small 360x640), 220 assertions, zero console errors; the
+  source form (create and edit) was verified end to end in nine steps.

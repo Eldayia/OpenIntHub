@@ -7,34 +7,22 @@
 		Pencil,
 		Plus,
 		RotateCcwClock,
-		Save,
 		Scan,
 		Star,
 		Trash
 	} from '@lucide/svelte';
 	import type { PageData } from './$types';
 	import { api } from '#lib/api/endpoints';
-	import { ApiError } from '#lib/api/client';
-	import type { SourceWrite } from '#lib/api/types';
 	import { auth } from '#lib/stores/auth.svelte';
 	import { toast } from '#lib/stores/toast.svelte';
 	import { errorToast } from '#lib/utils/errors';
 	import { t, intlLocale } from '#lib/i18n/index.svelte';
 	import { formatDateTime, hostname, relativeTime } from '#lib/utils/format';
-	import {
-		AVAILABILITY_STATUSES,
-		DIFFICULTY_LEVELS,
-		MAINTENANCE_STATUSES,
-		PRICING_MODELS,
-		PRICING_STATUSES,
-		SOURCE_TYPES,
-		VERIFICATION_STATUSES,
-		statusMeta
-	} from '#lib/utils/status';
+	import { statusMeta } from '#lib/utils/status';
 	import StatusChip from '#lib/components/StatusChip.svelte';
 	import SourceBadges from '#lib/components/SourceBadges.svelte';
 	import DetailField from '#lib/components/DetailField.svelte';
-	import FilterSelect from '#lib/components/FilterSelect.svelte';
+	import SourceForm from '#lib/components/SourceForm.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
 	import Skeleton from '#lib/components/Skeleton.svelte';
@@ -107,142 +95,15 @@
 	}
 
 	/* ------------------------------------------------------------- edit */
-	const TRI_STATE = [
-		{ value: '', label: t('source.field.unspecified') },
-		{ value: 'true', label: t('source.field.yes') },
-		{ value: 'false', label: t('source.field.no') }
-	];
-	const tri = (value: boolean | null | undefined) => (value === true ? 'true' : value === false ? 'false' : '');
-
-	function emptyForm() {
-		return {
-			name: '',
-			description: '',
-			detailed_description: '',
-			homepage_url: '',
-			documentation_url: '',
-			repository_url: '',
-			pricing_url: '',
-			api_documentation_url: '',
-			publisher: '',
-			license: '',
-			pricing_model: 'unknown',
-			pricing_status: 'unknown',
-			difficulty_level: 'unknown',
-			source_type: 'other',
-			availability_status: 'unknown',
-			maintenance_status: 'unknown',
-			verification_status: 'unverified',
-			free_access_details: '',
-			free_tier_limits: '',
-			usage_instructions: '',
-			limitations: '',
-			privacy_notes: '',
-			legal_notes: '',
-			account_required: '',
-			open_source: '',
-			self_hostable: '',
-			api_available: '',
-			free_api_available: '',
-			is_archived: false
-		};
-	}
-
 	let editing = $state(false);
-	let form = $state(emptyForm());
-	let formErrors = $state<Record<string, string>>({});
 
-	function startEdit() {
-		if (!source) return;
-		form = {
-			name: source.name,
-			description: source.description,
-			detailed_description: source.detailed_description,
-			homepage_url: source.homepage_url,
-			documentation_url: source.documentation_url ?? '',
-			repository_url: source.repository_url ?? '',
-			pricing_url: source.pricing_url ?? '',
-			api_documentation_url: source.api_documentation_url ?? '',
-			publisher: source.publisher ?? '',
-			license: source.license ?? '',
-			pricing_model: source.pricing_model,
-			pricing_status: source.pricing_status,
-			difficulty_level: source.difficulty_level,
-			source_type: source.source_type,
-			availability_status: source.availability_status,
-			maintenance_status: source.maintenance_status,
-			verification_status: source.verification_status,
-			free_access_details: source.free_access_details ?? '',
-			free_tier_limits: source.free_tier_limits ?? '',
-			usage_instructions: source.usage_instructions ?? '',
-			limitations: source.limitations ?? '',
-			privacy_notes: source.privacy_notes ?? '',
-			legal_notes: source.legal_notes ?? '',
-			account_required: tri(source.account_required),
-			open_source: tri(source.open_source),
-			self_hostable: tri(source.self_hostable),
-			api_available: tri(source.api_available),
-			free_api_available: tri(source.free_api_available),
-			is_archived: source.is_archived
-		};
-		formErrors = {};
-		editing = true;
-	}
-
-	const optional = (value: string) => (value.trim() ? value.trim() : null);
-	const flag = (value: string) => (value === '' ? null : value === 'true');
-
-	function toBody(): SourceWrite {
-		return {
-			name: form.name.trim(),
-			description: form.description,
-			detailed_description: form.detailed_description,
-			homepage_url: form.homepage_url.trim(),
-			documentation_url: optional(form.documentation_url),
-			repository_url: optional(form.repository_url),
-			pricing_url: optional(form.pricing_url),
-			api_documentation_url: optional(form.api_documentation_url),
-			publisher: optional(form.publisher),
-			license: optional(form.license),
-			pricing_model: form.pricing_model as SourceWrite['pricing_model'],
-			pricing_status: form.pricing_status as SourceWrite['pricing_status'],
-			difficulty_level: form.difficulty_level as SourceWrite['difficulty_level'],
-			source_type: form.source_type as SourceWrite['source_type'],
-			availability_status: form.availability_status as SourceWrite['availability_status'],
-			maintenance_status: form.maintenance_status as SourceWrite['maintenance_status'],
-			verification_status: form.verification_status as SourceWrite['verification_status'],
-			free_access_details: optional(form.free_access_details),
-			free_tier_limits: optional(form.free_tier_limits),
-			usage_instructions: optional(form.usage_instructions),
-			limitations: optional(form.limitations),
-			privacy_notes: optional(form.privacy_notes),
-			legal_notes: optional(form.legal_notes),
-			account_required: flag(form.account_required),
-			open_source: flag(form.open_source),
-			self_hostable: flag(form.self_hostable),
-			api_available: flag(form.api_available),
-			free_api_available: flag(form.free_api_available),
-			is_archived: form.is_archived
-		};
-	}
-
+	/** Called by `SourceForm` (edit mode) once `PATCH /sources/{id}`
+	 *  succeeded: the form itself built and sent the payload. */
 	function save() {
-		return run('save', async () => {
-			if (!source) return;
-			try {
-				await api.sources.update(source.id, toBody());
-			} catch (error) {
-				if (error instanceof ApiError && error.status === 422) formErrors = error.fieldErrors;
-				throw error;
-			}
-			editing = false;
-			toast.success(t('source.action.updated'));
-			await refreshAll();
-		});
+		editing = false;
+		toast.success(t('source.action.updated'));
+		return refreshAll();
 	}
-
-	const enumOptions = (values: readonly string[], prefix: string) =>
-		values.map((value) => ({ value, label: t(`${prefix}.${value}`) }));
 
 	/* ------------------------------------------------------------ notes */
 	let noteTitle = $state('');
@@ -295,8 +156,6 @@
 		}
 		return { known, rest };
 	});
-
-	const fieldError = (key: string) => formErrors[key];
 </script>
 
 <svelte:head>
@@ -367,7 +226,7 @@
 						{favorite ? t('source.action.unfavorite') : t('source.action.favorite')}
 					</button>
 					{#if auth.isAdmin}
-						<button type="button" class="btn btn-ghost" onclick={() => (editing ? (editing = false) : startEdit())} aria-pressed={editing}>
+						<button type="button" class="btn btn-ghost" onclick={() => (editing = !editing)} aria-pressed={editing}>
 							<Pencil class="size-4" aria-hidden="true" />
 							{editing ? t('source.action.cancelEdit') : t('source.action.edit')}
 						</button>
@@ -397,101 +256,13 @@
 		</header>
 
 		{#if editing}
-			<section class="card p-5" aria-labelledby="edit-title">
-				<h2 id="edit-title" class="mb-1 text-base font-semibold text-text">{t('source.edit.title')}</h2>
-				<p class="mb-4 text-xs text-text-muted">{t('source.edit.hint')}</p>
-				<form class="grid gap-4 sm:grid-cols-2" onsubmit={(event) => { event.preventDefault(); void save(); }} novalidate>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-name">{t('source.field.name')} *</label>
-						<input id="f-name" class="input" bind:value={form.name} required />
-						{#if fieldError('name')}<p class="text-xs text-danger">{fieldError('name')}</p>{/if}
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-url">{t('source.field.url')} *</label>
-						<input id="f-url" type="url" class="input" bind:value={form.homepage_url} required />
-						{#if fieldError('homepage_url')}<p class="text-xs text-danger">{fieldError('homepage_url')}</p>{/if}
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-desc">{t('source.field.description')}</label>
-						<textarea id="f-desc" class="textarea" bind:value={form.description}></textarea>
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-detailed">{t('source.field.detailedDescription')}</label>
-						<textarea id="f-detailed" class="textarea min-h-40" bind:value={form.detailed_description}></textarea>
-					</div>
-					<FilterSelect label={t('source.field.sourceType')} value={form.source_type} options={enumOptions(SOURCE_TYPES, 'status.sourceType')} onchange={(v) => (form.source_type = v)} />
-					<FilterSelect label={t('source.field.difficulty')} value={form.difficulty_level} options={enumOptions(DIFFICULTY_LEVELS, 'status.difficulty')} onchange={(v) => (form.difficulty_level = v)} />
-					<FilterSelect label={t('source.field.pricingModel')} value={form.pricing_model} options={enumOptions(PRICING_MODELS, 'status.pricingModel')} onchange={(v) => (form.pricing_model = v)} />
-					<FilterSelect label={t('source.field.pricingStatus')} value={form.pricing_status} options={enumOptions(PRICING_STATUSES, 'status.pricingStatus')} onchange={(v) => (form.pricing_status = v)} />
-					<FilterSelect label={t('source.field.availability')} value={form.availability_status} options={enumOptions(AVAILABILITY_STATUSES, 'status.availability')} onchange={(v) => (form.availability_status = v)} />
-					<FilterSelect label={t('source.field.maintenance')} value={form.maintenance_status} options={enumOptions(MAINTENANCE_STATUSES, 'status.maintenance')} onchange={(v) => (form.maintenance_status = v)} />
-					<FilterSelect label={t('source.field.verification')} value={form.verification_status} options={enumOptions(VERIFICATION_STATUSES, 'status.verification')} onchange={(v) => (form.verification_status = v)} />
-					<FilterSelect label={t('source.field.accountRequired')} value={form.account_required} options={TRI_STATE} onchange={(v) => (form.account_required = v)} />
-					<FilterSelect label={t('source.field.openSource')} value={form.open_source} options={TRI_STATE} onchange={(v) => (form.open_source = v)} />
-					<FilterSelect label={t('source.field.selfHostable')} value={form.self_hostable} options={TRI_STATE} onchange={(v) => (form.self_hostable = v)} />
-					<FilterSelect label={t('source.field.apiAvailable')} value={form.api_available} options={TRI_STATE} onchange={(v) => (form.api_available = v)} />
-					<FilterSelect label={t('source.field.freeApi')} value={form.free_api_available} options={TRI_STATE} onchange={(v) => (form.free_api_available = v)} />
-					<div>
-						<label class="label" for="f-publisher">{t('source.field.publisher')}</label>
-						<input id="f-publisher" class="input" bind:value={form.publisher} />
-					</div>
-					<div>
-						<label class="label" for="f-license">{t('source.field.license')}</label>
-						<input id="f-license" class="input" bind:value={form.license} />
-					</div>
-					<div>
-						<label class="label" for="f-doc">{t('source.field.documentation')}</label>
-						<input id="f-doc" type="url" class="input" bind:value={form.documentation_url} />
-					</div>
-					<div>
-						<label class="label" for="f-repo">{t('source.field.repository')}</label>
-						<input id="f-repo" type="url" class="input" bind:value={form.repository_url} />
-					</div>
-					<div>
-						<label class="label" for="f-pricing">{t('source.field.pricing')}</label>
-						<input id="f-pricing" type="url" class="input" bind:value={form.pricing_url} />
-					</div>
-					<div>
-						<label class="label" for="f-apidocs">{t('source.field.apiDocs')}</label>
-						<input id="f-apidocs" type="url" class="input" bind:value={form.api_documentation_url} />
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-free">{t('source.field.freeAccess')}</label>
-						<textarea id="f-free" class="textarea" bind:value={form.free_access_details}></textarea>
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-limits">{t('source.field.freeTierLimits')}</label>
-						<textarea id="f-limits" class="textarea" bind:value={form.free_tier_limits}></textarea>
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-usage">{t('source.field.usage')}</label>
-						<textarea id="f-usage" class="textarea" bind:value={form.usage_instructions}></textarea>
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-limitations">{t('source.field.limitations')}</label>
-						<textarea id="f-limitations" class="textarea" bind:value={form.limitations}></textarea>
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-privacy">{t('source.field.privacy')}</label>
-						<textarea id="f-privacy" class="textarea" bind:value={form.privacy_notes}></textarea>
-					</div>
-					<div class="sm:col-span-2">
-						<label class="label" for="f-legal">{t('source.field.legal')}</label>
-						<textarea id="f-legal" class="textarea" bind:value={form.legal_notes}></textarea>
-					</div>
-					<label class="flex items-center gap-2 text-sm text-text sm:col-span-2">
-						<input type="checkbox" class="checkbox" bind:checked={form.is_archived} />
-						{t('common.archived')}
-					</label>
-					<div class="flex flex-wrap justify-end gap-2 border-t border-border pt-4 sm:col-span-2">
-						<button type="button" class="btn btn-ghost" onclick={() => (editing = false)}>{t('common.cancel')}</button>
-						<button type="submit" class="btn btn-primary" disabled={busy === 'save'}>
-							<Save class="size-4" aria-hidden="true" />
-							{t('source.action.save')}
-						</button>
-					</div>
-				</form>
-			</section>
+			<SourceForm
+				source={source}
+				categories={data.categories.data ?? []}
+				tags={data.tags.data ?? []}
+				onCancel={() => (editing = false)}
+				onSubmit={save}
+			/>
 		{:else}
 			<div class="grid gap-6 lg:grid-cols-3">
 				<div class="space-y-6 lg:col-span-2">
